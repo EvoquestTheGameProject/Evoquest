@@ -3,7 +3,7 @@
    lingering cloud for crowds) and Hypervex (fast piercing sniper shot, headshots, hits harder the further it flies).
    They work in every room of this part of the game. Anything that wants to be shot adds itself to P6W.tg. The lab's test
    range does exactly that, so you can try your choice on the target it was built for. */
-function p6Tgs(){return room==="slab"?P6W.tg:[];}
+function p6Tgs(){return P6W.tg.filter((t)=>t.room===room);}
 var P6W={k:null,cd:0,shots:[],tg:[],clouds:[],beams:[],fl:[],idle:0,regen:0,rt:0,kills:0,pods:0,far:0,gloat:0};
 const P6_RX=1262;/* the firing line */
 function p6WDef(){const S=c7S(),P=S&&S.p6;return P&&P.up?P6_WDEF[P.up]:null;}
@@ -14,8 +14,9 @@ function p6RangeInit(){P6W.tg=[];const g=C2_FLOOR;
   for(let i=0;i<8;i++)P6W.tg.push({id:"pod"+i,x:1330+(i%4)*9,y:g-(i<4?5:19),w:8,h:8,hp:5,max:5,armor:0,kind:"pod",head:null,flash:0,ven:null,rt:0,ph:i*13});
   P6W.tg.push({id:"far",x:1488,y:g,w:8,h:22,hp:10,max:10,armor:0,kind:"far",head:{oy:-19,r:3.4},flash:0,ven:null,rt:0});}
 function p6TgBox(t){return{x0:t.x-t.w/2,x1:t.x+t.w/2,y0:t.y-t.h-(t.kind==="pod"?4:0),y1:t.y-(t.kind==="pod"?4:0)};}
-function p6TgHit(t,dmg,opts){if(t.hp<=0)return;opts=opts||{};const d=dmg*(opts.pierce?1:(1-(t.armor||0)));t.hp-=d;t.flash=8;P6W.hitFl=1;
+function p6TgHit(t,dmg,opts){if(t.hp<=0)return;opts=opts||{};if(t.kind==="boss")return p6BossHit(t,dmg,opts);const d=dmg*(opts.pierce?1:(1-(t.armor||0)));t.hp-=d;t.flash=8;P6W.hitFl=1;
   if(opts.ven){t.ven=t.ven||{n:0,t:0};t.ven.n=Math.min(10,t.ven.n+opts.ven);t.ven.t=300;}
+  if(t.hp<=0&&t.kind==="flesh"){t.hp=0;p6FleshDead();return;}if(t.hp<=0&&t.kind==="minion"){t.hp=0;p6MinionDead(t);return;}
   if(t.hp<=0){t.hp=0;t.rt=360;t.ven=null;$sx("bossdie");p6SparkBurst(t.x,t.y-t.h/2,16);shake=Math.max(shake,t.kind==="brute"?8:2);P6W.kills++;if(t.kind==="pod")P6W.pods++;if(t.kind==="far"&&Math.abs(player.x-t.x)>150)P6W.far++;p6RangeCheck();}
   else $sx("hit");}
 function p6SparkBurst(x,y,n){for(let q=0;q<n;q++)P6W.fl.push({x,y,vx:(Math.random()-0.5)*2.4,vy:-Math.random()*2.2,g:0.1,life:26+Math.random()*10,c:["#8aff9a","#ffe070","#ffffff","#b06aff"][q%4]});}
@@ -43,7 +44,7 @@ function p6WeaponStep(){const S=c7S(),P=S.p6;if(!P||!P.up)return;
   if(!c7Is()||!hasGun)return;
   /* the base gun stays quiet: this weapon replaces it */
   gunCd=Math.max(gunCd,30);P6W.cd>0&&P6W.cd--;P6W.idle++;
-  if(ammo<(P6_WDEF[P.up].cap)&&P6W.idle>200&&P6W.idle%160===0){ammo++;updateHud();$sx("pickup");}
+  if(ammo<(P6_WDEF[P.up].cap)&&(room==="boss"?(P6W.idle>50&&P6W.idle%55===0):(P6W.idle>200&&P6W.idle%160===0))){ammo++;updateHud();$sx("pickup");}
   /* shots in flight */
   P6W.shots=P6W.shots.filter((s)=>{s.t++;s.x+=s.vx;if(s.vy!==undefined){s.vy+=0.085;s.y+=s.vy;}s.life--;
     let hit=0;for(const t of p6Tgs()){if(t.hp<=0)continue;const b=p6TgBox(t);if(s.x>b.x0-1.5&&s.x<b.x1+1.5&&s.y>b.y0-1.5&&s.y<b.y1+1.5){hit=t;break;}}
@@ -55,10 +56,10 @@ function p6WeaponStep(){const S=c7S(),P=S.p6;if(!P||!P.up)return;
   /* venom clouds burn whatever stands in them */
   P6W.clouds=P6W.clouds.filter((c)=>{c.t++;if(c.t%24===0)for(const t of p6Tgs()){if(t.hp<=0)continue;if(Math.abs(t.x-c.x)<c.r+t.w/2&&Math.abs(t.y-C2_FLOOR)<30)p6TgHit(t,0.7,{});}return c.t<c.life;});
   /* poison, and respawning targets */
-  for(const t of P6W.tg){t.flash>0&&t.flash--;if(t.ven){t.ven.t--;if(t.hp>0){t.hp-=t.ven.n*0.011*(t.armor?1:1);if(t.hp<=0){t.hp=0;t.rt=360;P6W.kills++;$sx("bossdie");p6SparkBurst(t.x,t.y-t.h/2,16);shake=Math.max(shake,8);p6RangeCheck();}}if(t.ven&&t.ven.t<=0)t.ven=null;}
+  for(const t of P6W.tg){t.flash>0&&t.flash--;if(t.ven){t.ven.t--;if(t.kind==="boss"){if(t.hp>0)p6BossHit(t,t.ven.n*0.011,{dot:1});}else if(t.hp>0){t.hp-=t.ven.n*0.011*(t.armor?1:1);if(t.hp<=0&&(t.kind==="flesh"||t.kind==="minion")){t.hp=0;t.kind==="flesh"?p6FleshDead():p6MinionDead(t);}else if(t.hp<=0){t.hp=0;t.rt=360;P6W.kills++;$sx("bossdie");p6SparkBurst(t.x,t.y-t.h/2,16);shake=Math.max(shake,8);p6RangeCheck();}}if(t.ven&&t.ven.t<=0)t.ven=null;}
     if(t.hp<=0&&t.rt>0&&--t.rt===0){t.hp=t.max;t.ven=null;if(t.id.slice(0,3)==="pod"){P6W.pods=Math.max(0,P6W.pods-0);}}}
   if(S.p6.test&&P6W.shots.length===0&&false)return;}
-function p6WeaponLab(){const S=p6S();if(!P6W.tg.length)p6RangeInit();
+function p6WeaponLab(){const S=p6S();
   if(S.up&&!C3.cut&&!modal){if(shootBuf>0||(keys.s&&S.up==="gusher")){const wantBuf=shootBuf>0;shootBuf=0;p6WFire();}}
   else if(!S.up&&!C3.cut){/* before the upgrade the old blaster is a pile of parts: no shooting */}}
 /* ---------------- drawing ---------------- */
@@ -84,12 +85,9 @@ function p6WeaponHud(){const S=c7S(),P=S.p6;if(!P||!P.up||!hasGun||!c7Is()||C3.c
 /* ---------------- plumbing (outermost wrappers: they cover every room of this part) ---------------- */
 {const _s=c7Step;c7Step=function(){const r=_s();const S=c7S();if(S.p6&&S.p6.up&&!C3.cut){if(room!=="slab"&&p6WOn()){if(shootBuf>0||(keys.s&&S.p6.up==="gusher")){shootBuf=0;p6WFire();}}p6WeaponStep();}return r;};}
 {const _f=c7Front;c7Front=function(){_f();p6WeaponDraw();p6LaserDraw();p6HeldDraw();};}
-/* the new weapon, in the player's hands (drawn over the old gun the engine paints) */
-function p6HeldDraw(){const P=c7S().p6;if(!P||!P.up||!hasGun||C3.cut||P6.hide||player.punch>0||modal)return;const sp=p6WeaponSprite(P.up),f=player.face,w=38,h=w*sp.height/sp.width,cx=player.x+f*12,cy=player.y-19;
-  ctx.save();ctx.translate(cx,cy);ctx.scale(f,1);ctx.drawImage(sp,0,0,sp.width,sp.height,-w*0.36,-h*0.5,w,h);ctx.restore();}
 try{const _uh=updateHud;updateHud=function(){_uh.apply(this,arguments);try{const P=c7S().p6;if(P&&P.up&&hasGun){const im=qs("#ga img");if(im)im.src=p6WeaponSprite(P.up).toDataURL();}}catch(e){}};}catch(e){}
 {const _t=c7Tint;c7Tint=function(){_t();p6WeaponHud();};}
 {const _b=c7Back;c7Back=function(){_b();if(room==="slab")p6RangeDraw();};}
-{const _e=c7Enter;c7Enter=function(t){_e(t);P6W.shots=[];P6W.beams=[];{const P=c7S().p6;if(P&&P.up&&hasGun)ammo=Math.max(ammo,P6_WDEF[P.up].cap);updateHud();}if(t==="slab"&&!P6W.tg.length)p6RangeInit();};}
+{const _e=c7Enter;c7Enter=function(t){_e(t);P6W.shots=[];P6W.beams=[];{const P=c7S().p6;if(P&&P.up&&hasGun)ammo=Math.max(ammo,P6_WDEF[P.up].cap);updateHud();}};}
 {const _u=c7Use;c7Use=function(e){if(room==="slab"&&e.id==="c5_lrack"){if(C3.cut||C3.task)return!0;const d=p6WDef();if(!d){toast("A rack of spare venom cells. Your blaster is in pieces right now.",2400);return!0;}ammo=d.cap;updateHud();$sx("pickup");p6Tone(520,0.2,"triangle",0.06,880);toast("<b>VENOM REFILLED.</b> "+d.cap+" shots.",1800);return!0;}return _u(e);};}
 rooms.slab.ints.push({id:"c5_lrack",x:P6_RX-12,r:0,label:"REFILL VENOM"});

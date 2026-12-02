@@ -20,7 +20,7 @@ function p6BenchOpen(){const S=p6S();p6Css();
   el.onclick=(ev)=>{const b=ev.target.closest&&ev.target.closest("[data-p6b]");if(b&&!b.disabled)p6BenchAct(b.dataset.p6b);};
   el.__stop=()=>{if(P6B)cancelAnimationFrame(P6B.raf);};
   const loop=()=>{if(!P6B)return;P6B.raf=requestAnimationFrame(loop);if(window.__evoPaused)return;P6B.t++;p6BenchPaint();};P6B.raf=requestAnimationFrame(loop);
-  p6BenchStage(S.dis?(S.made.vupcore?"The <b>Upgrade Core</b> is ready. Choose your new weapon.":"Pick the parts that belong together and press <b>COMBINE</b>. Look at the blueprint on the wall if you're unsure what goes with what."):"The Venom Blaster is jammed with dried venom. Take it apart <b>safely</b>: press the four steps in the right order. Think about what could go wrong with a pressurised tank.");$sx("click");}
+  p6BenchStage(S.dis?(S.made.vupcore?"The <b>Upgrade Core</b> is ready. Choose your new weapon.":"Build the Upgrade Core in three steps. Think like an engineer: pick the right material for each job."):"The Venom Blaster is jammed with dried venom. Take it apart <b>safely</b>: press the four steps in the right order. Think about what could go wrong with a pressurised tank.");$sx("click");}
 function p6BenchClose(){const el=qs("#p6Bench");if(P6B)cancelAnimationFrame(P6B.raf);P6B=null;if(!el||el.hidden)return;el.hidden=!0;modal=0;updateGuide();}
 function p6BenchMsg(h){const m=qs("#p6bMsg");m&&(m.innerHTML=h);}
 function p6BenchStage(msg){const S=p6S(),st=qs("#p6bStage");if(!st||!P6B)return;
@@ -29,10 +29,7 @@ function p6BenchStage(msg){const S=p6S(),st=qs("#p6bStage");if(!st||!P6B)return;
     st.innerHTML='<div class="p6row">'+P6B.order.map((i)=>'<button class="gbtn alt" data-p6b="step:'+i+'"'+(P6B.steps.indexOf(i)>=0?" disabled":"")+">"+(P6B.steps.indexOf(i)>=0?"&#10004; ":"")+L[i]+"</button>").join("")+"</div>";}
   else if(S.made.vupcore&&!S.up){st.innerHTML='<div class="p6row"><button class="gbtn" data-p6b="choose">CHOOSE THE NEW WEAPON</button></div>';}
   else if(S.up){st.innerHTML='<div class="p6row">Your '+items[S.up].n+" is built. Nothing left to craft here.</div>";}
-  else{const ing=p6Craftable();let h='<div class="p6grid">';ing.forEach((id,i)=>{const sel=P6B.sel.indexOf(i)>=0;h+='<div class="p6slot'+(sel?" sel":"")+'" data-p6b="sel:'+i+'" tabindex="0" role="button" aria-pressed="'+sel+'"><canvas width="24" height="24" data-ic="'+id+'"></canvas>'+items[id].n+"</div>";});
-    h+="</div>";if(!ing.length)h='<div class="p6row">You have no parts yet. Search the lab.</div>';
-    st.innerHTML=h+'<div class="p6row"><button class="gbtn" data-p6b="combine">COMBINE</button><button class="gbtn alt" data-p6b="clear">CLEAR</button></div>';
-    st.querySelectorAll("canvas[data-ic]").forEach((cv)=>{const ic=p6Icon(cv.dataset.ic),g=cv.getContext("2d");g.imageSmoothingEnabled=!1;const draw=()=>{g.clearRect(0,0,24,24);g.drawImage(ic,0,0,24,24);};if(ic&&ic.complete===!1)ic.onload=draw;else if(ic)draw();});}
+  else{p6WsStage(st,msg==null);}
   msg!=null&&p6BenchMsg(msg);}
 function p6BenchAct(a){const S=p6S();if(!P6B||P6B.busy)return;$sx("click");
   if(a.slice(0,5)==="step:"){const i=+a.slice(5),need=P6B.steps.length;
@@ -43,6 +40,7 @@ function p6BenchAct(a){const S=p6S();if(!P6B||P6B.busy)return;$sx("click");
     if(P6B.steps.length>=4){P6B.busy=1;setTimeout(()=>{if(!P6B)return;S.dis=1;inv=inv.filter((t)=>t!=="blaster");["barrel","handle","fullcan"].forEach((t)=>{inv.includes(t)||inv.push(t);got.add(t);});hasGun=!1;P6B.busy=0;updateBag();updateHud();c2Save("slab");updateGuide();$sx("success");
         p6BenchStage('<b class="ok">THE BLASTER IS IN PIECES.</b> You get back the <b>barrel</b>, the <b>grip</b> and the <b>canister</b>, now clean. They will be part of the new weapon. Now to find parts for an <b>Upgrade Core</b>: read the <b>blueprint</b> on the wall, then search the lab.');},900);}
     p6BenchStage(null);return;}
+  if(a.slice(0,4)==="ans:")return p6WsAnswer(+a.slice(4));
   if(a.slice(0,4)==="sel:"){const i=+a.slice(4),k=P6B.sel.indexOf(i);k>=0?P6B.sel.splice(k,1):P6B.sel.length<4&&P6B.sel.push(i);p6BenchStage(null);return;}
   if(a==="clear"){P6B.sel=[];p6BenchStage("Cleared.");return;}
   if(a==="choose"){p6PickOpen();return;}

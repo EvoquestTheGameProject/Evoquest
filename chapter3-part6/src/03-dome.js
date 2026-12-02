@@ -20,23 +20,23 @@ function p6DomeTick(){P6.t++;P6D.bt++;C7.t++;const b=P6D.bt%96;
     else if(m.b&&m.tx!=null){const dx=m.tx-m.x;if(Math.abs(dx)>1.2){m.x+=Math.sign(dx)*0.5;m.f=Math.sign(dx);m.idle=0;}else{m.idle=1;if(!m.eat){m.eat=1;m.et=0;}}
       if(m.eat){m.et++;P6D.bar=Math.min(1,m.et/50);if(m.et>60){m.x-=0.35;}if(m.et>110){m.gone=1;}}}}
   P6D.mem=P6D.mem.filter((m)=>!m.gone);
-  if(!P6D.mem.length&&P6D.bar>0&&!(C3.cut&&C3.cut.k==="c5p6dome"&&C3.cut.t<1100))P6D.bar=Math.max(0,P6D.bar-0.04);}
-function p6DomeStep(){const S=p6S();if(dead)return;p6DomeTick();if(C3.cut){return;}if(modal)return;if(c3TaskStep())return;
+  if(p6S().wallOpen)P6D.bar=1;else if(!P6D.mem.length&&P6D.bar>0&&!(C3.cut&&C3.cut.k==="c5p6dome"&&C3.cut.t<1100))P6D.bar=Math.max(0,P6D.bar-0.04);}
+function p6DomeStep(){const S=p6S();if(dead)return;p6DomeTick();if(S.wallOpen&&!C3.cut&&!modal&&player.x<P6_BAR-6){c2Save("brain");c7Go("brain","dome");return;}if(C3.cut){return;}if(modal)return;if(c3TaskStep())return;
   p6DomeLights();
   if(player.x>P6_DW-8&&!C3.cut){c7Go("fol","dome");return;}
   c5Pick((it)=>{const k=it.id.slice(3);if(k==="dbar")return{r:30,label:"THE FLESH WALL"};if(k==="dsign")return{r:22,label:"READ THE SIGN"};if(k==="dhatch")return S.hatch?{r:18,label:"GO DOWN"}:{r:22,label:"PRY THE HATCH"};return null;});}
 function p6DomeUse(e){const k=e.id.slice(3),S=p6S();if(C3.cut||C3.task)return!0;
-  if(k==="dbar"){c3CutStart("c5p6bar");return!0;}
+  if(k==="dbar"){if(S.wallOpen)return!0;if(S.up){$sx("click");toast("<b>THE FLESH WALL.</b> Your new weapon can blast it. Aim at it and <b>SHOOT</b> (F / K / the shoot button).",3600);return!0;}c3CutStart("c5p6bar");return!0;}
   if(k==="dsign"){$sx("card");toast("<b>A GREEN SIGN, STILL GLOWING:</b> EMERGENCY ROUTE &rarr;<br>Below it, a steel hatch with four bolts, strangled by sinew. In small print: <i>IN CASE OF BREACH, LIFT THE PLATE AND DESCEND. DO NOT SEAL.</i>",7000);S.sign=1;updateGuide();return!0;}
   if(k==="dhatch"){if(S.hatch){c3CutStart("c5p6down");return!0;}
     if(!inv.includes("pcrow")){$sx("locked");toast("The plate won't budge. You need something to lever it with.",2600);return!0;}
     p6PryOpen();return!0;}
   return!0;}
-function p6DomeGuide(){const S=p6S();
+function p6DomeGuide(){const S=p6S();if(S.up&&!S.wallOpen)return p6Q("<b>Blast the flesh wall.</b><br>Stand back and <b>SHOOT</b> it with your new weapon (F / K).");if(S.wallOpen)return p6Q("<b>The wall is open.</b><br>Go <b>LEFT</b> through the opening.");
   if(S.hatch)return p6Q("<b>The hatch is open.</b><br>Climb <b>DOWN</b> the emergency route.");
   if(!S.dscene)return p6Q("<b>The Dome.</b><br>Look around.");
   return p6Q("<b>The flesh wall blocks the next chamber.</b><br>"+(S.bartried?"&#10004; ":"&#9744; ")+"Try the flesh wall<br>"+(S.sign?"&#10004; ":"&#9744; ")+"Find the emergency route sign<br>&#9744; <b>Pry the hatch</b> off with your crowbar");}
-function p6DomeArrow(){const S=p6S();if(C3.cut||S.dome<1)return;p6Arrow(S.hatch||S.bartried?P6_HATCH:P6_BAR+34);}
+function p6DomeArrow(){const S=p6S();if(C3.cut||S.dome<1)return;if(S.wallOpen)return p6Arrow(10);if(S.up)return p6Arrow(P6_BAR+70);p6Arrow(S.hatch||S.bartried?P6_HATCH:P6_BAR+34);}
 /* ---------------- the heartbeat pry: pull when the flesh relaxes ---------------- */
 var P6PR=null;
 const P6_PRYWHY=["<b>WHY IT WORKS:</b> a crowbar is a lever, but a muscle grips hardest while it is TENSED. After each beat it relaxes for a moment, and that is when you can pull.","<b>WHY IT WORKS:</b> a heartbeat has two sounds: <i>lub</i> (the valves between the chambers snap shut) and <i>dub</i> (the exit valves shut). The muscle relaxes right after: that is the green window.","<b>WHY IT WORKS:</b> the bolts are only weak in one direction. A steady pull along the strap does nothing; a pull timed with the relaxed moment adds the muscle's slack to yours.","<b>WHY IT WORKS:</b> every pull stretches the sinew a little farther until the last bolt snaps. Small timed forces add up."];
@@ -120,12 +120,12 @@ function p6CutDown(c){const t=c.t;p6DomeTick();p6DomeLights();c.cx=c3Clamp(P6_HA
 {const _s=c7Step;c7Step=function(){if(room==="dome"){C5.t++;p6DomeStep();return;}return _s();};}
 {const _u=c7Use;c7Use=function(e){if(room==="dome")return p6DomeUse(e);return _u(e);};}
 {const _e=c7Enter;c7Enter=function(t){if(t!=="dome")return _e(t);const S=p6S();C3.lie=0;C7G=null;C5GN=null;C5PR=null;C5TR=null;C5CK=null;P6.hide=0;P6.al=0;P6D.mem=[];P6D.bar=0;
-  player.y=C2_FLOOR;player.face=-1;player.x=S.from==="dark"?P6_HATCH+24:P6_DW-70;camX=c3Clamp(player.x-96,0,P6_DW-192);const from=S.from;S.from="";
+  player.y=C2_FLOOR;player.face=-1;player.x=S.from==="dark"?P6_HATCH+24:S.from==="lab"?P6_BAR+70:S.from==="brain"?P6_BAR+8:P6_DW-70;camX=c3Clamp(player.x-96,0,P6_DW-192);const from=S.from;S.from="";
   if(!S.dscene){S.dscene=0;c2Save("dome");c3CutStart("c5p6dome");}updateGuide();};}
 {const _b=c7Back;c7Back=function(){if(room==="dome")return p6DomeBack();return _b();};}
 {const _f=c7Front;c7Front=function(){if(room==="dome")return p6DomeFront();return _f();};}
 {const _t=c7Tint;c7Tint=function(){if(room==="dome")return p6DomeTint();return _t();};}
-{const _w=c7Walls;c7Walls=function(){if(room==="dome"){const S=p6S();const lo=S.dscene?P6_BAR+26:P6_BAR+26;if(player.x<lo){player.x=lo;player.vx=0;}if(player.x>P6_DW-6)player.x=P6_DW-6;return!0;}return _w();};}
+{const _w=c7Walls;c7Walls=function(){if(room==="dome"){const S=p6S();const lo=S.wallOpen?14:P6_BAR+26;if(player.x<lo){player.x=lo;player.vx=0;}if(player.x>P6_DW-6)player.x=P6_DW-6;return!0;}return _w();};}
 {const _g=c7Guide;c7Guide=function(){if(room==="dome")return p6DomeGuide();return _g();};}
 {const _a=c7Arrow;c7Arrow=function(){if(room==="dome")return p6DomeArrow();return _a();};}
 {const _x=c5Esc;c5Esc=function(){const e=qs("#p6Pry");if(e&&!e.hidden){p6PryClose();return!0;}return _x();};}

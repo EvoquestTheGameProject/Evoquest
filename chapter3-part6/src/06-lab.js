@@ -5,16 +5,10 @@
 const P6_LB=240,P6_LD=26;
 /* every searchable spot: [id, x, label, item, task frames, colour, [text when found], key needed] */
 const P6_LSPOT=[
-  ["syr",405,"SEARCH THE MEDICAL CART","vsyr",26,"#c8e8f0","<b>THE MEDICAL CART.</b> Sealed gloves, bandages, a bag of saline… and a rack of hollow needles. Just what a fine jet needs."],
   ["tape5",325,"LOOK BEHIND THE TUBE","vhs5",26,"#7a828a","<b>BEHIND THE TUBE.</b> A cable duct, and wedged in it, a tape with a cracked case."],
   ["tape2",565,"SEARCH THE SAMPLE DRAWERS","vhs2",24,"#5a626a","<b>SAMPLE DRAWERS.</b> Rows of labelled slides, all dust. At the back, a dusty tape."],
-  ["gland",615,"BREAK THE TUBE","vgland",44,"#8aff6a","","crow"],
-  ["pipe",690,"SEARCH THE STEEL SHELF","vpipe",24,"#9aa4ae","<b>THE STEEL SHELF.</b> Offcuts of steel bar and a few lengths of seamless pipe. One is perfect."],
-  ["coil",760,"SEARCH THE TOOL CABINET","vcoil",24,"#c87a3a","<b>THE TOOL CABINET.</b> Screwdrivers, a hacksaw, a reel of enamelled copper wire wound on a spool. A coil, almost."],
-  ["gauge",885,"CHECK THE PIPE PANEL","vgauge",26,"#d8d0b0","<b>THE PIPE PANEL.</b> A wall of pipes with a row of dials. One dial hangs loose on its pipe: you can unscrew it."],
   ["tape3",945,"OPEN THE LOCKER","vhs3",26,"#6a747c","<b>THE LOCKER.</b> A jacket, a thermos, a photo of two kids. And a tape."],
   ["tape4",1150,"SEARCH THE TAPE SHELF","vhs4",24,"#6a747c","<b>THE TAPE SHELF.</b> Rows of cases, mostly empty. One still has its tape."],
-  ["power",1205,"POWER LOCKER","vcell",24,"#ffd23a","<b>THE POWER LOCKER.</b> The card reader beeps green. Inside: a rack of charged cells.","vkey"],
   ["tape6",1278,"SEARCH THE RANGE LOCKER","vhs6",24,"#9ab0c8","<b>THE RANGE LOCKER.</b> Ear defenders, safety glasses, and a taped-shut cassette marked: WEAPONS TEST."]];
 P6_LSPOT.forEach((q)=>rooms.slab.ints.push({id:"c5_"+q[0],x:q[1],r:0,label:q[2]}));
 rooms.slab.ints.push({id:"c5_lbench",x:150,r:0,label:"CLEAN WORKBENCH"},{id:"c5_lbp",x:222,r:0,label:"READ THE BLUEPRINT"},{id:"c5_ltv",x:1085,r:0,label:"THE TV"},{id:"c5_ldoor",x:22,r:0,label:"BACK INTO THE DARK"});
@@ -45,7 +39,7 @@ function p6LabTick(){P6L.t++;P6.t++;C7.t++;P6L.flash>0&&(P6L.flash=Math.max(0,P6
 function p6LabStep(){const S=p6S();if(dead)return;p6LabTick();if(C3.cut)return;if(modal)return;if(c3TaskStep())return;
   p6LabLights();p6WeaponLab&&p6WeaponLab();
   c5Pick((it)=>{const k=it.id.slice(3);
-    if(k==="lrack")return{r:18,label:"REFILL VENOM"};if(k==="lbench")return{r:34,label:"CLEAN WORKBENCH"};if(k==="lbp")return{r:18,label:"READ THE BLUEPRINT"};if(k==="ltv")return{r:20,label:"THE TV"};if(k==="ldoor")return{r:16,label:"BACK INTO THE DARK"};
+    if(k==="lrack")return{r:18,label:"REFILL VENOM"};if(k==="llift")return{r:22,label:"MAINTENANCE LIFT"};if(k==="lbench")return{r:34,label:"CLEAN WORKBENCH"};if(k==="lbp")return{r:18,label:"READ THE BLUEPRINT"};if(k==="ltv")return{r:20,label:"THE TV"};if(k==="ldoor")return{r:16,label:"BACK INTO THE DARK"};
     const sp=P6_LSPOT.find((q)=>q[0]===k);if(sp){if(S.found[k])return null;return{r:sp[0]==="power"||sp[0]==="desk"?22:18,label:sp[2]};}return null;});}
 function p6LabGot(sp){const S=p6S();S.found[sp[0]]=1;const id=sp[3];S.tapes=S.tapes||[];if(P6_TAPES.indexOf(id)>=0)S.tapes.push(id);
   inv.push(id);got.add(id);$sx("pickup");updateBag();c2Save("slab");updateGuide();sp[6]&&toast(sp[6],6200);setTimeout(()=>{if(!modal)ia(id);},900);}
@@ -89,7 +83,7 @@ function p6CutLab(c){const t=c.t,S=p6S();p6LabTick();p6LabLights();c.cx=null;
 {const _s=c7Step;c7Step=function(){if(room==="slab"){C5.t++;p6LabStep();return;}return _s();};}
 {const _u=c7Use;c7Use=function(e){if(room==="slab")return p6LabUse(e);return _u(e);};}
 {const _e=c7Enter;c7Enter=function(t){if(t!=="slab")return _e(t);const S=p6S();C3.lie=0;C7G=null;C5GN=null;C5PR=null;C5TR=null;C5CK=null;P6.hide=0;S.from="";P6L.flash=0;
-  player.y=C2_FLOOR;player.face=1;player.x=S.lab?(S.up&&S.test?1300:70):60;camX=c3Clamp(player.x-96,0,P6_LW-192);
+  player.y=C2_FLOOR;player.face=1;player.x=S.lab?(S.up?1300:70):60;camX=c3Clamp(player.x-96,0,P6_LW-192);
   if(!S.lab){c2Save("slab");c3CutStart("c5p6lab");}updateGuide();};}
 {const _b=c7Back;c7Back=function(){if(room==="slab")return p6LabBack();return _b();};}
 {const _f=c7Front;c7Front=function(){if(room==="slab")return p6LabFront();return _f();};}

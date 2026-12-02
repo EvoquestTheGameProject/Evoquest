@@ -8207,14 +8207,14 @@ function p6Echo(d){/* the reply comes back later the farther away the wall is */
 /* ---------------- retry: back to the last checkpoint of the new part ---------------- */
 {const _r=c5Retry;c5Retry=function(){if(!p6Is())return _r();const S=p6S();qs("#gd").hidden=!0;dead=!1;hp=5;invuln=60;player.kb=0;shots=[];won=0;fadeNow=1;fadeTo=0;C3.task=null;C3.busy=0;C3.cut=null;tnBars(0);P6.hide=0;P6.al=0;P6.noise=0;
   enterRoom(room,"R");p6Respawn();updateBag();updateHud();updateGuide();return!0;};}
-function p6Respawn(){const S=p6S();if(room==="fol")p6FolInit(!0);else if(room==="dark")p6DarkRespawn();else{player.y=C2_FLOOR;}}
+function p6Respawn(){const S=p6S();if(room==="fol")p6FolInit(!0);else if(room==="dark")p6DarkRespawn();else if(room==="boss")p6BossRespawn();else{player.y=C2_FLOOR;}}
 function p6Die(title,txt){if(dead||Eo.god)return;C3.task=null;C3.busy=0;P6.hide=0;c2Die(title,txt);}
 
 /* ---------------- overlay look (shared by the new screens) ---------------- */
 function p6Css(){c5Css();if(qs("#p6Css"))return;const st=document.createElement("style");st.id="p6Css";
   st.textContent=".p6cv{width:100%;max-height:calc(100vh - 290px);object-fit:contain;image-rendering:pixelated;background:#0c0a08;border:2px solid #3a3a40;display:block;margin:6px auto}"+
   ".p6msg{min-height:34px;text-align:left;font-size:8px;line-height:1.8;padding:6px 8px;background:#05070ce6;border:2px solid #2a3a5a;margin:4px 0;color:#dfe8f8}.p6msg .ok{color:#8aff9a}.p6msg .no{color:#ffb08a}.p6msg .hint{color:#bfe0ff}"+
-  "#p6Pry,#p6Bench,#p6Tv,#p6Pick,#p6End,#p6Tool{z-index:60}.p6row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}.p6row .gbtn{flex:0 1 auto}"+
+  "#p6Pry,#p6Bench,#p6Tv,#p6Pick,#p6End,#p6Tool,#p6Eeg{z-index:60}.p6row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}.p6row .gbtn{flex:0 1 auto}"+
   ".p6grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:6px 0}.p6slot{border:2px solid #3a4a6a;background:#0a1020;padding:4px;text-align:center;font-size:6px;line-height:1.5;color:#b8c8e8;cursor:pointer;min-height:64px}.p6slot.sel{border-color:#ffe070;color:#ffe070}.p6slot.off{opacity:.35}.p6slot canvas{width:32px;height:32px;image-rendering:pixelated;display:block;margin:0 auto 2px}"+
   ".p6cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.p6card{border:2px solid #3a4a6a;background:#0a1020;padding:8px;font-size:7px;line-height:1.7;color:#cfe0ff;text-align:left;cursor:pointer}.p6card h4{margin:0 0 6px;color:#ffe070;font-size:9px}.p6card.sel{border-color:#8aff9a;box-shadow:0 0 12px #3aff7a66}.p6card canvas{width:100%;height:auto;image-rendering:pixelated;background:#05070c;border:1px solid #223;display:block;margin-bottom:6px}.p6bar{height:5px;background:#1a2438;margin:2px 0 5px}.p6bar i{display:block;height:100%;background:#7fd8ff}"+
   "@media (max-width:700px){.p6cards{grid-template-columns:1fr}}";
@@ -8434,23 +8434,23 @@ function p6DomeTick(){P6.t++;P6D.bt++;C7.t++;const b=P6D.bt%96;
     else if(m.b&&m.tx!=null){const dx=m.tx-m.x;if(Math.abs(dx)>1.2){m.x+=Math.sign(dx)*0.5;m.f=Math.sign(dx);m.idle=0;}else{m.idle=1;if(!m.eat){m.eat=1;m.et=0;}}
       if(m.eat){m.et++;P6D.bar=Math.min(1,m.et/50);if(m.et>60){m.x-=0.35;}if(m.et>110){m.gone=1;}}}}
   P6D.mem=P6D.mem.filter((m)=>!m.gone);
-  if(!P6D.mem.length&&P6D.bar>0&&!(C3.cut&&C3.cut.k==="c5p6dome"&&C3.cut.t<1100))P6D.bar=Math.max(0,P6D.bar-0.04);}
-function p6DomeStep(){const S=p6S();if(dead)return;p6DomeTick();if(C3.cut){return;}if(modal)return;if(c3TaskStep())return;
+  if(p6S().wallOpen)P6D.bar=1;else if(!P6D.mem.length&&P6D.bar>0&&!(C3.cut&&C3.cut.k==="c5p6dome"&&C3.cut.t<1100))P6D.bar=Math.max(0,P6D.bar-0.04);}
+function p6DomeStep(){const S=p6S();if(dead)return;p6DomeTick();if(S.wallOpen&&!C3.cut&&!modal&&player.x<P6_BAR-6){c2Save("brain");c7Go("brain","dome");return;}if(C3.cut){return;}if(modal)return;if(c3TaskStep())return;
   p6DomeLights();
   if(player.x>P6_DW-8&&!C3.cut){c7Go("fol","dome");return;}
   c5Pick((it)=>{const k=it.id.slice(3);if(k==="dbar")return{r:30,label:"THE FLESH WALL"};if(k==="dsign")return{r:22,label:"READ THE SIGN"};if(k==="dhatch")return S.hatch?{r:18,label:"GO DOWN"}:{r:22,label:"PRY THE HATCH"};return null;});}
 function p6DomeUse(e){const k=e.id.slice(3),S=p6S();if(C3.cut||C3.task)return!0;
-  if(k==="dbar"){c3CutStart("c5p6bar");return!0;}
+  if(k==="dbar"){if(S.wallOpen)return!0;if(S.up){$sx("click");toast("<b>THE FLESH WALL.</b> Your new weapon can blast it. Aim at it and <b>SHOOT</b> (F / K / the shoot button).",3600);return!0;}c3CutStart("c5p6bar");return!0;}
   if(k==="dsign"){$sx("card");toast("<b>A GREEN SIGN, STILL GLOWING:</b> EMERGENCY ROUTE &rarr;<br>Below it, a steel hatch with four bolts, strangled by sinew. In small print: <i>IN CASE OF BREACH, LIFT THE PLATE AND DESCEND. DO NOT SEAL.</i>",7000);S.sign=1;updateGuide();return!0;}
   if(k==="dhatch"){if(S.hatch){c3CutStart("c5p6down");return!0;}
     if(!inv.includes("pcrow")){$sx("locked");toast("The plate won't budge. You need something to lever it with.",2600);return!0;}
     p6PryOpen();return!0;}
   return!0;}
-function p6DomeGuide(){const S=p6S();
+function p6DomeGuide(){const S=p6S();if(S.up&&!S.wallOpen)return p6Q("<b>Blast the flesh wall.</b><br>Stand back and <b>SHOOT</b> it with your new weapon (F / K).");if(S.wallOpen)return p6Q("<b>The wall is open.</b><br>Go <b>LEFT</b> through the opening.");
   if(S.hatch)return p6Q("<b>The hatch is open.</b><br>Climb <b>DOWN</b> the emergency route.");
   if(!S.dscene)return p6Q("<b>The Dome.</b><br>Look around.");
   return p6Q("<b>The flesh wall blocks the next chamber.</b><br>"+(S.bartried?"&#10004; ":"&#9744; ")+"Try the flesh wall<br>"+(S.sign?"&#10004; ":"&#9744; ")+"Find the emergency route sign<br>&#9744; <b>Pry the hatch</b> off with your crowbar");}
-function p6DomeArrow(){const S=p6S();if(C3.cut||S.dome<1)return;p6Arrow(S.hatch||S.bartried?P6_HATCH:P6_BAR+34);}
+function p6DomeArrow(){const S=p6S();if(C3.cut||S.dome<1)return;if(S.wallOpen)return p6Arrow(10);if(S.up)return p6Arrow(P6_BAR+70);p6Arrow(S.hatch||S.bartried?P6_HATCH:P6_BAR+34);}
 /* ---------------- the heartbeat pry: pull when the flesh relaxes ---------------- */
 var P6PR=null;
 const P6_PRYWHY=["<b>WHY IT WORKS:</b> a crowbar is a lever, but a muscle grips hardest while it is TENSED. After each beat it relaxes for a moment, and that is when you can pull.","<b>WHY IT WORKS:</b> a heartbeat has two sounds: <i>lub</i> (the valves between the chambers snap shut) and <i>dub</i> (the exit valves shut). The muscle relaxes right after: that is the green window.","<b>WHY IT WORKS:</b> the bolts are only weak in one direction. A steady pull along the strap does nothing; a pull timed with the relaxed moment adds the muscle's slack to yours.","<b>WHY IT WORKS:</b> every pull stretches the sinew a little farther until the last bolt snaps. Small timed forces add up."];
@@ -8534,12 +8534,12 @@ function p6CutDown(c){const t=c.t;p6DomeTick();p6DomeLights();c.cx=c3Clamp(P6_HA
 {const _s=c7Step;c7Step=function(){if(room==="dome"){C5.t++;p6DomeStep();return;}return _s();};}
 {const _u=c7Use;c7Use=function(e){if(room==="dome")return p6DomeUse(e);return _u(e);};}
 {const _e=c7Enter;c7Enter=function(t){if(t!=="dome")return _e(t);const S=p6S();C3.lie=0;C7G=null;C5GN=null;C5PR=null;C5TR=null;C5CK=null;P6.hide=0;P6.al=0;P6D.mem=[];P6D.bar=0;
-  player.y=C2_FLOOR;player.face=-1;player.x=S.from==="dark"?P6_HATCH+24:P6_DW-70;camX=c3Clamp(player.x-96,0,P6_DW-192);const from=S.from;S.from="";
+  player.y=C2_FLOOR;player.face=-1;player.x=S.from==="dark"?P6_HATCH+24:S.from==="lab"?P6_BAR+70:S.from==="brain"?P6_BAR+8:P6_DW-70;camX=c3Clamp(player.x-96,0,P6_DW-192);const from=S.from;S.from="";
   if(!S.dscene){S.dscene=0;c2Save("dome");c3CutStart("c5p6dome");}updateGuide();};}
 {const _b=c7Back;c7Back=function(){if(room==="dome")return p6DomeBack();return _b();};}
 {const _f=c7Front;c7Front=function(){if(room==="dome")return p6DomeFront();return _f();};}
 {const _t=c7Tint;c7Tint=function(){if(room==="dome")return p6DomeTint();return _t();};}
-{const _w=c7Walls;c7Walls=function(){if(room==="dome"){const S=p6S();const lo=S.dscene?P6_BAR+26:P6_BAR+26;if(player.x<lo){player.x=lo;player.vx=0;}if(player.x>P6_DW-6)player.x=P6_DW-6;return!0;}return _w();};}
+{const _w=c7Walls;c7Walls=function(){if(room==="dome"){const S=p6S();const lo=S.wallOpen?14:P6_BAR+26;if(player.x<lo){player.x=lo;player.vx=0;}if(player.x>P6_DW-6)player.x=P6_DW-6;return!0;}return _w();};}
 {const _g=c7Guide;c7Guide=function(){if(room==="dome")return p6DomeGuide();return _g();};}
 {const _a=c7Arrow;c7Arrow=function(){if(room==="dome")return p6DomeArrow();return _a();};}
 {const _x=c5Esc;c5Esc=function(){const e=qs("#p6Pry");if(e&&!e.hidden){p6PryClose();return!0;}return _x();};}
@@ -8931,16 +8931,10 @@ function p6IconPaint(k,t){const S=P6C.steel,D=P6C.dark,B=P6C.brass,box=(x,y,w,h,
 const P6_LB=240,P6_LD=26;
 /* every searchable spot: [id, x, label, item, task frames, colour, [text when found], key needed] */
 const P6_LSPOT=[
-  ["syr",405,"SEARCH THE MEDICAL CART","vsyr",26,"#c8e8f0","<b>THE MEDICAL CART.</b> Sealed gloves, bandages, a bag of saline… and a rack of hollow needles. Just what a fine jet needs."],
   ["tape5",325,"LOOK BEHIND THE TUBE","vhs5",26,"#7a828a","<b>BEHIND THE TUBE.</b> A cable duct, and wedged in it, a tape with a cracked case."],
   ["tape2",565,"SEARCH THE SAMPLE DRAWERS","vhs2",24,"#5a626a","<b>SAMPLE DRAWERS.</b> Rows of labelled slides, all dust. At the back, a dusty tape."],
-  ["gland",615,"BREAK THE TUBE","vgland",44,"#8aff6a","","crow"],
-  ["pipe",690,"SEARCH THE STEEL SHELF","vpipe",24,"#9aa4ae","<b>THE STEEL SHELF.</b> Offcuts of steel bar and a few lengths of seamless pipe. One is perfect."],
-  ["coil",760,"SEARCH THE TOOL CABINET","vcoil",24,"#c87a3a","<b>THE TOOL CABINET.</b> Screwdrivers, a hacksaw, a reel of enamelled copper wire wound on a spool. A coil, almost."],
-  ["gauge",885,"CHECK THE PIPE PANEL","vgauge",26,"#d8d0b0","<b>THE PIPE PANEL.</b> A wall of pipes with a row of dials. One dial hangs loose on its pipe: you can unscrew it."],
   ["tape3",945,"OPEN THE LOCKER","vhs3",26,"#6a747c","<b>THE LOCKER.</b> A jacket, a thermos, a photo of two kids. And a tape."],
   ["tape4",1150,"SEARCH THE TAPE SHELF","vhs4",24,"#6a747c","<b>THE TAPE SHELF.</b> Rows of cases, mostly empty. One still has its tape."],
-  ["power",1205,"POWER LOCKER","vcell",24,"#ffd23a","<b>THE POWER LOCKER.</b> The card reader beeps green. Inside: a rack of charged cells.","vkey"],
   ["tape6",1278,"SEARCH THE RANGE LOCKER","vhs6",24,"#9ab0c8","<b>THE RANGE LOCKER.</b> Ear defenders, safety glasses, and a taped-shut cassette marked: WEAPONS TEST."]];
 P6_LSPOT.forEach((q)=>rooms.slab.ints.push({id:"c5_"+q[0],x:q[1],r:0,label:q[2]}));
 rooms.slab.ints.push({id:"c5_lbench",x:150,r:0,label:"CLEAN WORKBENCH"},{id:"c5_lbp",x:222,r:0,label:"READ THE BLUEPRINT"},{id:"c5_ltv",x:1085,r:0,label:"THE TV"},{id:"c5_ldoor",x:22,r:0,label:"BACK INTO THE DARK"});
@@ -8971,7 +8965,7 @@ function p6LabTick(){P6L.t++;P6.t++;C7.t++;P6L.flash>0&&(P6L.flash=Math.max(0,P6
 function p6LabStep(){const S=p6S();if(dead)return;p6LabTick();if(C3.cut)return;if(modal)return;if(c3TaskStep())return;
   p6LabLights();p6WeaponLab&&p6WeaponLab();
   c5Pick((it)=>{const k=it.id.slice(3);
-    if(k==="lrack")return{r:18,label:"REFILL VENOM"};if(k==="lbench")return{r:34,label:"CLEAN WORKBENCH"};if(k==="lbp")return{r:18,label:"READ THE BLUEPRINT"};if(k==="ltv")return{r:20,label:"THE TV"};if(k==="ldoor")return{r:16,label:"BACK INTO THE DARK"};
+    if(k==="lrack")return{r:18,label:"REFILL VENOM"};if(k==="llift")return{r:22,label:"MAINTENANCE LIFT"};if(k==="lbench")return{r:34,label:"CLEAN WORKBENCH"};if(k==="lbp")return{r:18,label:"READ THE BLUEPRINT"};if(k==="ltv")return{r:20,label:"THE TV"};if(k==="ldoor")return{r:16,label:"BACK INTO THE DARK"};
     const sp=P6_LSPOT.find((q)=>q[0]===k);if(sp){if(S.found[k])return null;return{r:sp[0]==="power"||sp[0]==="desk"?22:18,label:sp[2]};}return null;});}
 function p6LabGot(sp){const S=p6S();S.found[sp[0]]=1;const id=sp[3];S.tapes=S.tapes||[];if(P6_TAPES.indexOf(id)>=0)S.tapes.push(id);
   inv.push(id);got.add(id);$sx("pickup");updateBag();c2Save("slab");updateGuide();sp[6]&&toast(sp[6],6200);setTimeout(()=>{if(!modal)ia(id);},900);}
@@ -9015,7 +9009,7 @@ function p6CutLab(c){const t=c.t,S=p6S();p6LabTick();p6LabLights();c.cx=null;
 {const _s=c7Step;c7Step=function(){if(room==="slab"){C5.t++;p6LabStep();return;}return _s();};}
 {const _u=c7Use;c7Use=function(e){if(room==="slab")return p6LabUse(e);return _u(e);};}
 {const _e=c7Enter;c7Enter=function(t){if(t!=="slab")return _e(t);const S=p6S();C3.lie=0;C7G=null;C5GN=null;C5PR=null;C5TR=null;C5CK=null;P6.hide=0;S.from="";P6L.flash=0;
-  player.y=C2_FLOOR;player.face=1;player.x=S.lab?(S.up&&S.test?1300:70):60;camX=c3Clamp(player.x-96,0,P6_LW-192);
+  player.y=C2_FLOOR;player.face=1;player.x=S.lab?(S.up?1300:70):60;camX=c3Clamp(player.x-96,0,P6_LW-192);
   if(!S.lab){c2Save("slab");c3CutStart("c5p6lab");}updateGuide();};}
 {const _b=c7Back;c7Back=function(){if(room==="slab")return p6LabBack();return _b();};}
 {const _f=c7Front;c7Front=function(){if(room==="slab")return p6LabFront();return _f();};}
@@ -9234,7 +9228,7 @@ function p6BenchOpen(){const S=p6S();p6Css();
   el.onclick=(ev)=>{const b=ev.target.closest&&ev.target.closest("[data-p6b]");if(b&&!b.disabled)p6BenchAct(b.dataset.p6b);};
   el.__stop=()=>{if(P6B)cancelAnimationFrame(P6B.raf);};
   const loop=()=>{if(!P6B)return;P6B.raf=requestAnimationFrame(loop);if(window.__evoPaused)return;P6B.t++;p6BenchPaint();};P6B.raf=requestAnimationFrame(loop);
-  p6BenchStage(S.dis?(S.made.vupcore?"The <b>Upgrade Core</b> is ready. Choose your new weapon.":"Pick the parts that belong together and press <b>COMBINE</b>. Look at the blueprint on the wall if you're unsure what goes with what."):"The Venom Blaster is jammed with dried venom. Take it apart <b>safely</b>: press the four steps in the right order. Think about what could go wrong with a pressurised tank.");$sx("click");}
+  p6BenchStage(S.dis?(S.made.vupcore?"The <b>Upgrade Core</b> is ready. Choose your new weapon.":"Build the Upgrade Core in three steps. Think like an engineer: pick the right material for each job."):"The Venom Blaster is jammed with dried venom. Take it apart <b>safely</b>: press the four steps in the right order. Think about what could go wrong with a pressurised tank.");$sx("click");}
 function p6BenchClose(){const el=qs("#p6Bench");if(P6B)cancelAnimationFrame(P6B.raf);P6B=null;if(!el||el.hidden)return;el.hidden=!0;modal=0;updateGuide();}
 function p6BenchMsg(h){const m=qs("#p6bMsg");m&&(m.innerHTML=h);}
 function p6BenchStage(msg){const S=p6S(),st=qs("#p6bStage");if(!st||!P6B)return;
@@ -9243,10 +9237,7 @@ function p6BenchStage(msg){const S=p6S(),st=qs("#p6bStage");if(!st||!P6B)return;
     st.innerHTML='<div class="p6row">'+P6B.order.map((i)=>'<button class="gbtn alt" data-p6b="step:'+i+'"'+(P6B.steps.indexOf(i)>=0?" disabled":"")+">"+(P6B.steps.indexOf(i)>=0?"&#10004; ":"")+L[i]+"</button>").join("")+"</div>";}
   else if(S.made.vupcore&&!S.up){st.innerHTML='<div class="p6row"><button class="gbtn" data-p6b="choose">CHOOSE THE NEW WEAPON</button></div>';}
   else if(S.up){st.innerHTML='<div class="p6row">Your '+items[S.up].n+" is built. Nothing left to craft here.</div>";}
-  else{const ing=p6Craftable();let h='<div class="p6grid">';ing.forEach((id,i)=>{const sel=P6B.sel.indexOf(i)>=0;h+='<div class="p6slot'+(sel?" sel":"")+'" data-p6b="sel:'+i+'" tabindex="0" role="button" aria-pressed="'+sel+'"><canvas width="24" height="24" data-ic="'+id+'"></canvas>'+items[id].n+"</div>";});
-    h+="</div>";if(!ing.length)h='<div class="p6row">You have no parts yet. Search the lab.</div>';
-    st.innerHTML=h+'<div class="p6row"><button class="gbtn" data-p6b="combine">COMBINE</button><button class="gbtn alt" data-p6b="clear">CLEAR</button></div>';
-    st.querySelectorAll("canvas[data-ic]").forEach((cv)=>{const ic=p6Icon(cv.dataset.ic),g=cv.getContext("2d");g.imageSmoothingEnabled=!1;const draw=()=>{g.clearRect(0,0,24,24);g.drawImage(ic,0,0,24,24);};if(ic&&ic.complete===!1)ic.onload=draw;else if(ic)draw();});}
+  else{p6WsStage(st,msg==null);}
   msg!=null&&p6BenchMsg(msg);}
 function p6BenchAct(a){const S=p6S();if(!P6B||P6B.busy)return;$sx("click");
   if(a.slice(0,5)==="step:"){const i=+a.slice(5),need=P6B.steps.length;
@@ -9257,6 +9248,7 @@ function p6BenchAct(a){const S=p6S();if(!P6B||P6B.busy)return;$sx("click");
     if(P6B.steps.length>=4){P6B.busy=1;setTimeout(()=>{if(!P6B)return;S.dis=1;inv=inv.filter((t)=>t!=="blaster");["barrel","handle","fullcan"].forEach((t)=>{inv.includes(t)||inv.push(t);got.add(t);});hasGun=!1;P6B.busy=0;updateBag();updateHud();c2Save("slab");updateGuide();$sx("success");
         p6BenchStage('<b class="ok">THE BLASTER IS IN PIECES.</b> You get back the <b>barrel</b>, the <b>grip</b> and the <b>canister</b>, now clean. They will be part of the new weapon. Now to find parts for an <b>Upgrade Core</b>: read the <b>blueprint</b> on the wall, then search the lab.');},900);}
     p6BenchStage(null);return;}
+  if(a.slice(0,4)==="ans:")return p6WsAnswer(+a.slice(4));
   if(a.slice(0,4)==="sel:"){const i=+a.slice(4),k=P6B.sel.indexOf(i);k>=0?P6B.sel.splice(k,1):P6B.sel.length<4&&P6B.sel.push(i);p6BenchStage(null);return;}
   if(a==="clear"){P6B.sel=[];p6BenchStage("Cleared.");return;}
   if(a==="choose"){p6PickOpen();return;}
@@ -9382,7 +9374,7 @@ GM.c3.p6=()=>p6S();
    lingering cloud for crowds) and Hypervex (fast piercing sniper shot, headshots, hits harder the further it flies).
    They work in every room of this part of the game. Anything that wants to be shot adds itself to P6W.tg. The lab's test
    range does exactly that, so you can try your choice on the target it was built for. */
-function p6Tgs(){return room==="slab"?P6W.tg:[];}
+function p6Tgs(){return P6W.tg.filter((t)=>t.room===room);}
 var P6W={k:null,cd:0,shots:[],tg:[],clouds:[],beams:[],fl:[],idle:0,regen:0,rt:0,kills:0,pods:0,far:0,gloat:0};
 const P6_RX=1262;/* the firing line */
 function p6WDef(){const S=c7S(),P=S&&S.p6;return P&&P.up?P6_WDEF[P.up]:null;}
@@ -9393,8 +9385,9 @@ function p6RangeInit(){P6W.tg=[];const g=C2_FLOOR;
   for(let i=0;i<8;i++)P6W.tg.push({id:"pod"+i,x:1330+(i%4)*9,y:g-(i<4?5:19),w:8,h:8,hp:5,max:5,armor:0,kind:"pod",head:null,flash:0,ven:null,rt:0,ph:i*13});
   P6W.tg.push({id:"far",x:1488,y:g,w:8,h:22,hp:10,max:10,armor:0,kind:"far",head:{oy:-19,r:3.4},flash:0,ven:null,rt:0});}
 function p6TgBox(t){return{x0:t.x-t.w/2,x1:t.x+t.w/2,y0:t.y-t.h-(t.kind==="pod"?4:0),y1:t.y-(t.kind==="pod"?4:0)};}
-function p6TgHit(t,dmg,opts){if(t.hp<=0)return;opts=opts||{};const d=dmg*(opts.pierce?1:(1-(t.armor||0)));t.hp-=d;t.flash=8;P6W.hitFl=1;
+function p6TgHit(t,dmg,opts){if(t.hp<=0)return;opts=opts||{};if(t.kind==="boss")return p6BossHit(t,dmg,opts);const d=dmg*(opts.pierce?1:(1-(t.armor||0)));t.hp-=d;t.flash=8;P6W.hitFl=1;
   if(opts.ven){t.ven=t.ven||{n:0,t:0};t.ven.n=Math.min(10,t.ven.n+opts.ven);t.ven.t=300;}
+  if(t.hp<=0&&t.kind==="flesh"){t.hp=0;p6FleshDead();return;}if(t.hp<=0&&t.kind==="minion"){t.hp=0;p6MinionDead(t);return;}
   if(t.hp<=0){t.hp=0;t.rt=360;t.ven=null;$sx("bossdie");p6SparkBurst(t.x,t.y-t.h/2,16);shake=Math.max(shake,t.kind==="brute"?8:2);P6W.kills++;if(t.kind==="pod")P6W.pods++;if(t.kind==="far"&&Math.abs(player.x-t.x)>150)P6W.far++;p6RangeCheck();}
   else $sx("hit");}
 function p6SparkBurst(x,y,n){for(let q=0;q<n;q++)P6W.fl.push({x,y,vx:(Math.random()-0.5)*2.4,vy:-Math.random()*2.2,g:0.1,life:26+Math.random()*10,c:["#8aff9a","#ffe070","#ffffff","#b06aff"][q%4]});}
@@ -9422,7 +9415,7 @@ function p6WeaponStep(){const S=c7S(),P=S.p6;if(!P||!P.up)return;
   if(!c7Is()||!hasGun)return;
   /* the base gun stays quiet: this weapon replaces it */
   gunCd=Math.max(gunCd,30);P6W.cd>0&&P6W.cd--;P6W.idle++;
-  if(ammo<(P6_WDEF[P.up].cap)&&P6W.idle>200&&P6W.idle%160===0){ammo++;updateHud();$sx("pickup");}
+  if(ammo<(P6_WDEF[P.up].cap)&&(room==="boss"?(P6W.idle>50&&P6W.idle%55===0):(P6W.idle>200&&P6W.idle%160===0))){ammo++;updateHud();$sx("pickup");}
   /* shots in flight */
   P6W.shots=P6W.shots.filter((s)=>{s.t++;s.x+=s.vx;if(s.vy!==undefined){s.vy+=0.085;s.y+=s.vy;}s.life--;
     let hit=0;for(const t of p6Tgs()){if(t.hp<=0)continue;const b=p6TgBox(t);if(s.x>b.x0-1.5&&s.x<b.x1+1.5&&s.y>b.y0-1.5&&s.y<b.y1+1.5){hit=t;break;}}
@@ -9434,10 +9427,10 @@ function p6WeaponStep(){const S=c7S(),P=S.p6;if(!P||!P.up)return;
   /* venom clouds burn whatever stands in them */
   P6W.clouds=P6W.clouds.filter((c)=>{c.t++;if(c.t%24===0)for(const t of p6Tgs()){if(t.hp<=0)continue;if(Math.abs(t.x-c.x)<c.r+t.w/2&&Math.abs(t.y-C2_FLOOR)<30)p6TgHit(t,0.7,{});}return c.t<c.life;});
   /* poison, and respawning targets */
-  for(const t of P6W.tg){t.flash>0&&t.flash--;if(t.ven){t.ven.t--;if(t.hp>0){t.hp-=t.ven.n*0.011*(t.armor?1:1);if(t.hp<=0){t.hp=0;t.rt=360;P6W.kills++;$sx("bossdie");p6SparkBurst(t.x,t.y-t.h/2,16);shake=Math.max(shake,8);p6RangeCheck();}}if(t.ven&&t.ven.t<=0)t.ven=null;}
+  for(const t of P6W.tg){t.flash>0&&t.flash--;if(t.ven){t.ven.t--;if(t.kind==="boss"){if(t.hp>0)p6BossHit(t,t.ven.n*0.011,{dot:1});}else if(t.hp>0){t.hp-=t.ven.n*0.011*(t.armor?1:1);if(t.hp<=0&&(t.kind==="flesh"||t.kind==="minion")){t.hp=0;t.kind==="flesh"?p6FleshDead():p6MinionDead(t);}else if(t.hp<=0){t.hp=0;t.rt=360;P6W.kills++;$sx("bossdie");p6SparkBurst(t.x,t.y-t.h/2,16);shake=Math.max(shake,8);p6RangeCheck();}}if(t.ven&&t.ven.t<=0)t.ven=null;}
     if(t.hp<=0&&t.rt>0&&--t.rt===0){t.hp=t.max;t.ven=null;if(t.id.slice(0,3)==="pod"){P6W.pods=Math.max(0,P6W.pods-0);}}}
   if(S.p6.test&&P6W.shots.length===0&&false)return;}
-function p6WeaponLab(){const S=p6S();if(!P6W.tg.length)p6RangeInit();
+function p6WeaponLab(){const S=p6S();
   if(S.up&&!C3.cut&&!modal){if(shootBuf>0||(keys.s&&S.up==="gusher")){const wantBuf=shootBuf>0;shootBuf=0;p6WFire();}}
   else if(!S.up&&!C3.cut){/* before the upgrade the old blaster is a pile of parts: no shooting */}}
 /* ---------------- drawing ---------------- */
@@ -9463,13 +9456,10 @@ function p6WeaponHud(){const S=c7S(),P=S.p6;if(!P||!P.up||!hasGun||!c7Is()||C3.c
 /* ---------------- plumbing (outermost wrappers: they cover every room of this part) ---------------- */
 {const _s=c7Step;c7Step=function(){const r=_s();const S=c7S();if(S.p6&&S.p6.up&&!C3.cut){if(room!=="slab"&&p6WOn()){if(shootBuf>0||(keys.s&&S.p6.up==="gusher")){shootBuf=0;p6WFire();}}p6WeaponStep();}return r;};}
 {const _f=c7Front;c7Front=function(){_f();p6WeaponDraw();p6LaserDraw();p6HeldDraw();};}
-/* the new weapon, in the player's hands (drawn over the old gun the engine paints) */
-function p6HeldDraw(){const P=c7S().p6;if(!P||!P.up||!hasGun||C3.cut||P6.hide||player.punch>0||modal)return;const sp=p6WeaponSprite(P.up),f=player.face,w=38,h=w*sp.height/sp.width,cx=player.x+f*12,cy=player.y-19;
-  ctx.save();ctx.translate(cx,cy);ctx.scale(f,1);ctx.drawImage(sp,0,0,sp.width,sp.height,-w*0.36,-h*0.5,w,h);ctx.restore();}
 try{const _uh=updateHud;updateHud=function(){_uh.apply(this,arguments);try{const P=c7S().p6;if(P&&P.up&&hasGun){const im=qs("#ga img");if(im)im.src=p6WeaponSprite(P.up).toDataURL();}}catch(e){}};}catch(e){}
 {const _t=c7Tint;c7Tint=function(){_t();p6WeaponHud();};}
 {const _b=c7Back;c7Back=function(){_b();if(room==="slab")p6RangeDraw();};}
-{const _e=c7Enter;c7Enter=function(t){_e(t);P6W.shots=[];P6W.beams=[];{const P=c7S().p6;if(P&&P.up&&hasGun)ammo=Math.max(ammo,P6_WDEF[P.up].cap);updateHud();}if(t==="slab"&&!P6W.tg.length)p6RangeInit();};}
+{const _e=c7Enter;c7Enter=function(t){_e(t);P6W.shots=[];P6W.beams=[];{const P=c7S().p6;if(P&&P.up&&hasGun)ammo=Math.max(ammo,P6_WDEF[P.up].cap);updateHud();}};}
 {const _u=c7Use;c7Use=function(e){if(room==="slab"&&e.id==="c5_lrack"){if(C3.cut||C3.task)return!0;const d=p6WDef();if(!d){toast("A rack of spare venom cells. Your blaster is in pieces right now.",2400);return!0;}ammo=d.cap;updateHud();$sx("pickup");p6Tone(520,0.2,"triangle",0.06,880);toast("<b>VENOM REFILLED.</b> "+d.cap+" shots.",1800);return!0;}return _u(e);};}
 rooms.slab.ints.push({id:"c5_lrack",x:P6_RX-12,r:0,label:"REFILL VENOM"});
 
@@ -9506,16 +9496,396 @@ function p6CutEnd(c){const t=c.t,S=p6S();p6LabTick();p6LabLights();c.cx=c3Clamp(
 {const _c=c5Cut;c5Cut=function(c){if(c.k==="c5p6end")return p6CutEnd(c);return _c(c);};}
 {const _s=c5Skip;c5Skip=function(c){if(c.k==="c5p6end"){c.t=Math.max(c.t,759);return;}return _s(c);};}
 function p6EndCard(){p6Css();const S=p6S(),c=p6LabCounts(),d=P6_WDEF[S.up||"gusher"];
-  const DID=["Followed a line of Evolved through the burning streets without being seen, hiding behind wrecks and dodging red eye-beams.","Reached the Dome, a hall of flesh and car wrecks, and pried open the emergency route with your crowbar, in time with its heartbeat.","Crossed total darkness by screaming and listening to the echoes, tapping touch pads with your crowbar and playing three notes to open a door.","Took the Venom Blaster apart on the clean workbench, searched the whole lab and built an Upgrade Core.","Found "+c.tapes+" of 6 VHS tapes and watched what was left of the survivors' footage.","Built the "+d.n+" and tested it on the range."];
-  const LEARN=["<b>Senses:</b> animals and people detect things by sight and by sound. Breaking the line of sight (cover) and staying quiet is how a hunter or a prey avoids being found.","<b>Echolocation:</b> sound bounces off surfaces. The longer the echo takes to return, the farther away the surface is (distance = speed &times; time &divide; 2). Bats, dolphins and ships' sonar all do this.","<b>Pressure sensors:</b> a touch pad senses force pressed on an area. Pressure = force &divide; area, so a narrow crowbar tip presses hard.","<b>Pitch:</b> a note's pitch is its frequency, the number of vibrations per second. Low notes vibrate slowly, high notes fast.","<b>The heart:</b> it squeezes (systole) and relaxes (diastole). Muscle is soft in the relaxed moment, between the two beats.","<b>Pascal's law:</b> pressure on a gas or liquid in a closed space pushes equally in every direction.","<b>Electromagnets:</b> current through a coil makes a magnet you can switch on and off, which is how a solenoid valve works.","<b>Catalysts:</b> they speed up a reaction without being used up.","<b>Magnetic tape:</b> a VHS tape stores sound and pictures as patterns of magnetised particles, which fade and stretch with age.","<b>Weapons:</b> a thick, high-pressure stream (Gusher), an explosion's pressure wave (Sweeper) and speed: kinetic energy = &frac12;mv&sup2; (Hypervex)."];
-  const el=c5Overlay("#p6End",'<div class="gcard c5sum"><h3>THE CONTAINMENT CHAMBER</h3><p style="font-size:8px;text-align:center;color:#b8c8e8;margin:2px 0 8px">You followed the Evolved to the Dome, crossed the dark and built a new weapon. Here is what you did and what you learned.</p><div class="c5cols"><div><h4>WHAT YOU DID</h4><ul>'+DID.map((x)=>"<li>"+x+"</li>").join("")+'</ul></div><div><h4>WHAT YOU LEARNED</h4><ul>'+LEARN.map((x)=>"<li>"+x+"</li>").join("")+'</ul></div></div><p style="color:#ffe070;font-size:8px;text-align:center;margin:8px 0">NEXT: THE TIME MACHINE PARTS, GUARDED BY THE EVOLVED. THIS IS THE END OF THIS PART OF CHAPTER 3 FOR NOW. MORE IN A FUTURE UPDATE.</p><div class="btns"><button class="gbtn" id="p6eGo">KEEP EXPLORING</button><button class="gbtn alt" id="p6eMenu">MENU</button></div></div>');
+  const DID=["Followed the Evolved through the burning streets without being seen, hiding behind wrecks and dodging red eye-beams.","Reached the Dome, a shattered glass-and-steel dome, and pried open the emergency route with your crowbar, in time with a heartbeat.","Crossed total darkness by screaming and listening to the echoes, tapping touch pads with your crowbar and playing three notes to open a door.","Took the Venom Blaster apart and engineered an Upgrade Core: a steel pressure chamber, an electromagnet injector and a catalyst.","Built the "+d.n+", blasted open the flesh wall and took a sample of the Evolution's brain.","Recorded the brain's waves with an EEG and decoded its message: TIME CALIBRATOR GUARDED BY ACIDHORN, MUST PROTECT.","Made a parachute from a tarp and cord, and defeated Acidhorn in three phases. You found the Time Calibrator."];
+  const LEARN=["<b>Senses:</b> sight and sound give you away. Cover breaks the line of sight, and quiet feet make no noise.","<b>Echolocation:</b> sound bounces off surfaces. The longer the echo takes, the farther away the surface (distance = speed &times; time &divide; 2).","<b>Pressure:</b> a gas pushes equally in every direction (Pascal). Thick steel holds it; glass shatters and rubber balloons.","<b>Electromagnets:</b> current in a copper coil makes a magnet you can switch on and off: that is a solenoid valve.","<b>Catalysts:</b> they speed up a reaction without being used up.","<b>The EEG:</b> neurons send tiny electrical pulses (about 50 microvolts). Electrodes pick them up, a ground clip cancels noise, an amplifier makes them big, a notch filter removes the 50/60 Hz mains hum.","<b>Brain waves:</b> frequency is waves per second (hertz): delta 1-4 Hz (deep sleep), alpha 8-12 Hz (calm), beta 13-30 Hz (thinking).","<b>Drag:</b> a wide parachute canopy pushes a lot of air, so air pushes back and slows the fall until the push equals your weight (terminal velocity).","<b>Weapons:</b> a thick stream (Gusher), an explosion's pressure wave (Sweeper), and speed: kinetic energy = &frac12;mv&sup2; (Hypervex).","<b>Feedback control:</b> a calibrator measures, compares and corrects, like a thermostat."];
+  const el=c5Overlay("#p6End",'<div class="gcard c5sum"><h3>ACIDHORN IS DOWN</h3><p style="font-size:8px;text-align:center;color:#b8c8e8;margin:2px 0 8px">You beat the Evolution\'s guardian and found the Time Calibrator. Here is what you did and what you learned.</p><div class="c5cols"><div><h4>WHAT YOU DID</h4><ul>'+DID.map((x)=>"<li>"+x+"</li>").join("")+'</ul></div><div><h4>WHAT YOU LEARNED</h4><ul>'+LEARN.map((x)=>"<li>"+x+"</li>").join("")+'</ul></div></div><p style="color:#ffe070;font-size:8px;text-align:center;margin:8px 0">NEXT: THE OTHER TIME MACHINE PARTS. THIS IS THE END OF THIS PART OF CHAPTER 3 FOR NOW. MORE IN A FUTURE UPDATE.</p><div class="btns"><button class="gbtn" id="p6eGo">KEEP EXPLORING</button><button class="gbtn alt" id="p6eMenu">MENU</button></div></div>');
   modal=4;el.hidden=!1;fadeNow=1;fadeTo=1;$sx("success");qs("#p6eMenu").onclick=()=>{el.hidden=!0;modal=0;ee();};qs("#p6eGo").onclick=()=>{el.hidden=!0;modal=0;fadeTo=0;updateGuide();};setTimeout(()=>qs("#p6eGo").focus(),40);}
-/* in this part, the old card isn't shown any more; the new one is */
 GM.c3.p6End=()=>p6EndCard();
+
+/* ======================= PART 6F: THE UPGRADE WORKSHOP (learn it, don't hunt for it), THE LIFT, HELD WEAPONS ======================= */
+const P6_WS=[
+ {out:"vchamber",title:"STEP 1: THE PRESSURE CHAMBER",q:"A gas under pressure pushes the venom out, so the chamber must hold a lot of pressure without bursting. What do you build it from?",
+  opts:[["vpipe","Thick steel pipe",1,"Steel is strong, and a thick seamless pipe has no weak seam. When gas pushes outward on the walls (hoop stress), steel stretches only a tiny bit."],["vamp","A glass jar",0,"Glass is hard but brittle. One tiny crack and the pressure shatters it into sharp pieces."],["vseal","A soft rubber hose",0,"Rubber stretches. It would balloon and burst long before the pressure was high enough."]]},
+ {out:"vinj",title:"STEP 2: THE INJECTOR",q:"The venom must be let out in short, exact bursts. Something has to open and close a valve very fast, using electricity. What do you wind up?",
+  opts:[["vcoil","Copper wire, wound into a coil",1,"Current through a coil makes a magnet (an electromagnet). Switch it on and it pulls the valve open; switch it off and a spring shuts it. Copper carries current well."],["vkey","A plastic card",0,"Plastic doesn't carry electricity and isn't magnetic. No current, no magnet, no valve."],["vseal","A rubber ring",0,"Rubber is an insulator too. It can't make a magnetic field."]]},
+ {out:"vcat",title:"STEP 3: THE CATALYST",q:"The venom has to react faster, without the booster being used up. What do you add?",
+  opts:[["vgland","A warm gland on a power cell (a catalyst)",1,"A catalyst speeds a reaction up without being used up. The cell's gentle warmth makes molecules move and collide faster, so the reaction runs quicker."],["vgauge","A second pressure gauge",0,"A gauge only measures. It can't change how fast anything reacts."],["vamp","A lump of glass",0,"Glass is inert: it doesn't react with anything, so it can't speed anything up."]]}];
+function p6WsIdx(){const M=p6S().made;return M.vchamber?M.vinj?M.vcat?3:2:1:0;}
+function p6WsStage(st,showQ){const i=p6WsIdx();if(i>=3){st.innerHTML="";return;}const W=P6_WS[i];
+  let h='<div class="p6row" style="font-size:8px;color:#ffe070">'+W.title+" ("+(i+1)+"/3)</div><div class=\"p6grid\" style=\"grid-template-columns:repeat(3,1fr)\">";
+  W.opts.forEach((o,k)=>{h+='<div class="p6slot" data-p6b="ans:'+k+'" tabindex="0" role="button"><canvas width="24" height="24" data-ic="'+o[0]+'"></canvas>'+o[1]+"</div>";});
+  st.innerHTML=h+"</div>";
+  st.querySelectorAll("canvas[data-ic]").forEach((cv)=>{const ic=p6Icon(cv.dataset.ic),g=cv.getContext("2d");g.imageSmoothingEnabled=!1;const draw=()=>{g.clearRect(0,0,24,24);g.drawImage(ic,0,0,24,24);};if(ic&&ic.complete===!1)ic.onload=draw;else if(ic)draw();});
+  if(showQ)p6BenchMsg("<b>"+W.q+"</b><br>Pick the best choice. A wrong pick just teaches you why.");}
+function p6WsAnswer(k){const S=p6S(),i=p6WsIdx();if(i>=3||!P6B)return;const W=P6_WS[i],o=W.opts[k];if(!o)return;
+  if(!o[2]){P6B.fx=-1;P6B.wrong=(P6B.wrong||0)+1;$sx("locked");shake=Math.max(shake,2);p6BenchMsg('<b class="no">NOT THAT ONE.</b> '+o[3]+(P6B.wrong>=2?'<br><span class="hint">HINT: think about what the job needs (strength, a magnet, a faster reaction).</span>':"")+"<br><br><b>"+W.q+"</b>");return;}
+  P6B.wrong=0;P6B.fx=2;$sx("clank");$sx("success");p6Tone(660,0.2,"triangle",0.08,990);S.made[W.out]=1;inv.push(W.out);got.add(W.out);updateBag();
+  let m='<b class="ok">BUILT: '+items[W.out].n.toUpperCase()+".</b> "+o[3]+"<br><br><b>THE SCIENCE:</b> "+Xt[W.out].sci;
+  if(p6WsIdx()>=3){S.made.vreactor=1;S.made.vupcore=1;inv=inv.filter((t)=>["vchamber","vinj","vcat"].indexOf(t)<0);inv.push("vupcore");got.add("vupcore");updateBag();m+='<br><br><b class="ok">THE UPGRADE CORE IS ASSEMBLED.</b> The chamber pushes, the injector meters, the catalyst boosts. Now choose a weapon to build around it.';}
+  c2Save("slab");updateGuide();p6BenchStage(m);}
+/* ---------------- the lab without the scavenger hunt ---------------- */
+function p6LabGuide(){const S=p6S(),M=S.made,tk=(b)=>b?"&#10004; ":"&#9744; ";
+  if(S.wallOpen)return p6Q("<b>Go through the opening.</b>");
+  if(S.up)return p6Q("<b>"+items[S.up].n+" built.</b><br>Take the <b>maintenance lift</b> at the far RIGHT back up to the Dome, and <b>blast the flesh wall</b> open.");
+  if(M.vupcore)return p6Q("<b>The Upgrade Core is ready.</b><br>Go to the <b>clean workbench</b> and choose your new weapon.");
+  if(!S.dis)return p6Q("<b>The Containment Chamber.</b><br>"+tk(0)+"Take the <b>Venom Blaster</b> apart on the <b>clean workbench</b> (far LEFT)<br>&#9679; Optional: look for <b>VHS tapes</b>");
+  return p6Q("<b>Build an Upgrade Core.</b><br>"+tk(M.vchamber)+"Pressure Chamber<br>"+tk(M.vinj)+"Injector<br>"+tk(M.vcat)+"Catalyst<br>Use the <b>workbench</b>: pick the right idea for each step.");}
+function p6LabArrow(){const S=p6S();if(C3.cut||C3.task||modal)return;if(S.up)return p6Arrow(1330);p6Arrow(150);}
+function p6BlueprintShow(){p6Info("THE UPGRADE BLUEPRINT","A blueprint pinned over the bench:<br><br><b>UPGRADE CORE</b> = <b>VENOM REACTOR</b> + <b>CATALYST</b><br><br>&bull; <b>REACTOR</b> = a <b>pressure chamber</b> (it must hold pressure: think steel) + an <b>injector</b> (it opens a valve with electricity: think electromagnet)<br>&bull; <b>CATALYST</b> = something that speeds a reaction up without being used up<br><br>Then fit the core to the <b>old barrel, grip and canister</b> and pick a weapon. At the bottom: <i>\"The bench has all the stock you need. Just think it through.\"</i>");}
+function p6RangeInit(){}
+function p6RangeCheck(){}
+function p6SprLift(){return p6Sprite("lift",64,100,(t)=>{p6Box(t,0,0,64,100,P6C.steel,{seed:800,bev:2,rust:0.25,rivets:9});p6Box(t,6,8,24,90,P6C.steelW,{seed:801,bev:1,nz:0.08});p6Box(t,34,8,24,90,P6C.steelW,{seed:802,bev:1,nz:0.08});t.rect(31,8,2,90,[2,4,8]);
+  for(const x of [18,46])for(let q=0;q<4;q++){t.poly([[x-6,26+q*14],[x,18+q*14],[x+6,26+q*14],[x+4,26+q*14],[x,22+q*14],[x-4,26+q*14]],[236,184,40]);}
+  p6Box(t,56,40,6,12,P6C.dark,{seed:803,bev:1});t.rect(58,43,2,2,[60,255,130]);},(g)=>{p6Label(g,"LIFT",24,2,"#e8e0a0",4);});}
+function p6RangeDraw(){if(room!=="slab")return;const g=C2_FLOOR,x=1330;if(x<camX-40||x>camX+232)return;const S=p6S();ctx.drawImage(p6SprLift(),0,0,64,100,x-16,g-50,32,50);glow(x,g-20,26,S.up?"60,255,130":"255,160,60",0.3);
+  {const rx=1250;ctx.drawImage(p6SprRack(),0,0,34,64,rx-8.5,g-32,17,32);glow(rx,g-18,14,"120,255,120",0.22);}}
+{const _u=c7Use;c7Use=function(e){if(room==="slab"&&e.id==="c5_llift"){if(C3.cut||C3.task)return!0;const S=p6S();if(!S.up){$sx("locked");toast("<b>MAINTENANCE LIFT.</b> It's locked until you have something to fight with. Build the new weapon first.",3400);return!0;}c2Save("slab");S.from="lab";c7Go("dome","lab");return!0;}return _u(e);};}
+rooms.slab.ints.push({id:"c5_llift",x:1330,r:0,label:"MAINTENANCE LIFT"});
+/* ---------------- the weapon, held in both hands, at the game's own pixel size ---------------- */
+const P6H={};
+function p6HeldSpr(k){if(P6H[k])return P6H[k];const sp=p6WeaponSprite(k),bb={gusher:[0,2,172,64],sweeper:[0,6,152,64],hypervex:[0,0,176,62]}[k],w=64,h=Math.max(10,Math.round(w*bb[3]/bb[2])),c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.imageSmoothingEnabled=!0;g.imageSmoothingQuality="high";g.drawImage(sp,bb[0],bb[1],bb[2],bb[3],0,0,w,h);
+  const im=g.getImageData(0,0,w,h),d=im.data;for(let i=0;i<d.length;i+=4){d[i+3]=d[i+3]>110?255:0;}g.putImageData(im,0,0);return(P6H[k]=c);}
+function p6HeldDraw(){const P=c7S().p6;if(!P||!P.up||!hasGun||C3.cut||P6.hide||player.punch>0||modal)return;
+  const sp=p6HeldSpr(P.up),f=player.face,W=sp.width/2,H=sp.height/2,hx=player.x+f*7,cy=player.y-18-(player.climb?0:0),
+    skin=(()=>{try{return q.sk[playerLook.sk][1];}catch(e){return"#d8a070";}})(),shirt=(()=>{try{return q.oc[playerLook.oc][1];}catch(e){return"#3a5a9a";}})();
+  ctx.save();ctx.translate(hx,cy);ctx.scale(f,1);
+  const fx=W*0.46,fy=H*0.18;ctx.strokeStyle=shirt;ctx.lineWidth=1.6;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(-3,-8);ctx.lineTo(fx-2,fy+1);ctx.stroke();
+  ctx.drawImage(sp,0,0,sp.width,sp.height,-W*0.3,-H*0.5,W,H);
+  ctx.fillStyle=skin;ctx.fillRect(fx-1.5,fy-1,3,3);ctx.fillStyle="rgba(0,0,0,.25)";ctx.fillRect(fx-1.5,fy+1.2,3,0.8);
+  /* the rear hand on the grip */
+  ctx.fillStyle=skin;ctx.fillRect(-W*0.3+W*0.2,H*0.02,2.6,2.8);ctx.restore();}
+
+/* ======================= PART 6G: BLAST THE WALL, THE BRAIN, THE EEG ======================= */
+const P6_BW=440;
+(()=>{const mk=(id,name,W,seeds,env)=>{C2[id]={name,L:null,R:null,W,cars:[],seeds,c3:1,c4:1,c5:1,c7:1,p6:1};rooms[id]={name,L:null,R:null,W,crates:[],items:[],ints:[],plats:[]};C2_F[id]={trees:[],vines:[],branches:[],gantries:[],smoke:[]};De[id]=env;};
+  mk("brain","THE GROWTH CHAMBER",P6_BW,[261,262,263],{c:"90,50,70",l:"255,140,190",a:0.14,dk:0.5});})();
+rooms.brain.ints.push({id:"c5_bbrain",x:300,r:0,label:"TAKE A SAMPLE"},{id:"c5_beeg",x:160,r:0,label:"BRAIN WAVE MACHINE"},{id:"c5_bdoor",x:34,r:0,label:"ENTER THE ARENA"});
+Object.assign(items,{
+  vbrain:{n:"Evolution Brain Sample",k:"q6vbrain",c:"#ff8ac8",where:"THE GROWTH CHAMBER",why:"A fist-sized piece of living brain tissue, pulsing softly.",info:"A brain-wave machine could listen to it."},
+  vcal:{n:"Time Calibrator",k:"q6vcal",c:"#7fd8ff",where:"ACIDHORN'S ARENA",why:"A brass and crystal instrument that keeps a time machine's field steady.",info:"One of the time machine's parts."}});
+Object.assign(Xt,{
+  vbrain:{what:"A fist-sized piece of living brain tissue, pink and grey, with a shine of fluid. It twitches every few seconds.",sci:"A brain is made of billions of cells called neurons. They talk to each other with tiny electrical pulses. Even this small piece still sends them, so a sensitive machine can pick them up.",real:"Doctors record the same signals from people with an EEG (electroencephalogram) to study sleep and epilepsy.",how:"Place it in the brain-wave machine's jar.",safe:"Don't touch it with bare hands.",fact:"The brain's signals are only about 10 to 100 microvolts: thousands of times weaker than a torch battery."},
+  vcal:{what:"A brass-and-crystal instrument the size of a clock, with a ring of tiny gears.",sci:"A time machine's field has to stay steady, or it drifts. The calibrator measures the field and nudges it back, the way a thermostat keeps a room's temperature steady.",real:"Feedback control: thermostats, cruise control and autopilots all measure, compare and correct.",how:"It is one of the three parts the time machine needs.",safe:"",fact:""}});
+Object.assign(C3K,{q6vbrain:1,q6vcal:1});Object.assign(C4_ICONS,{q6vbrain:1,q6vcal:1});
+/* ---------------- blasting the wall ---------------- */
+function p6FleshInit(){P6W.tg=P6W.tg.filter((t)=>t.id!=="flesh");const S=p6S();if(S.up&&!S.wallOpen)P6W.tg.push({id:"flesh",room:"dome",x:P6_BAR,y:C2_FLOOR,w:56,h:92,hp:34,max:34,armor:0,kind:"flesh",head:null,flash:0,ven:null,rt:0});}
+function p6FleshDead(){const S=p6S();S.wallOpen=1;P6D.bar=1;$sx("crash");$sx("sizzle");$sx("bossdie");shake=Math.max(shake,16);p6Tone(60,0.9,"sawtooth",0.14,30);p6Noise(0.6,0.12,300,0.6);p6SparkBurst(P6_BAR,C2_FLOOR-40,40);for(let q=0;q<20;q++)parts.push({x:P6_BAR+(Math.random()-0.5)*40,y:C2_FLOOR-Math.random()*80,vx:(Math.random()-0.5)*3,vy:-Math.random()*2.4,g:0.12,life:40,c:q%2?"#ff86d0":"#8a2e50",s:2});
+  c2Save("dome");updateGuide();toast("<b>THE WALL TEARS OPEN.</b><br>Venom eats flesh. Go through the opening on the LEFT.",5200);}
+{const _e=c7Enter;c7Enter=function(t){_e(t);if(t==="dome")p6FleshInit();};}
+{const _b=c7Back;c7Back=function(){_b();if(room==="dome"){const t=P6W.tg.find((x)=>x.id==="flesh");if(t&&t.hp>0){const w=44;fill("rgba(0,0,0,.6)",P6_BAR-w/2+6,8,w,2.4);fill(t.hp/t.max>0.5?"#ff86d0":"#ff4a5a",P6_BAR-w/2+6,8,w*t.hp/t.max,2.4);if(t.flash>0){ctx.globalAlpha=0.35;fill("#ffd0e8",P6_BAR-34,10,68,82);ctx.globalAlpha=1;}}}};}
+/* ---------------- the Growth Chamber ---------------- */
+{const _t=c5Tile;c5Tile=function(id,i,seed){if(id!=="brain")return _t(id,i,seed);const k=id+i;return C5.tiles[k]||(C5.tiles[k]=Ae((t)=>p6PaintBrain(t,i,seed)));};}
+function p6PaintBrain(t,i,seed){const O=i*336;t.grad(0,184,["#1c0a14","#321222","#421a30","#2c1020"]);
+  for(let y=0;y<184;y++)for(let x=0;x<384;x++){const gx=x+O,n=It(gx/8,y/6,seed),m=It(gx/23,y/17,seed+9);if(n>0.6)t.px(x,y,[170,66,98],(n-0.6)*1.6);else if(n<0.3)t.px(x,y,[10,4,8],0.5);if(m>0.62)t.px(x,y,[110,36,62],0.35);if(y<36)t.px(x,y,[6,2,6],0.5*(1-y/36));}
+  for(let k=0;k<22;k++){let x=r(k,seed+3)*384,y=r(k,seed+4)*40;for(let j=0;j<120;j++){x+=Math.sin(j/9+k)*1.1;y+=1.2;if(y>184)break;t.px(x,y,[230,110,150],0.45);t.px(x+1,y,[70,14,34],0.5);}}
+  for(let k=0;k<22;k++){const gx=r(k,seed+30)*384,gy=20+r(k,seed+31)*150,rad=1+(r(k,seed+32)*3|0),g=k%3===0;t.disc(gx,gy,rad+2,g?[24,64,34]:[90,20,50],0.6);t.disc(gx,gy,rad,g?[110,230,130]:[255,130,180]);t.px(gx-1,gy-1,[255,255,255],0.8);}
+  t.grad(184,216,["#2a1c22","#1c1218","#120a0e"]);for(let k=0;k<26;k++){const x=r(k,seed+44)*384,y=190+r(k,seed+45)*22;t.disc(x,y,3+(r(k,seed+46)*5|0),[130,40,70],0.55);t.disc(x-1,y-1,1,[255,170,200],0.6);}
+  t.rect(0,184,384,1,[140,60,90]);t.light&&t.light(190,70,150,"#ff7ab0",0.25);}
+function p6SprBrain(){return p6Sprite("brainmass",110,84,(t)=>{/* the Evolution's brain: two lobes, folds, glowing veins, a stalk */
+  p6Ell(t,36,34,32,28,P6C.flesh,{seed:900});p6Ell(t,76,34,32,28,P6C.flesh,{seed:901});p6Ell(t,56,62,14,18,P6C.flesh,{seed:902});p6Box(t,50,66,12,18,P6C.flesh,{seed:903,round:"v",bev:0});
+  for(let k=0;k<26;k++){let x=10+r(k,3)*90,y=10+r(k,4)*46;for(let j=0;j<18;j++){x+=Math.sin(j/2.4+k)*1.5;y+=Math.cos(j/3+k*2)*1.2;t.px(x,y,[70,14,34],0.9);t.px(x+1,y-1,[246,170,190],0.5);}}
+  t.line(55,6,55,60,[60,10,28]);for(let k=0;k<8;k++){const x=14+r(k,9)*84,y=14+r(k,10)*40;t.px(x,y,[120,255,170]);t.light&&t.light(x,y,8,"#7affb0",0.3);}t.light&&t.light(55,34,60,"#ff6ab0",0.4);});}
+function p6SprEeg(){return p6Sprite("eeg",112,96,(t)=>{p6Box(t,0,56,112,6,P6C.steelW,{seed:910,bev:1});p6Box(t,6,62,6,34,P6C.steel,{seed:911,round:"v"});p6Box(t,100,62,6,34,P6C.steel,{seed:912,round:"v"});p6Box(t,6,78,100,3,P6C.steel,{seed:913,bev:0});
+  /* the amplifier box with a round screen (a trace on a green screen), knobs and a paper printer */
+  p6Box(t,10,16,60,40,[[30,34,38],[70,78,84],[120,128,134],[170,178,184]],{seed:914,bev:2,nz:0.12,rust:0.15});p6Box(t,16,20,40,30,P6C.dark,{seed:915,bev:2,nz:0.02});p6Box(t,18,22,36,26,[[2,18,10],[8,40,22]],{seed:916,bev:1,nz:0.02});
+  for(let x=18;x<54;x++){t.px(x,35+Math.sin(x/2.2)*6*(0.5+0.5*Math.sin(x/9)),[90,255,150]);}for(let q=0;q<4;q++)t.rect(18,26+q*6,36,1,[20,70,40],0.5);t.light&&t.light(36,35,34,"#40ff90",0.4);
+  for(let q=0;q<3;q++){p6Ell(t,62,22+q*10,3.4,3.4,P6C.steel,{seed:920+q});t.line(62,22+q*10,64,20+q*10,[10,10,12]);}
+  p6Box(t,74,24,34,32,P6C.steelW,{seed:930,bev:2,nz:0.08});t.rect(78,28,26,3,[2,2,4]);p6Box(t,80,32,18,22,[[200,196,180],[238,234,222]],{seed:931,bev:0,nz:0.02});for(let q=0;q<8;q++)t.line(82,34+q*2.4,96,34+q*2.4+((q*7)%3)-1,[40,40,50],0.8);
+  /* electrodes and a jar for the sample, wires looping down */
+  p6Box(t,40,62,26,16,P6C.glass,{seed:940,round:"v",bev:1,nz:0.03});t.rect(42,70,22,8,[120,230,170],0.5);for(const [cx,col] of [[8,[230,60,50]],[16,[240,220,60]],[24,[60,200,90]],[32,[70,130,240]]]){for(let j=0;j<28;j++)t.px(cx+Math.sin(j/4)*2,48+j,col);p6Ell(t,cx+Math.sin(7)*2,78,2.4,2.4,P6C.brass,{seed:cx});}},(g)=>{p6Label(g,"EEG",16,6,"#d8ffe8",5);});}
+{const _c4=c4IconCv;c4IconCv=function(t){if(t==="q6vbrain"||t==="q6vcal")return p6Sprite("ic_"+t,24,24,(p)=>{p6Box(p,1,1,22,22,[[8,12,22],[8,12,22]],{bev:0,nz:0});
+  if(t==="q6vbrain"){p6Ell(p,8,12,7,7,P6C.flesh,{seed:1});p6Ell(p,16,12,7,7,P6C.flesh,{seed:2});p6Ell(p,12,17,4,5,P6C.flesh,{seed:3});for(let k=0;k<5;k++)p.line(5+k*3,8+(k%2)*5,8+k*3,13,[70,14,34]);p.light&&p.light(12,12,12,"#ff6ab0",0.5);}
+  else{p6Ell(p,12,12,9,9,P6C.brass,{seed:4});p6Ell(p,12,12,6.4,6.4,[[20,60,90],[60,150,200],[160,230,255]],{seed:5,nz:0.02});for(let q=0;q<8;q++){const a=q*0.785;p.px(12+Math.cos(a)*10.4,12+Math.sin(a)*10.4,P6C.brass[4]);}p.line(12,12,12,6,[10,10,14]);p.line(12,12,16,14,[10,10,14]);p.light&&p.light(12,12,12,"#80e0ff",0.5);}});return _c4(t);};}
+/* ---------------- the room ---------------- */
+var P6BR={t:0,pulse:0,sp:[]};
+function p6BrainStep(){const S=p6S();if(dead)return;P6.t++;C7.t++;P6BR.t++;const b=P6BR.t%110;if(b===0){$sx("heart");p6Tone(48,0.3,"sine",0.14,32);}if(b===16)p6Tone(44,0.25,"sine",0.1,30);
+  if(P6.t%7===0&&P6BR.sp.length<30)P6BR.sp.push({x:camX+Math.random()*200,y:C2_FLOOR-Math.random()*20,vx:(Math.random()-0.5)*0.15,vy:-0.1-Math.random()*0.2,a:0.9,c:Math.random()<0.5?"#ff9ad0":"#b8ff8a"});P6BR.sp=P6BR.sp.filter((s)=>{s.x+=s.vx;s.y+=s.vy;s.a-=0.006;return s.a>0;});
+  if(C3.cut||modal||c3TaskStep())return;
+  if(player.x>P6_BW-8){c7Go("dome","brain");return;}
+  c5Pick((it)=>{const k=it.id.slice(3);if(k==="bbrain")return S.sample?null:{r:24,label:"TAKE A SAMPLE"};if(k==="beeg")return{r:26,label:S.eeg?"BRAIN WAVE MACHINE (DONE)":"BRAIN WAVE MACHINE"};if(k==="bdoor")return{r:20,label:S.eeg?"ENTER THE ARENA":"THE ARENA DOOR"};return null;});}
+function p6BrainUse(e){const k=e.id.slice(3),S=p6S();if(C3.cut||C3.task)return!0;
+  if(k==="bbrain"){if(!inv.includes("pcrow")){$sx("locked");toast("It's tough. You need something sharp or strong to cut a piece off.",2400);return!0;}c3Task("chop",300,44,()=>{S.sample=1;inv.push("vbrain");got.add("vbrain");updateBag();$sx("pickup");shake=Math.max(shake,4);c2Save("brain");updateGuide();toast("<b>A PIECE OF THE EVOLUTION'S BRAIN.</b> It's warm, and it's still twitching. Careful with it.",5200);setTimeout(()=>{if(!modal)ia("vbrain");},900);},"#ff86d0");return!0;}
+  if(k==="beeg"){if(S.eeg){toast("<b>The message:</b> TIME CALIBRATOR GUARDED BY ACIDHORN, MUST PROTECT.",4200);return!0;}if(!S.sample){$sx("click");toast("<b>A BRAIN-WAVE MACHINE (EEG)!</b> It still has power. And it's meant to listen to a brain. You need a brain sample first.",5200);S.sawEeg=1;updateGuide();return!0;}p6EegOpen();return!0;}
+  if(k==="bdoor"){if(!S.eeg){$sx("locked");toast("The door ahead is sealed. Something huge breathes behind it. Find out what the Evolution knows first.",3600);return!0;}c2Save("boss");c7Go("boss","brain");return!0;}return!0;}
+function p6BrainGuide(){const S=p6S();if(S.eeg)return p6Q("<b>Message decoded.</b><br>Enter the arena door on the far LEFT.");if(S.sample)return p6Q("<b>Use the brain-wave machine.</b><br>Put the sample in and record its signals.");return p6Q("<b>The Growth Chamber.</b><br>&#9679; Take a <b>sample</b> of the brain mass<br>&#9679; There's a <b>machine</b> nearby that might listen to it");}
+function p6BrainArrow(){const S=p6S();if(C3.cut||modal)return;if(S.eeg)return p6Arrow(34);if(S.sample)return p6Arrow(160);p6Arrow(300);}
+function p6BrainBack(){const T=P6BR.t,g=C2_FLOOR,pu=Math.min(1,Math.exp(-(T%110)/8)+(T%110>=16?0.6*Math.exp(-((T%110)-16)/8):0));
+  if(camX<80){ctx.drawImage(p6SprDoor(),0,0,56,96,10,g-48,28,48);fill("#c8ccd4",16,g-44,16,1);glow(24,g-24,24,p6S().eeg?"90,255,140":"255,60,40",0.3);}
+  {const x=160;ctx.drawImage(p6SprEeg(),0,0,112,96,x-28,g-48,56,48);glow(x-6,g-30,24,"64,255,144",0.25);}
+  {const x=300,s=1+0.04*pu;ctx.save();ctx.translate(x,g-4);ctx.scale(s,s);ctx.drawImage(p6SprBrain(),0,0,110,84,-27,-62,54,42);ctx.restore();glow(x,g-40,50,"255,100,170",0.22+0.18*pu);if(!p6S().sample){ctx.strokeStyle="rgba(255,150,200,.6)";ctx.lineWidth=1;for(let q=0;q<6;q++){ctx.beginPath();ctx.moveTo(x-20+q*8,g-20);ctx.quadraticCurveTo(x-20+q*8+Math.sin(T/30+q)*4,g-10,x-26+q*10,g);ctx.stroke();}}}
+  for(const s of P6BR.sp){ctx.globalAlpha=Math.max(0,s.a);fill(s.c,s.x,s.y,0.8,0.8);}ctx.globalAlpha=1;
+  const e=c10Env(player.x,player.y-14);De.brain=Object.assign(De.brain||{},{c:"90,50,70",l:"255,150,190",a:0.18+e.a*0.2,dk:0.48});}
+function p6BrainTint(){const T=P6BR.t,pu=Math.min(1,Math.exp(-(T%110)/8));ctx.save();ctx.setTransform(ctx.canvas.width/192,0,0,ctx.canvas.height/108,0,0);
+  const L=[{x:300,y:60,r:90,i:0.55+0.3*pu,c:"255,100,170"},{x:160,y:60,r:50,i:0.45,c:"64,255,144"},{x:24,y:60,r:30,i:0.3,c:"90,255,140"},{x:player.x,y:C2_FLOOR-20,r:26,i:0.25,c:"230,220,255"}];
+  ctx.drawImage(c10LM(L,0.5,"20,4,14"),0,0,192,108);for(const l of L){const x=l.x-camX;if(x<-l.r||x>192+l.r)continue;glow(x,l.y,l.r*0.55,l.c,0.12*l.i);}
+  const vg=C3.cache.p6bv||(C3.cache.p6bv=(()=>{const q=ctx.createRadialGradient(96,54,34,96,54,118);q.addColorStop(0,"rgba(0,0,0,0)");q.addColorStop(1,"rgba(10,0,8,.55)");return q;})());ctx.fillStyle=vg;ctx.fillRect(0,0,192,108);ctx.restore();}
+{const _s=c7Step;c7Step=function(){if(room==="brain"){C5.t++;p6BrainStep();return;}return _s();};}
+{const _u=c7Use;c7Use=function(e){if(room==="brain")return p6BrainUse(e);return _u(e);};}
+{const _e=c7Enter;c7Enter=function(t){if(t!=="brain")return _e(t);const S=p6S();C3.lie=0;C7G=null;P6.hide=0;player.y=C2_FLOOR;player.face=-1;player.x=P6_BW-40;camX=c3Clamp(player.x-96,0,P6_BW-192);S.from="";if(!S.bseen){S.bseen=1;c2Save("brain");toast("<b>THE GROWTH CHAMBER</b><br>The Evolution's brain, growing in the dark. There's a machine against the wall…",6000);}updateGuide();};}
+{const _b=c7Back;c7Back=function(){if(room==="brain")return p6BrainBack();return _b();};}
+{const _t=c7Tint;c7Tint=function(){if(room==="brain")return p6BrainTint();return _t();};}
+{const _w=c7Walls;c7Walls=function(){if(room==="brain"){if(player.x<14)player.x=14;return!0;}return _w();};}
+{const _g=c7Guide;c7Guide=function(){if(room==="brain")return p6BrainGuide();return _g();};}
+{const _a=c7Arrow;c7Arrow=function(){if(room==="brain")return p6BrainArrow();return _a();};}
+{const _r=window.__evoRoom;window.__evoRoom=()=>{if((room==="brain"||room==="boss")&&C3&&!C3.dreamOn)return"p6_dome";return _r();};}
+/* ---------------- the EEG: record a brain's signals, step by step ---------------- */
+var P6E=null;
+const P6_MSG="TIME CALIBRATOR GUARDED BY ACIDHORN, MUST PROTECT.";
+function p6EegOpen(){p6Css();const el=c5Overlay("#p6Eeg",'<div class="gcard c4card"><h3 id="p6eT">BRAIN WAVE MACHINE (EEG)</h3><canvas id="p6eCv" class="p6cv" width="384" height="216" aria-label="An EEG screen showing a wavy line"></canvas><div id="p6eB" class="p6row"></div><div id="p6eMsg" class="p6msg" aria-live="polite"></div><div class="btns"><button class="gbtn alt" id="p6eOk">CLOSE</button></div></div>');
+  modal=4;el.hidden=!1;P6E={step:0,t:0,gain:1,filt:0,elec:[],ground:0,rec:0,recT:0,typed:0,tries:0};qs("#p6eOk").onclick=()=>p6EegClose();
+  el.onclick=(ev)=>{const b=ev.target.closest&&ev.target.closest("[data-p6e]");if(b&&!b.disabled)p6EegAct(b.dataset.p6e);};
+  qs("#p6eCv").onclick=(ev)=>{if(!P6E||P6E.step!==2)return;const cv=ev.currentTarget,r2=cv.getBoundingClientRect(),x=(ev.clientX-r2.left)/r2.width*384,y=(ev.clientY-r2.top)/r2.height*216;let best=-1,bd=24;P6_EEGSPOTS.forEach((s,i)=>{const d=Math.hypot(s[0]-x,s[1]-y);if(d<bd){bd=d;best=i;}});if(best>=0)p6EegAct("spot:"+best);};
+  el.__stop=()=>{if(P6E)cancelAnimationFrame(P6E.raf);};const loop=()=>{if(!P6E)return;P6E.raf=requestAnimationFrame(loop);if(window.__evoPaused)return;P6E.t++;if(P6E.rec===1){P6E.recT++;if(P6E.recT>260){P6E.rec=2;p6EegStage();}}if(P6E.step===6&&P6E.typed<P6_MSG.length&&P6E.t%4===0){P6E.typed++;if(P6_MSG[P6E.typed-1]!==" ")p6Tone(500+P6E.typed*12,0.04,"square",0.03);if(P6E.typed>=P6_MSG.length)p6EegStage();}p6EegPaint();};P6E.raf=requestAnimationFrame(loop);p6EegStage();$sx("click");}
+const P6_EEGSPOTS=[[150,70,"FRONT"],[100,110,"LEFT SIDE"],[200,110,"RIGHT SIDE"],[150,150,"BACK"],[150,108,"TOP"]];
+function p6EegClose(){const el=qs("#p6Eeg");if(P6E)cancelAnimationFrame(P6E.raf);P6E=null;if(!el||el.hidden)return;el.hidden=!0;modal=0;updateGuide();}
+function p6EegMsg(h){const m=qs("#p6eMsg");m&&(m.innerHTML=h);}
+function p6EegStage(extra){const E=P6E,b=qs("#p6eB");if(!E||!b)return;const B=(a,l,dis)=>'<button class="gbtn alt" data-p6e="'+a+'"'+(dis?" disabled":"")+">"+l+"</button>";let h="",m="";
+  if(E.step===0){h=B("place","PUT THE SAMPLE IN THE JAR");m="<b>HOW DOES A BRAIN TALK?</b> A brain is made of billions of cells called <b>neurons</b>. They pass messages with tiny <b>electrical pulses</b>. A machine called an <b>EEG</b> (electro-enceph-a-lo-gram) listens to those pulses with metal discs called <b>electrodes</b>. Let's listen to this sample.";}
+  else if(E.step===1){h=B("g:0","Clip it to the sample's quiet base")+B("g:1","Clip it on the busy front")+B("g:2","Leave it off");m="<b>STEP 1: THE GROUND CLIP.</b> The room is full of electrical noise from lights and wires. A <b>ground (reference) clip</b> gives the machine a calm point to compare against, so the noise cancels out. Where does it go?";}
+  else if(E.step===2){h=B("next","NEXT",E.elec.length<3);m="<b>STEP 2: THE ELECTRODES.</b> Electrodes touch the surface and pick up the signal. A dab of <b>conductive gel</b> helps the signal pass into the metal. Tap <b>3 different spots</b> on the sample ("+E.elec.length+"/3). Different spots listen to different areas.";}
+  else if(E.step===3){h=B("gain-","&minus; GAIN")+B("gain+","GAIN +")+B("next","NEXT",!p6EegGainOk());m="<b>STEP 3: THE AMPLIFIER.</b> A brain's signal is only about <b>50 microvolts</b>, thousands of times weaker than a torch battery. The amplifier makes it bigger. Too small and you can't see it; too big and the peaks get <b>clipped flat</b>. Set the gain so the wave fills the <b class=\"ok\">green band</b>. Gain: <b>x"+E.gain*1000+"</b>.";}
+  else if(E.step===4){h=B("filt",E.filt?"HUM FILTER: ON":"HUM FILTER: OFF")+B("next","NEXT",!E.filt);m="<b>STEP 4: THE FILTER.</b> Mains electricity in the walls makes a fast buzz at <b>50 or 60 hertz</b> that fuzzes the line. A <b>notch filter</b> removes just that one frequency and keeps the brain's. Switch it on.";}
+  else if(E.step===5){h=E.rec===0?B("rec","START RECORDING"):E.rec===1?"":B("a:0","About 2 waves each second")+B("a:1","About 10 waves each second")+B("a:2","About 25 waves each second");
+    m=E.rec===0?"<b>STEP 5: RECORD.</b> The machine writes the signal on paper, 25 mm for every second. Record a few seconds.":E.rec===1?"<b>RECORDING…</b> Watch the line scroll.":"<b>READ THE WAVES.</b> Count the bumps inside the <b>1-second bracket</b> on the screen. Frequency is how many waves happen each second (hertz, Hz). <b>Delta</b> waves (about 1 to 4 Hz) are deep sleep, <b>alpha</b> (8 to 12 Hz) are calm and awake, <b>beta</b> (13 to 30 Hz) are busy thinking. How many bumps do you count?";}
+  else{h=E.typed>=P6_MSG.length?B("done","DONE"):"";m="<b>DECODING…</b> This brain repeats the same pattern of pulses again and again, like Morse code. The machine turns the repeating pattern into letters. (Real EEGs can't read thoughts, but a computer can match patterns, and this one has been waiting a long time.)";}
+  b.innerHTML=h;p6EegMsg((extra?extra+"<br><br>":"")+m);const f=b.querySelector("button:not([disabled])");f&&setTimeout(()=>f.focus(),20);}
+function p6EegGainOk(){return P6E&&P6E.gain>=4&&P6E.gain<=6;}
+function p6EegAct(a){const E=P6E;if(!E)return;$sx("click");
+  if(a==="place"){E.step=1;p6Tone(300,0.2,"triangle",0.06);return p6EegStage();}
+  if(a.slice(0,2)==="g:"){const k=+a[2];if(k===0){E.ground=1;E.step=2;p6Tone(520,0.15,"triangle",0.06);return p6EegStage('<b class="ok">GOOD.</b> The quiet base is the best place for the reference: it barely moves, so everything else is measured against it.');}$sx("locked");return p6EegStage('<b class="no">NOT THERE.</b> '+(k===1?"The busy front is full of signal, so it can't be a calm reference.":"With no reference the machine can't tell the brain from the room's noise: you'd see a mess.")+" Try again.");}
+  if(a.slice(0,5)==="spot:"){const i=+a.slice(5),k=E.elec.indexOf(i);if(k>=0)E.elec.splice(k,1);else if(E.elec.length<3){E.elec.push(i);p6Tone(700+i*80,0.08,"square",0.04);}return p6EegStage();}
+  if(a==="gain+"){E.gain=Math.min(9,E.gain+1);return p6EegStage();}if(a==="gain-"){E.gain=Math.max(1,E.gain-1);return p6EegStage();}
+  if(a==="filt"){E.filt=E.filt?0:1;return p6EegStage();}
+  if(a==="next"){if(E.step===3&&!p6EegGainOk())return;E.step++;return p6EegStage(E.step===4?'<b class="ok">NICE.</b> A clear wave, not too small and not clipped.':E.step===3?'<b class="ok">THREE ELECTRODES IN PLACE.</b> The sample is "listening" now.':"");}
+  if(a==="rec"){E.rec=1;E.recT=0;return p6EegStage();}
+  if(a.slice(0,2)==="a:"){const k=+a[2];if(k===1){E.step=6;E.typed=0;$sx("success");return p6EegStage('<b class="ok">YES: 10 waves a second is alpha.</b> A calm, awake rhythm. The brain is resting but listening.');}$sx("locked");E.tries++;return p6EegStage('<b class="no">COUNT AGAIN.</b> '+(k===0?"2 waves a second would be slow delta waves, like deep sleep. The bumps in the bracket are much closer together.":"25 waves a second would be fast beta waves, like busy thinking. These bumps are slower.")+(E.tries>=2?'<br><span class="hint">HINT: the bracket marks 1 second. Count the peaks inside it: about ten.</span>':""));}
+  if(a==="done"){const S=p6S();S.eeg=1;S.msg=1;c2Save("brain");p6EegClose();$sx("success");updateGuide();toast("<b>MESSAGE RECEIVED:</b><br>"+P6_MSG+"<br>Go to the arena door on the far LEFT.",8000);}}
+function p6EegPaint(){const cv=qs("#p6eCv");if(!cv||!P6E)return;const g=cv.getContext("2d"),E=P6E,T=E.t;g.imageSmoothingEnabled=!1;const F=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h);};
+  const bg=g.createLinearGradient(0,0,0,216);bg.addColorStop(0,"#0c1a18");bg.addColorStop(1,"#050c0a");g.fillStyle=bg;g.fillRect(0,0,384,216);
+  /* the sample in its jar, with electrodes on it */
+  F("#1a2a30",20,20,110,150);F("rgba(120,230,170,.12)",24,24,102,142);g.fillStyle="#ff86b4";g.beginPath();g.ellipse(76,98,40,32,0,0,7);g.fill();g.fillStyle="#c84a7a";g.beginPath();g.ellipse(76,104,38,26,0,0,7);g.fill();for(let k=0;k<7;k++){g.strokeStyle="#7a1e44";g.lineWidth=1.4;g.beginPath();g.arc(52+k*8,92+((k*7)%12),7,0,3);g.stroke();}
+  if(E.step>=1)F("#e8e0c0",62,130,28,5);
+  P6_EEGSPOTS.forEach((s2,i)=>{const sx=s2[0]-74,sy=s2[1]-52;if(E.step===2){g.strokeStyle="rgba(255,226,112,"+(0.5+0.4*Math.sin(T/8))+")";g.lineWidth=1.4;g.beginPath();g.arc(20+sx+54,20+sy+30,9,0,7);g.stroke();}});
+  E.elec.forEach((i)=>{const s2=P6_EEGSPOTS[i],x=20+s2[0]-74+54,y=20+s2[1]-52+30;g.fillStyle="#9ae8ff";g.beginPath();g.arc(x,y,4,0,7);g.fill();g.strokeStyle="#c8d4dc";g.lineWidth=1.5;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+30,y-30,150,60+i*6);g.stroke();});
+  if(E.ground){g.strokeStyle="#ffe070";g.lineWidth=2;g.beginPath();g.moveTo(76,132);g.quadraticCurveTo(110,170,150,68);g.stroke();}
+  /* the screen */
+  F("#02080a",146,16,230,184);F("#06180f",150,20,222,176);for(let y=24;y<196;y+=12)F("rgba(90,255,150,.1)",150,y,222,1);for(let x=150;x<372;x+=22)F("rgba(90,255,150,.08)",x,20,1,176);
+  const ready=E.step>=2&&E.elec.length>=1,cy=108;
+  if(E.step<=1){g.fillStyle="#3aff7a";g.font='7px "Press Start 2P",monospace';g.fillText(E.step===0?"NO SIGNAL":"CONNECT THE ELECTRODES",160,110);}
+  else{const A0=E.step===2?0:E.gain*7,hum=E.step>=2&&!(E.filt&&E.step>=4);
+    const sig=(t)=>{let v=0;const f=E.step===6||E.rec===2?10:E.step===5?10:10;v+=Math.sin(t*6.283*f);v+=0.4*Math.sin(t*6.283*3.1+1);v+=0.2*Math.sin(t*6.283*0.7);return v;};
+    g.lineWidth=1.4;g.strokeStyle=(E.step===3&&E.gain>6)?"#ff9a5a":"#5aff9a";g.beginPath();const off=(E.step===5&&E.rec===1?E.recT:E.step>=5?E.recT:T)*0.9;let clip=0;
+    for(let x=0;x<220;x++){const t=(x+off)/220*1.5;let v=sig(t)*A0*(E.step===2?0:1)*0.5;if(hum)v+=Math.sin((x+off)*2.2)*4+(r(x,3)-0.5)*5;if(E.step===2)v=(r(x+((T>>1)),9)-0.5)*3;const lim=60;if(Math.abs(v)>lim){clip=1;v=Math.sign(v)*lim;}const y=cy-v;x?g.lineTo(150+x+1,y):g.moveTo(151,y);}
+    g.stroke();if(E.step===3){F("rgba(90,255,150,.14)",150,cy-40,222,80);g.strokeStyle="rgba(90,255,150,.5)";g.lineWidth=1;g.strokeRect(150,cy-40,222,80);g.fillStyle="#8aff9a";g.font='5px "Press Start 2P",monospace';g.fillText(clip?"CLIPPED":E.gain<4?"TOO SMALL":E.gain>6?"TOO BIG":"JUST RIGHT",156,28);}
+    if(E.step>=4){g.fillStyle=E.filt?"#8aff9a":"#ff9a5a";g.font='5px "Press Start 2P",monospace';g.fillText(E.filt?"50 Hz HUM: REMOVED":"50 Hz HUM: PRESENT",156,28);}
+    if(E.step===5&&E.rec===2){/* the one-second bracket: 10 bumps inside it */F("#ffe070",150+8,cy+50,220/1.5,1);F("#ffe070",150+8,cy+46,1,8);F("#ffe070",150+8+220/1.5,cy+46,1,8);g.fillStyle="#ffe070";g.font='6px "Press Start 2P",monospace';g.fillText("1 SECOND",190,cy+66);}}
+  if(E.step===6){g.fillStyle="#8aff9a";g.font='7px "Press Start 2P",monospace';const m=P6_MSG.slice(0,E.typed);const words=m.split(" ");let line="",y=150;for(const w2 of words){if((line+w2).length>31){g.fillText(line,156,y);y+=12;line="";}line+=w2+" ";}g.fillText(line,156,y);}
+  g.fillStyle="#9ab0d8";g.font='6px "Press Start 2P",monospace';g.fillText("EEG  STEP "+Math.min(5,E.step)+"/5",20,190);}
+{const _x=c5Esc;c5Esc=function(){const e=qs("#p6Eeg");if(e&&!e.hidden){p6EegClose();return!0;}return _x();};}
+{const _x=c5CloseAll;c5CloseAll=function(){const e=qs("#p6Eeg");if(e&&!e.hidden){e.hidden=!0;e.__stop&&e.__stop();}return _x();};}
+
+/* ======================= PART 6H: ACIDHORN, THE RHINO ======================= */
+const P6_ZW=720,P6_BH=[50,75,100];/* phase health pools: 50%, 75% and 100% of the mutated snake's 100 */
+(()=>{const id="boss";C2[id]={name:"ACIDHORN'S ARENA",L:null,R:null,W:P6_ZW,cars:[],seeds:[301,302,303,304,305],c3:1,c4:1,c5:1,c7:1,p6:1};rooms[id]={name:"ACIDHORN'S ARENA",L:null,R:null,W:P6_ZW,crates:[],items:[],ints:[],plats:[]};C2_F[id]={trees:[],vines:[],branches:[],gantries:[],smoke:[]};De[id]={c:"60,40,60",l:"255,150,120",a:0.14,dk:0.5};})();
+rooms.boss.ints.push({id:"c5_btarp",x:70,r:0,label:"TAKE THE TARP"},{id:"c5_bcord",x:650,r:0,label:"TAKE THE CORD"});
+{const _t=c5Tile;c5Tile=function(id,i,seed){if(id!=="boss")return _t(id,i,seed);const k=id+i;return C5.tiles[k]||(C5.tiles[k]=Ae((t)=>p6PaintDome(t,i,seed+40)));};}
+var P6Z={B:null,pl:[],acid:[],pud:[],mark:[],wave:[],cells:[],drops:[],t:0,fallHurt:0,fx:[],mn:0,ready:0,chuteT:0};
+/* ---------------- painted sprites: three forms of the rhino ---------------- */
+const P6_HIDE=[[18,14,24],[42,34,52],[72,60,84],[106,92,118],[146,132,154],[188,176,194]];
+function p6SprRhino(form){return p6Sprite("rhino"+form,184,84,(t)=>{const O={seed:form*9+1,nz:0.1},H=P6_HIDE;
+  /* tail and far side first */
+  p6Limb(t,22,34,6,54,5,2,H,O);p6Ell(t,5,56,3,4,[[10,6,12],[60,40,50]],{nz:0});
+  /* the body: barrel, hump, haunch, neck, then the head */
+  p6Ell(t,86,38,58,27,H,O);p6Ell(t,112,24,28,17,H,O);p6Ell(t,48,42,28,25,H,O);p6Ell(t,134,42,22,20,H,O);
+  p6Ell(t,152,50,22,16,H,O);p6Ell(t,168,58,13,10,H,O);p6Ell(t,158,64,18,6,P6C.dark,{nz:0});
+  /* skin: folds around the shoulder and neck, scars, patches of mud and moss (a bog rhino) */
+  for(let k=0;k<7;k++){const a=1.2+k*0.35;t.line(118+Math.cos(a)*22,42-Math.sin(a)*3,124+Math.cos(a)*24,56,H[1],0.7);}
+  for(let k=0;k<5;k++)t.line(42+k*7,22+k*3,44+k*7,36+k*2,H[1],0.5);
+  for(let k=0;k<18;k++){const x=30+r(k,form+3)*100,y=40+r(k,form+4)*22;t.disc(x,y,2+r(k,5)*3,[58,44,30],0.55);}
+  for(let k=0;k<8;k++)t.disc(60+r(k,form+9)*70,16+r(k,form+10)*12,2.4,[44,64,40],0.55);
+  t.line(70,20,80,44,[200,190,200],0.35);t.line(96,18,100,30,[200,190,200],0.3);
+  /* the ear, the eye, the nostril, the mouth line */
+  p6Ell(t,140,30,4.4,7.4,H,O);p6Ell(t,141,31,2.4,5,[[60,30,46],[120,70,90]],{nz:0});
+  p6Ell(t,157,43,4.4,3.4,P6C.dark,{nz:0});if(form===1){p6Ell(t,157,43,2.4,2.4,[[200,150,30],[250,200,60]],{nz:0});}else{p6Ell(t,157,43,2.8,2.8,[[30,120,20],[140,255,60],[230,255,200]],{nz:0});t.light&&t.light(157,43,12,"#8aff3a",0.6);}
+  p6Ell(t,176,56,2,2.6,P6C.dark,{nz:0});t.line(150,66,174,64,[10,4,10],0.9);
+  /* the horn: a big curved bone horn, and a small one */
+  t.poly([[164,50],[176,46],[181,10],[172,24]],(x,y)=>c6Ramp([[60,52,40],[130,116,90],[196,184,150],[240,232,208]],0.85-0.7*(y-10)/40+0.25*(p6n(x/2,y/3,form)-0.5),x,y));t.line(172,44,180,12,[250,244,224],0.8);
+  t.poly([[150,40],[156,36],[158,24],[152,32]],(x,y)=>c6Ramp([[60,52,40],[130,116,90],[196,184,150]],0.8-0.7*(y-24)/16,x,y));
+  if(form>=2){/* phase 2: acid eats the hide: ribs and a bare jaw show through, and acid drips everywhere */
+    p6Ell(t,92,40,24,15,[[8,4,8],[30,12,16]],{nz:0});for(let k=0;k<5;k++){const x=74+k*8;t.line(x,28,x+4,52,[236,228,200]);t.line(x+1,28,x+5,52,[150,142,120]);t.line(x-1,29,x+3,53,[250,248,236],0.6);}
+    p6Ell(t,162,66,12,4,[[150,142,120],[236,228,200],[252,250,240]],{nz:0});for(let k=0;k<5;k++)t.rect(152+k*4,64,2,3,[250,248,236]);
+    for(let k=0;k<9;k++){const x=38+r(k,form+20)*112,y=14+r(k,form+21)*30,len=6+r(k,22)*16;t.line(x,y,x,y+len,[120,255,50],0.9);t.disc(x,y+len,1.8,[170,255,80]);t.light&&t.light(x,y+len,6,"#90ff30",0.35);}
+    for(let k=0;k<6;k++)t.disc(30+r(k,form+30)*120,24+r(k,form+31)*30,3+r(k,32)*3,[110,230,40],0.5);
+    for(let k=0;k<4;k++)t.line(180,10+k,180,10+k+(k+1)*6,[120,255,50],0.8);}
+  if(form>=3){/* the full form: spine spikes, glowing green canisters and tubes on the back, acid veins across the chest */
+    for(let k=0;k<9;k++){const x=44+k*12,y=12-Math.sin(k/9*3.14)*2+k*0.3;t.poly([[x,y+3],[x+4,y+3],[x+2,y-8-(k%3)*3]],(xx,yy)=>c6Ramp([[40,34,30],[120,110,90],[220,210,180]],0.8-0.6*(yy-y+11)/14,xx,yy));}
+    for(const [cx,cy] of [[62,2],[88,0],[112,4]]){p6Box(t,cx,cy,13,20,P6C.glass,{seed:cx,round:"v",bev:1,nz:0.03});for(let j=0;j<14;j++)for(let i=0;i<10;i++)t.px(cx+1+i,cy+6+j,c6Ramp(P6C.green,0.85-0.4*Math.abs(i/9-0.3)+0.15*Math.sin(j),i,j),0.95);p6Box(t,cx-1,cy-3,15,5,P6C.brass,{seed:cx+1,round:"h",bev:1});t.rect(cx+2,cy+7,2,8,[240,255,230],0.5);t.light&&t.light(cx+6,cy+14,16,"#70ff40",0.55);
+      let tx=cx+6,ty=cy+20;for(let j=0;j<16;j++){tx+=Math.sin(j/3+cx)*0.8;ty+=1.5;t.px(tx,ty,[110,240,50]);t.px(tx+1,ty,[30,90,20]);}}
+    for(let k=0;k<6;k++){let x=40+k*22,y=44+(k%2)*8;for(let j=0;j<20;j++){x+=1.3;y+=Math.sin(j/2.4+k)*1.1;t.px(x,y,[130,255,60],0.9);t.px(x,y+1,[30,100,20],0.6);}}
+    p6Ell(t,96,40,7,7,[[30,90,10],[120,255,50],[230,255,200]],{nz:0});t.light&&t.light(96,40,30,"#90ff30",0.7);
+    t.light&&t.light(158,50,26,"#90ff30",0.5);}
+  });}
+function p6SprRLeg(dark){return p6Sprite("rleg"+dark,24,48,(t)=>{const H=dark?P6C.dark.concat([[90,80,100]]):P6_HIDE,O={seed:dark+31,nz:0.1};p6Ell(t,12,10,10,12,H,O);p6Limb(t,12,16,12,36,10,7,H,O);p6Ell(t,12,38,7,5,H,O);
+  p6Ell(t,6,44,4,3,[[10,6,12],[60,50,60],[120,110,120]],{nz:0});p6Ell(t,12,45,4,3,[[10,6,12],[60,50,60],[120,110,120]],{nz:0});p6Ell(t,18,44,4,3,[[10,6,12],[60,50,60],[120,110,120]],{nz:0});for(let k=0;k<4;k++)t.line(7,20+k*3,17,21+k*3,H[1],0.5);});}
+function p6SprPlat(w){return p6Sprite("plat"+w,w*2,16,(t)=>{p6Box(t,0,0,w*2,14,P6C.steelW,{seed:w,bev:1,nz:0.1,rust:0.3,rivets:9});t.rect(0,0,w*2,2,[240,250,255],0.5);for(let q=0;q<w*2/8;q++)t.poly([[q*8,10],[q*8+4,10],[q*8+2,14],[q*8-2,14]],q%2?[236,184,40]:[18,20,24],0.9);p6Box(t,0,12,w*2,4,P6C.dark,{seed:w+1,bev:0});});}
+function p6SprPillar(){return p6Sprite("pillar",16,184,(t)=>{p6Box(t,0,0,16,184,P6C.steel,{seed:950,round:"v",bev:0,nz:0.1,rust:0.3});for(let y=10;y<184;y+=30)p6Box(t,-1,y,18,4,P6C.steelW,{seed:y,bev:1});for(let y=0;y<184;y+=14)p6Rivet(t,8,y+5);});}
+function p6SprChute(){return p6Sprite("chute",60,40,(t)=>{t.poly([[2,22],[8,8],[20,2],[40,2],[52,8],[58,22],[48,18],[38,22],[28,18],[18,22],[10,18]],(x,y)=>c6Ramp([[120,40,30],[200,80,50],[236,200,140],[250,230,190]],0.8-0.5*(y-2)/22+0.2*Math.sin(x/4),x,y));for(let k=0;k<6;k++)t.line(10+k*9,16,10+k*9,6,[120,40,30],0.5);for(let k=0;k<5;k++)t.line(4+k*13,22,30,40,[230,226,210],0.9);});}
+function p6SprAcid(){return p6Sprite("acidball",14,14,(t)=>{p6Ell(t,7,7,6,6,[[20,70,10],[80,200,30],[160,255,80],[240,255,200]],{nz:0.02});t.light&&t.light(7,7,8,"#90ff30",0.7);});}
+function p6SprCell(){return p6Sprite("cell",20,28,(t)=>{p6Box(t,3,4,14,22,P6C.glass,{seed:960,round:"v",bev:1,nz:0.03});for(let j=0;j<14;j++)for(let i=0;i<10;i++)t.px(5+i,10+j,c6Ramp(P6C.green,0.85-0.4*Math.abs(i/9-0.3),i,j),0.95);p6Box(t,2,0,16,6,P6C.brass,{seed:961,round:"h",bev:1});t.light&&t.light(10,16,12,"#70ff40",0.5);});}
+function p6SprPuddle(){return p6Sprite("puddle",64,10,(t)=>{for(let x=0;x<64;x++){const hh=Math.sin(x/64*3.14)*4.4*(0.7+0.3*p6n(x/5,1,5));for(let y=-hh;y<=hh;y++)t.px(x,5+y,c6Ramp(P6C.green,0.75+0.25*(y/5)+0.3*(p6n(x/3,y,9)-0.5),x,y),0.9);}t.rect(8,3,10,1,[230,255,200],0.6);});}
+/* ---------------- state ---------------- */
+function p6ZPlats(){const ph=P6Z.B?P6Z.B.phase:1;const base=[[150,60,62],[360,64,62],[570,60,62]],hi=[[255,46,38],[465,46,38]];const L=base.concat(ph>=2?hi:[]);
+  P6Z.pl=L.map((q,i)=>({id:i,x:q[0],w:q[1],y:q[2],st:"ok",t:0,rb:0,eng:{x:q[0]-q[1]/2,y:q[2],w:q[1]}}));rooms.boss.plats=P6Z.pl.map((p)=>p.eng);}
+function p6ZNewBoss(phase){const g=C2_FLOOR;return{id:"boss",room:"boss",kind:"boss",x:560,y:g,w:56,h:34,hp:P6_BH[phase-1],max:P6_BH[phase-1],armor:0,flash:0,ven:null,rt:0,head:null,phase,face:-1,st:"idle",t:0,wait:90,gait:0,vx:0,tx:0,pl:null,combo:0,summonCd:200,spitN:0,stun:0,dead:0};}
+function p6ZInit(phase,keepPos){const S=p6S();P6W.tg=P6W.tg.filter((t)=>t.room!=="boss");P6Z.B=p6ZNewBoss(phase);P6W.tg.push(P6Z.B);P6Z.acid=[];P6Z.pud=[];P6Z.mark=[];P6Z.wave=[];P6Z.cells=[];P6Z.drops=[];P6Z.fallHurt=0;P6Z.fx=[];P6Z.mn=0;p6ZPlats();P6Z.ready=1;}
+function p6ZPlatOf(){if(!player.on)return null;for(const p of P6Z.pl){if(p.st==="ok"||p.st==="crack"){if(Math.abs(player.y-p.y)<2.5&&Math.abs(player.x-p.x)<p.w/2+3)return p;}}return null;}
+function p6Hurt(n,dir,why){if(invuln>0||dead||Eo.god)return;hp-=n;invuln=70;hurtFlash=14;hitStop=3;$sx("hurt");shake=Math.max(shake,9);player.kb=10;player.kbv=2.2*(dir||1);player.vy=-2.4;player.on=!1;addFx({k:"ring",x:player.x,y:player.y-17,r0:2,r1:14,c:"#ff6a7a",life:12});sparks(player.x,player.y-17,8,["#ff4a5a","#ffb0b8"],1.8,0.12,14);updateHud();
+  if(hp<=0){hp=0;p6Die(why||"ACIDHORN GOT YOU","Acidhorn hits like a truck: 3 hearts per ram. Jump onto a platform when he charges, shoot him while he is dazed, and make a parachute so a falling platform doesn't hurt you.");}}
+function p6ZBurst(x,y,n,col){for(let q=0;q<n;q++)parts.push({x,y,vx:(Math.random()-0.5)*3,vy:-Math.random()*2.6,g:0.1,life:30,c:col||(q%2?"#9aff40":"#d8c8a0"),s:1.5});}
+/* ---------------- damage to Acidhorn ---------------- */
+function p6BossHit(t,dmg,opts){const B=t;if(B.hp<=0||B.st==="trans"||B.st==="dead"||B.st==="intro")return;opts=opts||{};const S=p6S(),mul={gusher:1.25,sweeper:1.7,hypervex:1.0}[S.up]||1;let d=dmg*mul*(B.st==="stun"?1.5:1);B.hp-=d;if(!opts.dot){B.flash=6;$sx("bosshit");P6W.hitFl=1;p6ZBurst(B.x+B.face*34,B.y-26,5);}
+  if(opts.ven){B.ven=B.ven||{n:0,t:0};B.ven.n=Math.min(10,B.ven.n+opts.ven);B.ven.t=300;}
+  if(B.hp<=0){B.hp=0;B.ven=null;p6BossPhaseEnd();}}
+function p6BossPhaseEnd(){const B=P6Z.B,S=p6S();P6Z.acid=[];P6Z.mark=[];P6Z.wave=[];for(const m of P6W.tg.filter((t)=>t.kind==="minion")){m.hp=0;}P6W.tg=P6W.tg.filter((t)=>t.kind!=="minion");
+  if(B.phase>=3){B.st="dead";B.t=0;$sx("bossdie");shake=Math.max(shake,24);S.bph=4;c2Save("boss");return;}
+  B.st="trans";B.t=0;B.vx=0;$sx("roar");shake=Math.max(shake,14);S.bph=B.phase+1;}
+function p6MinionDead(m){m.hp=0;$sx("bossdie");p6ZBurst(m.x,m.y-12,12);P6Z.mn=Math.max(0,P6Z.mn-1);if(Math.random()<0.55)P6Z.cells.push({x:m.x,y:C2_FLOOR,t:0});P6W.tg=P6W.tg.filter((t)=>t!==m);}
+/* ---------------- minions: Evolved called in by the roar ---------------- */
+function p6ZSummon(n){const L=[c10Man(0,0,0,0,{s:0.95}),c10Man(1,0,0,0,{s:0.95}),c10Man(2,0,0,0,{s:0.95}),c10Man(3,0,0,0,{s:0.95})];for(let k=0;k<n;k++){const left=k%2===0,m=Object.assign(L[k%4],{id:"mn"+(++P6Z.t+k),room:"boss",kind:"minion",x:left?24:P6_ZW-24,y:C2_FLOOR,w:12,h:28,hp:2,max:2,armor:0,flash:0,ven:null,rt:0,head:null,f:left?1:-1,ph:k*13,cd:0});P6W.tg.push(m);P6Z.mn++;p6ZBurst(m.x,m.y-10,8,"#7fcf5a");}}
+/* ---------------- Acidhorn's brain ---------------- */
+function p6ZPickAttack(){const B=P6Z.B,r2=Math.random();B.t=0;
+  if(B.phase===1){B.st="tele";B.tele=72;return;}
+  if(B.phase===2){if(B.summonCd<=0&&P6Z.mn<2&&r2<0.5){B.st="summon";B.summonCd=620;return;}if(r2<0.45){B.st="spit";B.spitN=0;return;}B.st="tele";B.tele=54;return;}
+  if(B.summonCd<=0&&P6Z.mn<2&&r2<0.3){B.st="summon";B.summonCd=520;return;}if(r2<0.5)B.combo=1;const k=Math.floor(Math.random()*4);
+  if(k===0){B.st="rain";B.rn=0;}else if(k===1){B.st="stomp";}else if(k===2){B.st="spit";B.spitN=0;}else{B.st="tele";B.tele=42;}}
+function p6ZAimCharge(){const B=P6Z.B,p=p6ZPlatOf();B.pl=null;let tx;
+  if(p){/* the player is on a platform: charge at its nearest support */const side=B.x<p.x?-1:1;tx=p.x+side*(p.w/2-3);B.pl=p;}
+  else tx=player.x+(player.x>B.x?160:-160);tx=c3Clamp(tx,24,P6_ZW-24);B.tx=tx;B.face=tx>B.x?1:-1;P6Z.mark=[{x0:B.x,x1:tx,t:0}];}
+function p6BossStep(){const S=p6S(),B=P6Z.B;if(!B||!P6Z.ready)return;P6Z.t++;P6.t++;C7.t++;const g=C2_FLOOR;B.t++;B.flash>0&&B.flash--;B.summonCd>0&&B.summonCd--;
+  const dx=player.x-B.x;
+  if(B.st==="intro"){B.face=-1;if(B.t>1)B.st="idle";}
+  else if(B.st==="idle"){B.face=dx>=0?1:-1;if(Math.abs(dx)>50){B.x+=B.face*0.35;B.gait+=0.12;}B.wait--;if(B.wait<=0)p6ZPickAttack();}
+  else if(B.st==="tele"){B.face=B.t<B.tele*0.6?(dx>=0?1:-1):B.face;if(B.t===Math.floor(B.tele*0.6))p6ZAimCharge();if(B.t%14===0){$sx("bstep");shake=Math.max(shake,2);p6ZBurst(B.x+B.face*36,g,5,"#b0a090");}
+    if(B.t>=B.tele){B.st="charge";B.t=0;B.vx=B.face*(B.phase===1?3.1:B.phase===2?3.6:4.1);$sx("roar");}}
+  else if(B.st==="charge"){B.x+=B.vx;B.gait+=0.5;if(B.t%3===0)parts.push({x:B.x-B.face*30,y:g,vx:-B.face*0.6,vy:-0.3,g:0.02,life:18,c:"#b0a090",s:1.4});
+    if(Math.abs(dx)<B.w/2+5&&player.y>g-26&&invuln<=0&&!dead){p6Hurt(3,B.face,"ACIDHORN RAMMED YOU");}
+    let crash=!1;for(const p of P6Z.pl){if(p.st!=="ok")continue;for(const px of [p.x-p.w/2+3,p.x+p.w/2-3]){if((B.vx>0&&B.x-B.vx<px&&B.x>=px-4)||(B.vx<0&&B.x-B.vx>px&&B.x<=px+4)){p6ZCollapse(p);crash=!0;}}}
+    if(B.x<=26||B.x>=P6_ZW-26||(B.tx!=null&&((B.vx>0&&B.x>=B.tx)||(B.vx<0&&B.x<=B.tx)))){crash=!0;}
+    if(crash){B.x=c3Clamp(B.x,26,P6_ZW-26);if(B.combo>0){B.combo--;B.st="tele";B.tele=22;B.t=0;B.vx=0;}else{B.st="stun";B.t=0;B.vx=0;B.stun=B.phase===1?110:B.phase===2?90:70;$sx("crash");shake=Math.max(shake,12);p6ZBurst(B.x+B.face*40,g-10,14,"#c8b8a0");P6Z.mark=[];}}}
+  else if(B.st==="stun"){if(B.t>=B.stun){B.st="idle";B.wait=B.phase===1?70:50;}}
+  else if(B.st==="spit"){B.face=dx>=0?1:-1;if(B.t===22||(B.phase===3&&B.t===46)||(B.phase===3&&B.t===70)){const sx=B.x+B.face*44,sy=g-34,tt=44,vx=(player.x-sx)/tt,vy=(player.y-24-sy-0.5*0.06*tt*tt)/tt;P6Z.acid.push({x:sx,y:sy,vx,vy,t:0});$sx("spit");p6Tone(260,0.2,"sawtooth",0.07,120);}if(B.t>(B.phase===3?100:56)){B.st="idle";B.wait=50;}}
+  else if(B.st==="summon"){B.face=dx>=0?1:-1;if(B.t===36){$sx("roar");shake=Math.max(shake,10);p6ZSummon(B.phase===2?3:4);}if(B.t>90){B.st="idle";B.wait=60;}}
+  else if(B.st==="rain"){B.face=dx>=0?1:-1;if(B.t%12===1&&B.rn<9){B.rn++;P6Z.mark.push({drop:1,x:c3Clamp(player.x+(Math.random()-0.5)*120,16,P6_ZW-16),t:0});}if(B.t>130){B.st="idle";B.wait=40;}}
+  else if(B.st==="stomp"){if(B.t===46){$sx("slam");shake=Math.max(shake,14);p6ZBurst(B.x,g,16,"#c8b8a0");P6Z.wave.push({x:B.x,v:2.4,t:0},{x:B.x,v:-2.4,t:0});}if(B.t>90){B.st="idle";B.wait=44;}}
+  else if(B.st==="trans"){B.vx=0;if(B.t===70){B.phase++;B.hp=P6_BH[B.phase-1];B.max=B.hp;hp=Math.max(hp,5);updateHud();p6ZPlats();$sx("stinger");shake=Math.max(shake,16);P6Z.flash=1;toast(B.phase===2?"<b>PHASE 2</b><br>Acid eats through Acidhorn's hide. He spits and calls the Evolved.":"<b>PHASE 3: FULL FORM</b><br>The canisters on his back burst open. Everything he has is coming.",5200);}
+    if(B.t>=150){B.st="idle";B.wait=90;B.summonCd=240;c2Save("boss");}}
+  else if(B.st==="dead"){if(B.t===200){p6BossWin();}}
+  /* hazards */
+  for(const a of P6Z.acid){a.t++;a.x+=a.vx;a.y+=a.vy;a.vy+=0.06;if(Math.hypot(a.x-player.x,a.y-(player.y-16))<7&&invuln<=0){p6Hurt(1,a.vx>0?1:-1,"ACID BURNED YOU");a.t=999;}if(a.y>=g-1){P6Z.pud.push({x:a.x,t:0});p6ZBurst(a.x,g,6);a.t=999;}}P6Z.acid=P6Z.acid.filter((a)=>a.t<400);
+  for(const p of P6Z.pud){p.t++;if(Math.abs(player.x-p.x)<14&&player.y>=g-3&&invuln<=0&&p.t%30===5){p6Hurt(1,1,"ACID BURNED YOU");}}P6Z.pud=P6Z.pud.filter((p)=>p.t<420);
+  for(const m of P6Z.mark){m.t++;if(m.drop&&m.t===50){P6Z.acid.push({x:m.x,y:0,vx:0,vy:2.4,t:0});$sx("spit");}}P6Z.mark=P6Z.mark.filter((m)=>m.drop?m.t<56:B.st==="tele"||B.st==="charge");
+  for(const w of P6Z.wave){w.t++;w.x+=w.v;if(Math.abs(player.x-w.x)<5&&player.y>=g-7&&invuln<=0)p6Hurt(2,w.v>0?1:-1,"THE SHOCKWAVE GOT YOU");}P6Z.wave=P6Z.wave.filter((w)=>w.x>0&&w.x<P6_ZW);
+  /* the Evolved he called */
+  for(const m of P6W.tg){if(m.kind!=="minion"||m.hp<=0)continue;const mdx=player.x-m.x;m.f=mdx>=0?1:-1;if(m.cd>0)m.cd--;if(Math.abs(mdx)>10)m.x+=m.f*0.9;else if(m.cd<=0&&Math.abs(player.y-g)<14){p6Hurt(1,m.f);m.cd=60;}
+    if(player.punch>0&&Math.abs(mdx)<16&&m.flash<=0)p6TgHit(m,1,{pierce:1});}
+  /* venom cells: ammo */
+  for(const c of P6Z.cells){c.t++;if(Math.abs(player.x-c.x)<8&&player.y>=g-14){c.t=9999;ammo=Math.min(P6_WDEF[S.up||"gusher"].cap,ammo+3);updateHud();$sx("pickup");}}P6Z.cells=P6Z.cells.filter((c)=>c.t<2400);
+  if(P6Z.t%700===350&&P6Z.cells.length<2&&B.st!=="trans"&&B.st!=="dead")P6Z.cells.push({x:80+Math.random()*(P6_ZW-160),y:g,t:0});
+  /* platforms fall, and get rebuilt */
+  for(const p of P6Z.pl){if(p.st==="crack"){p.t++;if(p.t===50){if(player.on&&Math.abs(player.y-p.y)<2.5&&Math.abs(player.x-p.x)<p.w/2+3){P6Z.fallHurt=1;P6Z.fallT=0;toast(S_FALL(),2600);}p.st="fall";p.t=0;p.eng.gone=!0;P6Z.fx.push({x:p.x,y:p.y,w:p.w,vy:0,t:0});$sx("crash");shake=Math.max(shake,8);}}else if(p.st==="fall"){p.t++;if(p.t>520){p.st="ok";p.eng.gone=!1;p.t=0;p6ZBurst(p.x,p.y,12,"#ffe070");$sx("clank");}}}
+  P6Z.fx=P6Z.fx.filter((f)=>{f.t++;f.vy+=0.18;f.y+=f.vy;return f.y<g+8;});
+  /* the parachute, and falling with a collapsing platform */
+  if(P6Z.fallHurt){P6Z.fallT=(P6Z.fallT||0)+1;if(S.chute&&!player.on&&player.vy>1){player.vy=Math.min(player.vy,0.9);P6Z.chuteT=8;}if(player.on&&P6Z.fallT>4){if(!S.chute)p6Hurt(2,player.face,"THE FALL HURT");else{toast("<b>SAFE LANDING.</b> The parachute caught the air and slowed you down.",2400);}P6Z.fallHurt=0;}}
+  if(P6Z.chuteT>0)P6Z.chuteT--;
+  if(B.hp<=0&&B.st!=="dead"&&B.st!=="trans")p6BossPhaseEnd();
+  p6ZLights();}
+function p6ZCollapse(p){if(p.st!=="ok")return;p.st="crack";p.t=0;$sx("crash");shake=Math.max(shake,10);p6ZBurst(p.x,92,12,"#c8b8a0");}
+function S_FALL(){return p6S().chute?"<b>THE PLATFORM COLLAPSES!</b> Your parachute will catch you.":"<b>THE PLATFORM COLLAPSES!</b> Brace: with no parachute the fall will hurt.";}
+function p6BossWin(){const S=p6S();S.boss=1;S.done=1;inv.push("vcal");got.add("vcal");updateBag();$sx("win");c2Save("boss");updateGuide();setTimeout(()=>{if(!modal)ia("vcal");setTimeout(p6EndCard,0);},400);}
+/* ---------------- the pickups for the parachute ---------------- */
+function p6BossUse(e){const k=e.id.slice(3),S=p6S();if(C3.cut||C3.task)return!0;
+  const chk=()=>{if(S.tarp&&S.cord&&!S.chute){S.chute=1;$sx("success");toast("<b>PARACHUTE MADE!</b> Tarp for the canopy, cord for the lines. <b>Drag:</b> a wide canopy pushes a lot of air, which pushes back and slows your fall. The cords spread your weight evenly. A collapsing platform can't hurt you now.",8000);}};
+  if(k==="btarp"){if(S.tarp)return!0;S.tarp=1;$sx("pickup");toast("<b>A TARP.</b> Big, light and strong: the canopy for a parachute. Now find some cord.",3600);chk();updateGuide();return!0;}
+  if(k==="bcord"){if(S.cord)return!0;S.cord=1;$sx("pickup");toast("<b>CORD.</b> Strong lines to hang you from a canopy. "+(S.tarp?"":"Now find a tarp."),3600);chk();updateGuide();return!0;}return!0;}
+function p6BossGuide(){const S=p6S(),B=P6Z.B;if(S.boss)return p6Q("<b>Acidhorn is down.</b>");const ph=B?B.phase:1;
+  return p6Q("<b>ACIDHORN: phase "+ph+"/3.</b><br>&#9679; Jump onto a platform when he charges; he rams its supports<br>&#9679; Shoot him (F / K), best when he is dazed<br>&#9679; "+(S.chute?"&#10004; ":"&#9744; ")+"Make a <b>parachute</b>: a <b>tarp</b> (far LEFT) and <b>cord</b> (far RIGHT)");}
+/* ---------------- drawing ---------------- */
+function p6ZLights(){const g=C2_FLOOR,T=P6Z.t,B=P6Z.B,L=[],al=0.5+0.4*Math.sin(T/12);for(let k=0;k<6;k++)L.push({x:60+k*120,y:14,r:80,i:0.5,c:k%2?"255,120,90":"190,220,255",cone:1});L.push({x:20,y:30,r:60,i:0.4*al,c:"255,50,40"});L.push({x:P6_ZW-20,y:30,r:60,i:0.4*al,c:"255,50,40"});
+  if(B){L.push({x:B.x,y:g-30,r:46,i:B.phase>=2?0.6:0.2,c:"140,255,60"});}for(const p of P6Z.pud)L.push({x:p.x,y:g-2,r:18,i:0.4,c:"120,255,50"});for(const a of P6Z.acid)L.push({x:a.x,y:a.y,r:14,i:0.6,c:"140,255,60"});for(const c of P6Z.cells)L.push({x:c.x,y:g-8,r:14,i:0.5,c:"120,255,70"});
+  L.push({x:player.x,y:g-20,r:24,i:0.25,c:"230,235,255"});C10A.lights=L;}
+function p6ZDrawRhino(B){const g=C2_FLOOR,sp=p6SprRhino(B.phase>=3?3:B.phase>=2?2:1),leg=p6SprRLeg(0),legD=p6SprRLeg(1),dying=B.st==="dead";const f=B.face;
+  let rot=0,lift=0,headDip=0,sink=0;if(B.st==="tele"){rot=0.03;lift=0;headDip=0.02;}if(B.st==="charge")rot=0.045;if(B.st==="stun")rot=0.1+Math.sin(B.t/6)*0.01;if(B.st==="summon"||(B.st==="trans"&&B.t>20&&B.t<120)||B.st==="stomp"&&B.t<40)rot=-0.2*Math.min(1,(B.st==="stomp"?B.t/30:(B.st==="summon"?B.t/20:1)));
+  if(dying){const k=Math.min(1,B.t/120);rot=0.3*k;sink=14*k;}
+  const bob=Math.sin(P6Z.t/22)*0.5,gait=B.gait;
+  ctx.save();ctx.translate(B.x,g);ctx.scale(f,1);
+  /* shadow */fill("rgba(0,0,0,.35)",-40,-0.4,80,1.8);
+  const swing=(ph,amp)=>Math.sin(gait+ph)*amp,fast=B.st==="charge"?0.62:B.st==="idle"?0.34:0.04,paw=B.st==="tele"?Math.sin(B.t/3)*0.7:0;
+  const hipY=-21+sink*0.2;
+  const legAt=(x,sprite,ang)=>{ctx.save();ctx.translate(x,hipY);ctx.rotate(ang);ctx.drawImage(sprite,0,0,24,48,-6,-4,12,24);ctx.restore();};
+  legAt(-17,legD,swing(Math.PI,fast));legAt(30,legD,swing(0,fast)-(B.st==="tele"?0:0));
+  ctx.save();ctx.translate(0,hipY+bob-sink);ctx.rotate(rot);if(B.flash>0){ctx.filter="none";}ctx.drawImage(sp,0,0,184,84,-46,-35,92,42);
+  if(B.flash>0){ctx.globalCompositeOperation="lighter";ctx.globalAlpha=0.5;ctx.drawImage(sp,0,0,184,84,-46,-35,92,42);ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;}ctx.restore();
+  legAt(-24,leg,swing(0.4,fast));legAt(42,leg,B.st==="tele"?-0.2-paw:swing(Math.PI+0.4,fast));
+  /* snorting steam, acid glow, dripping */
+  if((B.st==="tele"||B.st==="stun")&&P6Z.t%6===0)parts.push({x:B.x+f*47,y:g-18,vx:f*0.4,vy:-0.2,g:-0.01,life:20,c:"#d8d8e8",s:1.2});
+  ctx.restore();
+  if(B.phase>=2){for(let k=0;k<3;k++){const px=B.x+f*(-20+k*20),py=g-20+((P6Z.t*0.5+k*30)%22);ctx.globalAlpha=0.7;fill("#9aff40",px,py,0.8,2);ctx.globalAlpha=1;}glow(B.x+f*10,g-24,38,"140,255,60",0.18+(B.phase>=3?0.1:0));}
+  if(B.st==="stun"){for(let k=0;k<3;k++){const a=P6Z.t/10+k*2.1;fill("#ffe070",B.x+f*40+Math.cos(a)*9,g-48+Math.sin(a)*3,1.4,1.4);}}}
+function p6ZBack(){const g=C2_FLOOR,T=P6Z.t,B=P6Z.B;
+  for(let k=0;k<6;k++){const x0=40+k*118;if(x0<camX-40||x0>camX+232)continue;const gr=ctx.createLinearGradient(x0,6,x0+30,g);gr.addColorStop(0,"rgba(255,170,140,0.1)");gr.addColorStop(1,"rgba(255,170,140,0)");ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(x0,6);ctx.lineTo(x0+14,6);ctx.lineTo(x0+54,g);ctx.lineTo(x0+22,g);ctx.fill();}
+  const al=0.5+0.4*Math.sin(T/12);for(const x of [14,P6_ZW-14]){if(x<camX-20||x>camX+212)continue;fill("#2a0a0a",x-5,6,10,5);fill(al>0.6?"#ff4a3a":"#7a1a14",x-3,7,6,3);glow(x,9,22,"255,50,40",0.3*al);}
+  for(const p of P6Z.pud){if(p.x<camX-30||p.x>camX+222)continue;ctx.globalAlpha=Math.min(1,(420-p.t)/60);ctx.drawImage(p6SprPuddle(),0,0,64,10,p.x-16,g-2,32,5);glow(p.x,g-2,16,"120,255,50",0.3);ctx.globalAlpha=1;}
+  /* platforms and their supports */
+  for(const p of P6Z.pl){if(p.x+p.w<camX||p.x-p.w>camX+192)continue;const ph=g-p.y;
+    if(p.st!=="fall"){for(const px of [p.x-p.w/2+3,p.x+p.w/2-3]){const hpx=Math.round(ph*2);ctx.drawImage(p6SprPillar(),0,184-hpx,16,hpx,px-4,p.y,8,ph);}if(p.st==="crack"){const sh=(Math.random()-0.5)*1.2;ctx.save();ctx.translate(sh,0);ctx.drawImage(p6SprPlat(p.w),0,0,p.w*2,16,p.x-p.w/2,p.y-1,p.w,8);ctx.restore();if(P6Z.t%3===0)p6ZBurst(p.x+(Math.random()-0.5)*p.w,p.y+4,2,"#c8b8a0");}else ctx.drawImage(p6SprPlat(p.w),0,0,p.w*2,16,p.x-p.w/2,p.y-1,p.w,8);}
+    else{/* the broken platform lies as rubble where the supports were */fill("#2a2e34",p.x-p.w/2+2,g-2,p.w-4,2);}}
+  for(const f of P6Z.fx){ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.t*0.02);ctx.drawImage(p6SprPlat(f.w),0,0,f.w*2,16,-f.w/2,0,f.w,8);ctx.restore();}
+  /* the tarp and the cord */
+  const S=p6S();if(!S.tarp){ctx.fillStyle="#c8603a";ctx.fillRect(60,g-5,18,5);ctx.fillStyle="#e89060";ctx.fillRect(60,g-5,18,1.2);ctx.fillStyle="#a04828";ctx.fillRect(62,g-7,14,2);glow(70,g-4,10,"255,200,120",0.25+0.1*Math.sin(T/10));}
+  if(!S.cord){ctx.strokeStyle="#e8dcb0";ctx.lineWidth=1.2;for(let q=0;q<3;q++){ctx.beginPath();ctx.ellipse(650,g-3,6-q,2.4-q*0.4,0,0,7);ctx.stroke();}glow(650,g-3,10,"255,240,180",0.25+0.1*Math.sin(T/10));}
+  for(const c of P6Z.cells){ctx.drawImage(p6SprCell(),0,0,20,28,c.x-5,g-14+Math.sin(T/10+c.x)*1.2,10,14);glow(c.x,g-8,12,"120,255,70",0.3);}
+  /* telegraphs */
+  for(const m of P6Z.mark){if(m.drop){const a=0.3+0.5*(m.t/50);ctx.globalAlpha=Math.min(1,a);fill("#9aff40",m.x-4,g-0.5,8,1);fill("#9aff40",m.x-0.4,0,0.8,g);ctx.globalAlpha=1;}else{const a=0.3+0.25*Math.sin(P6Z.t/3);ctx.globalAlpha=a;const x0=Math.min(m.x0,m.x1),w=Math.abs(m.x1-m.x0);fill("#ff3a2a",x0,g-0.6,w,1.4);fill("#ff3a2a",m.x1-1,g-5,2,5);ctx.globalAlpha=1;}}
+  for(const w of P6Z.wave){ctx.fillStyle="#d8c8a0";ctx.fillRect(w.x-3,g-6,6,6);ctx.fillStyle="#9a8a70";ctx.fillRect(w.x-3,g-6,6,1.2);glow(w.x,g-3,10,"255,220,150",0.3);}
+  for(const m of P6W.tg){if(m.kind!=="minion"||m.hp<=0)continue;p6Mut({x:m.x,look:m.look,f:m.f,lane:0,ph:m.ph,s:0.95,idle:0});if(m.flash>0)glow(m.x,g-14,10,"255,255,255",0.4);const bw=12;fill("rgba(0,0,0,.6)",m.x-bw/2,g-34,bw,1.6);fill("#6aff7a",m.x-bw/2,g-34,bw*m.hp/m.max,1.6);}
+  if(B)p6ZDrawRhino(B);
+  for(const a of P6Z.acid){ctx.drawImage(p6SprAcid(),0,0,14,14,a.x-3.5,a.y-3.5,7,7);}
+  const e=c10Env(player.x,player.y-14);De.boss=Object.assign(De.boss||{},{c:"60,40,60",l:"255,150,120",a:0.14+e.a*0.2,dk:0.5});}
+function p6ZFront(){const T=P6Z.t;if(p6S().chute&&P6Z.fallHurt&&!player.on&&P6Z.chuteT>0){const f=Math.sin(T/6)*1.2;ctx.drawImage(p6SprChute(),0,0,60,40,player.x-15+f,player.y-52,30,20);ctx.strokeStyle="rgba(230,226,210,.9)";ctx.lineWidth=0.4;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(player.x-14+k*14+f,player.y-36);ctx.lineTo(player.x,player.y-22);ctx.stroke();}}
+  for(let q=0;q<10;q++){const x=camX+((q*47+T*0.3)%200),y=(q*17+T*0.2)%100;ctx.globalAlpha=0.2;fill("#e8c8b0",x,y,0.6,0.6);ctx.globalAlpha=1;}
+  if(P6Z.flash>0){ctx.fillStyle="rgba(200,255,160,"+P6Z.flash*0.4+")";ctx.fillRect(camX,0,192,108);P6Z.flash=Math.max(0,P6Z.flash-0.03);}
+  p6WeaponDraw();p6LaserDraw();p6HeldDraw();}
+function p6ZTint(){const B=P6Z.B;ctx.save();ctx.setTransform(ctx.canvas.width/192,0,0,ctx.canvas.height/108,0,0);ctx.drawImage(c10LM(C10A.lights||[],0.46,"14,4,10"),0,0,192,108);
+  for(const L of C10A.lights||[]){const x=L.x-camX;if(x<-L.r||x>192+L.r)continue;glow(x,L.y,L.r*(L.cone?0.3:0.55),L.c,0.1*L.i);}
+  const vg=C3.cache.p6zv||(C3.cache.p6zv=(()=>{const q=ctx.createRadialGradient(96,54,34,96,54,118);q.addColorStop(0,"rgba(0,0,0,0)");q.addColorStop(1,"rgba(14,2,6,.55)");return q;})());ctx.fillStyle=vg;ctx.fillRect(0,0,192,108);
+  if(hurtFlash>0){ctx.fillStyle="rgba(255,30,30,"+0.25*hurtFlash/14+")";ctx.fillRect(0,0,192,108);}
+  if(B&&B.st!=="intro"){/* the boss bar: three segments, 50 / 75 / 100 */const x=40,y=4,w=112,tot=225;fill("rgba(0,0,0,.65)",x-2,y-2,w+4,8);let ax=x;for(let i=0;i<3;i++){const sw=w*P6_BH[i]/tot,ph=i+1,cur=B.phase>ph?0:B.phase===ph?B.hp/B.max:1;fill("#2a0a0a",ax,y,sw-1,4);fill(ph===1?"#e8c070":ph===2?"#9aff40":"#ff4a3a",ax,y,(sw-1)*cur,4);ax+=sw;}
+    text("ACIDHORN  PHASE "+B.phase,x,y+6,"#ffd8b8",'3px "Press Start 2P",monospace');}
+  if(p6S().chute)text("PARACHUTE",150,100,"#8aff9a",'3px "Press Start 2P",monospace');
+  ctx.restore();}
+/* ---------------- plumbing ---------------- */
+function p6BossRespawn(){const S=p6S(),ph=Math.max(1,Math.min(3,S.bph||1));p6ZInit(ph);const B=P6Z.B;B.st="idle";B.wait=100;player.x=70;player.y=C2_FLOOR;player.vx=0;player.vy=0;player.face=1;hp=5;invuln=60;updateHud();camX=c3Clamp(player.x-96,0,P6_ZW-192);updateGuide();}
+{const _s=c7Step;c7Step=function(){if(room==="boss"){C5.t++;if(C3.cut){return;}if(dead||modal)return;if(c3TaskStep())return;p6BossStep();c5Pick((it)=>{const k=it.id.slice(3),S=p6S();if(k==="btarp")return S.tarp?null:{r:16,label:"TAKE THE TARP"};if(k==="bcord")return S.cord?null:{r:16,label:"TAKE THE CORD"};return null;});return;}return _s();};}
+{const _u=c7Use;c7Use=function(e){if(room==="boss")return p6BossUse(e);return _u(e);};}
+{const _e=c7Enter;c7Enter=function(t){if(t!=="boss")return _e(t);const S=p6S();C3.lie=0;C7G=null;P6.hide=0;S.from="";player.y=C2_FLOOR;player.face=1;player.x=70;camX=0;hp=Math.max(hp,5);
+  const ph=Math.max(1,Math.min(3,S.bph||1));S.bph=ph;p6ZInit(ph);if(!S.bint){S.bint=1;P6Z.B.st="intro";c2Save("boss");c3CutStart("c5p6boss");}else{P6Z.B.st="idle";P6Z.B.wait=120;}updateGuide();};}
+{const _b=c7Back;c7Back=function(){if(room==="boss")return p6ZBack();return _b();};}
+{const _f=c7Front;c7Front=function(){if(room==="boss")return p6ZFront();return _f();};}
+{const _t=c7Tint;c7Tint=function(){if(room==="boss")return p6ZTint();return _t();};}
+{const _w=c7Walls;c7Walls=function(){if(room==="boss"){if(player.x<10)player.x=10;if(player.x>P6_ZW-10)player.x=P6_ZW-10;return!0;}return _w();};}
+{const _g=c7Guide;c7Guide=function(){if(room==="boss")return p6BossGuide();return _g();};}
+{const _a=c7Arrow;c7Arrow=function(){if(room==="boss")return;return _a();};}
+function p6CutBoss(c){const t=c.t,B=P6Z.B;P6Z.t++;c.cx=c3Clamp(t<200?460:t<460?B.x-110:player.x-96,0,P6_ZW-192);if(B){B.face=-1;B.gait+=0.02;}
+  if(t===2){$sx("rumble");tnCap("An arena as big as a cathedral. And in the middle, something enormous is breathing.");}
+  if(t===190){$sx("roar");shake=Math.max(shake,12);tnCap("ACIDHORN. The Evolution's guardian. A rhino the size of a bus.");}
+  if(t===400)tnCap("He rams whatever he sees, and he will bring the roof down on me. I'll need to move, and I'll need something to break a fall.");
+  if(t>=600){tnCap("");c.cx=null;c3CutEnd();P6Z.B.st="idle";P6Z.B.wait=100;updateGuide();toast("<b>ACIDHORN</b><br>Jump onto a platform when he charges. Shoot him (F / K). Find a <b>tarp</b> and <b>cord</b> for a parachute.",7000);}}
+{const _c=c5Cut;c5Cut=function(c){if(c.k==="c5p6boss")return p6CutBoss(c);return _c(c);};}
+{const _s=c5Skip;c5Skip=function(c){if(c.k==="c5p6boss"){c.t=Math.max(c.t,599);return;}return _s(c);};}
 
 /* ---------------- developer tools + test hooks ---------------- */
 {const _p=c3DevPre;c3DevPre=function(a){if(!p6Is(a)&&a!=="p6")return _p(a);_p("tlab");const I=c7S();Object.assign(I,{lab:1,doc:1,tm:1,sci:1,think:1,hyp:1,back:1,city:1,ce1:1,ce2:1,cend:1,done:1});const P=p6S();P.on=1;inv.includes("pcrow")||inv.push("pcrow");got.add("pcrow");if(!hasGun&&!P.dis){hasGun=!0;ammo=0;}if(!P.dis)inv.includes("blaster")||inv.push("blaster");};}
-C3_DEVBTN.push(["CHAPTER 3: THE EVOLVED TRAIL",[["c3_wfol","STREETS: START THE CHASE"],["c3_wfol2","STREETS: NEAR THE DOME"],["c3_wdome","DOME: ARRIVAL SCENE"],["c3_wdome2","DOME: AFTER THE SCENE"],["c3_wdark","DARK ROUTE: START"],["c3_wdark2","DARK ROUTE: THE TONE DOOR"],["c3_wlab","LAB: FIRST VISIT SCENE"],["c3_wlab2","LAB: AT THE WORKBENCH"],["c3_wparts","LAB: GIVE ALL RAW PARTS (BLASTER APART)"],["c3_wcore","LAB: GIVE THE UPGRADE CORE"],["c3_wtapes","LAB: GIVE ALL TAPES"],["c3_wgusher","RANGE: GUSHER"],["c3_wsweeper","RANGE: SWEEPER"],["c3_whyper","RANGE: HYPERVEX"],["c3_wendcard","SHOW THE END CARD"],["c3_wreset","RESET THIS PART"]]]);
+C3_DEVBTN.push(["CHAPTER 3: THE EVOLVED TRAIL",[["c3_wfol","STREETS: START THE CHASE"],["c3_wfol2","STREETS: NEAR THE DOME"],["c3_wdome","DOME: ARRIVAL SCENE"],["c3_wdome2","DOME: AFTER THE SCENE"],["c3_wdark","DARK ROUTE: START"],["c3_wdark2","DARK ROUTE: THE TONE DOOR"],["c3_wlab","LAB: FIRST VISIT SCENE"],["c3_wlab2","LAB: AT THE WORKBENCH"],["c3_wparts","LAB: GIVE ALL RAW PARTS (BLASTER APART)"],["c3_wcore","LAB: GIVE THE UPGRADE CORE"],["c3_wtapes","LAB: GIVE ALL TAPES"],["c3_wgusher","RANGE: GUSHER"],["c3_wsweeper","RANGE: SWEEPER"],["c3_whyper","RANGE: HYPERVEX"],["c3_wwall","DOME: WEAPON BUILT, BLAST THE WALL"],["c3_wbrain","GROWTH CHAMBER (EEG)"],["c3_wboss1","BOSS: PHASE 1"],["c3_wboss2","BOSS: PHASE 2"],["c3_wboss3","BOSS: PHASE 3"],["c3_wendcard","SHOW THE END CARD"],["c3_wreset","RESET THIS PART"]]]);
 {const _d=c3Dev;c3Dev=function(a){if(a.slice(0,4)!=="c3_w")return _d(a);const P=p6S();modal=0;Oo=0;Do.hidden=!0;
   if(a==="c3_wfol"){P.fol=0;P.seen=0;P.wp=0;P.gx=0;P.cpx=0;c7DevGo("fol",P6_FW-60);return;}
   if(a==="c3_wdome"){P.fol=3;P.dscene=0;P.dome=0;P.bartried=0;P.sign=0;P.hatch=0;c7DevGo("dome",P6_DW-70);return;}
@@ -9529,11 +9899,15 @@ C3_DEVBTN.push(["CHAPTER 3: THE EVOLVED TRAIL",[["c3_wfol","STREETS: START THE C
   if(a==="c3_wcore"){pre();P.lab=1;P.dis=1;P.up=null;inv=inv.filter((t)=>t!=="blaster"&&P6_RAW.indexOf(t)<0&&P6_CRAFT.indexOf(t)<0);hasGun=!1;["barrel","handle","fullcan","vupcore"].forEach((t)=>{inv.includes(t)||inv.push(t);got.add(t);});P.made={vchamber:1,vinj:1,vreactor:1,vcat:1,vupcore:1};c7DevGo("slab",150);updateBag();return;}
   if(a==="c3_wtapes"){P6_TAPES.forEach((t)=>{inv.includes(t)||inv.push(t);got.add(t);(P.tapes=P.tapes||[]).indexOf(t)<0&&P.tapes.push(t);});updateBag();toast("All tapes given.",1200);return;}
   if(a==="c3_wgusher"||a==="c3_wsweeper"||a==="c3_whyper"){const k=a==="c3_wgusher"?"gusher":a==="c3_wsweeper"?"sweeper":"hypervex";pre();P.lab=1;P.dis=1;P.up=k;P.test=0;P.made={vchamber:1,vinj:1,vreactor:1,vcat:1,vupcore:1};inv=inv.filter((t)=>t!=="blaster"&&P6_RAW.indexOf(t)<0&&P6_CRAFT.indexOf(t)<0&&P6_WEAP.indexOf(t)<0);inv.push(k);got.add(k);hasGun=!0;ammo=P6_WDEF[k].cap;P6W.tg=[];P6W.kills=0;P6W.pods=0;P6W.far=0;c7DevGo("slab",P6_RX+8);updateBag();updateHud();return;}
+  const armed=(k)=>{pre();P.lab=1;P.dis=1;P.up=k||"gusher";P.made={vchamber:1,vinj:1,vreactor:1,vcat:1,vupcore:1};inv=inv.filter((t)=>t!=="blaster"&&P6_CRAFT.indexOf(t)<0&&P6_WEAP.indexOf(t)<0);inv.push(P.up);got.add(P.up);hasGun=!0;ammo=P6_WDEF[P.up].cap;P6W.tg=[];};
+  if(a==="c3_wwall"){armed();P.wallOpen=0;c7DevGo("dome",P6_BAR+90);return;}
+  if(a==="c3_wbrain"){armed();P.wallOpen=1;P.sample=0;P.eeg=0;c7DevGo("brain",P6_BW-40);return;}
+  if(a==="c3_wboss1"||a==="c3_wboss2"||a==="c3_wboss3"){armed();P.wallOpen=1;P.sample=1;P.eeg=1;P.bint=1;P.bph=+a.slice(-1);P.chute=0;P.tarp=0;P.cord=0;P.boss=0;c7DevGo("boss",70);return;}
   if(a==="c3_wendcard"){p6EndCard();return;}
   if(a==="c3_wreset"){Object.assign(P,p6Fresh(),{on:1});toast("Part 6 progress reset.",1600);return;}
   if(a==="c3_wfol2"){P.seen=1;P.wp=4;P.gx=480;P.cpx=700;c7DevGo("fol",700);return;}};}
 /* test hooks: only when asked for (add #p6test to the address, or set window.__evoP6Test before the game loads) */
-if(window.__evoP6Test||/p6test/.test(location.hash))window.__evoP6={bench:()=>P6B,P6W:()=>P6W,tgs:()=>P6W.tg,S:()=>p6S(),c7:()=>c7S(),P6:()=>P6,room:()=>room,player:()=>player,dev:(a)=>c3Dev(a),step:(n)=>{for(let i=0;i<n;i++)update();},C3:()=>C3,keys:()=>keys,eval:(s)=>eval(s)};
+if(window.__evoP6Test||/p6test/.test(location.hash))window.__evoP6={Z:()=>P6Z,bench:()=>P6B,P6W:()=>P6W,tgs:()=>P6W.tg,S:()=>p6S(),c7:()=>c7S(),P6:()=>P6,room:()=>room,player:()=>player,dev:(a)=>c3Dev(a),step:(n)=>{for(let i=0;i<n;i++)update();},C3:()=>C3,keys:()=>keys,eval:(s)=>eval(s)};
 
 /* ======================= END CHAPTER 2, PART 3 ======================= */
 GM.c2.cut=()=>c2cut&&{t:c2cut.t,cx:c2cut.cx,z:c2cut.z,bar:c2cut.bar,sp:!!c2cut.sp};GM.c2.skip=()=>c2CutEnd();GM.c2.seen=()=>c2seen;})();</script><script id="evoJournal">(() => {
@@ -9697,6 +10071,9 @@ const ACH = [
   { id: "tapes", n: "VIDEO ARCHIVIST", d: "Find all 6 VHS tapes.", t: (d) => ["vhs1","vhs2","vhs3","vhs4","vhs5","vhs6"].every((i) => d.got.includes(i)) },
   { id: "gusher", n: "TOUGH TARGET", d: "Build the Venom Gusher.", t: (d) => d.got.includes("gusher") },
   { id: "sweeper", n: "CROWD CONTROL", d: "Build the Evo Sweeper.", t: (d) => d.got.includes("sweeper") },
+  { id: "eeg", n: "BRAIN WAVES", d: "Record the Evolution's brain with the EEG and decode its message.", t: () => { try { return !!c3s().c5.isl.p6.eeg; } catch (e) { return false; } } },
+  { id: "acidhorn", n: "RHINO DOWN", d: "Defeat Acidhorn.", t: () => { try { return !!c3s().c5.isl.p6.boss; } catch (e) { return false; } } },
+  { id: "chute", n: "SOFT LANDING", d: "Make a parachute from a tarp and cord.", t: () => { try { return !!c3s().c5.isl.p6.chute; } catch (e) { return false; } } },
   { id: "hypervex", n: "LONG SHOT", d: "Build the Hypervex.", t: (d) => d.got.includes("hypervex") },
   { id: "scholar", n: "SCHOLAR", d: "Unlock 5 research notes.", t: (d, b, J, notes) => notes >= 5 },
 ];

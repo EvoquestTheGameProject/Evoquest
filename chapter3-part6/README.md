@@ -40,22 +40,21 @@ After "Back to the City" (the old end card is gone) the quest continues:
 4. **The Containment Chamber** (`06-lab.js`, `06a-lab-art.js`, `06b-lab-props.js`, `07-bench.js`, room `slab`). Containment tubes with the Evolved (different body parts), a
    **clean workbench**, supply shelves, a media room with a **TV**, and a test range.
    * Take the Venom Blaster **apart** on the workbench (four steps, in a safe order).
-   * Search for 8 parts and craft an **Upgrade Core** at the bench:
-     `Pressure Chamber (pipe+gauge)` + `Injector Core (syringes+coil)` = `Venom Reactor`;
-     `Catalyst Cell (gland+power cell)`; `Reactor + Catalyst` = `Upgrade Core`. (The gland needs the crowbar; the power locker
-     needs the keycard from the desk. A blueprint on the wall shows the tree.)
-   * Find **6 VHS tapes** and play them on the TV. Most are blurred and hard to read; adjust the **tracking** to sharpen them.
-   * Choose **one** of three weapons for the Upgrade Core plus the old barrel, grip and canister.
-5. **The new weapons** (`08-weapons.js`), working in every room of this part:
-   | Weapon | Role | How it works |
-   | --- | --- | --- |
-   | **Venom Gusher** | single high-health target | thick fast stream, poison **stacks** on the target, ignores armour, hold to keep firing |
-   | **Evo Sweeper** | explosive crowd control | arcing venom bomb, **area explosion**, then a lingering venom cloud |
-   | **Hypervex** | marksman, keeps distance | near-instant **piercing** shot, hits harder with distance, **headshots** double, laser sight |
-
-   Anything that wants to be shot adds itself to `P6W.tg` (the test range does: an armoured Brute, a Swarm of pods and a Far
-   target). Ammo refills slowly over time and at the rack on the range. Finish the calibration for the weapon you chose and
-   the part ends with a summary card ("what you did / what you learned"), as the earlier parts do.
+   * Build an **Upgrade Core** at the bench in three guided science steps, with no scavenger hunt: the right **material** for a pressure chamber
+     (steel, not glass or rubber), the right part for an injector valve (a copper coil, an electromagnet) and a **catalyst**. Wrong picks explain why.
+   * Find optional **VHS tapes** and play them on the TV (tracking sharpens the blurred ones).
+   * Choose **one** of three weapons. They are held in **both hands**, drawn at the game's own pixel size.
+5. **The new weapons** (`08-weapons.js`, `10-workshop.js`): Venom Gusher (single high-health target: stacking poison, ignores armour), Evo Sweeper
+   (explosive crowd control) and Hypervex (piercing marksman shot, headshots). There are no training dummies; a lift in the lab takes you back up.
+6. **Blast the flesh wall** (`11-brain.js`): back in the Dome the wall is a target (34 hp). Past it is **The Growth Chamber**: cut a sample from the
+   Evolution's brain and use the **EEG** machine in five easy steps (ground clip, electrodes, amplifier gain, 50/60 Hz notch filter, count the waves in
+   one second: alpha, 10 Hz). The decoded message is: *TIME CALIBRATOR GUARDED BY ACIDHORN, MUST PROTECT.*
+7. **Acidhorn** (`12-boss.js`): a big arena of steel platforms on pillars. Health pools are 50 / 75 / 100 (% of the mutated snake's), phases:
+   1. a plain bog rhino that **rams** (3 hearts). If he misses you, he rams a platform's supports and it collapses;
+   2. acid eats his hide (ribs and jaw show), more platforms, he **spits acid** and **summons Evolved**;
+   3. full form with canisters and tubes: ram combos, acid rain, a stomp shockwave, spit and summons.
+   Make a **parachute** (a tarp at the far left and cord at the far right, any time) so a collapsing platform does no fall damage. Venom cells restore ammo.
+   The part ends with the Time Calibrator and the summary card.
 
 ## Where things are
 
@@ -73,7 +72,10 @@ After "Back to the City" (the old end card is gone) the quest continues:
 | `06b-lab-props.js` | the bench, blueprint, cart, shelves, desk, TV, lockers... as shaded sprites, and the room drawing |
 | `07-bench.js` | the workbench screen, recipes (`P6_REC`), the weapon picker and weapon art, the TV and tapes (`P6_TAPEDATA`) |
 | `08-weapons.js` | the three weapons, targets, the test range |
-| `08a-range-art.js` | the range's painted targets, ammo rack and banner |
+| `08a-range-art.js` | painted sprites for the old range (still used for the ammo rack and banner art) |
+| `10-workshop.js` | the educational workshop, the lab without scavenging, the lift, held two-handed weapons |
+| `11-brain.js` | the flesh wall as a target, the Growth Chamber, the brain sample, the EEG mini-game |
+| `12-boss.js` | Acidhorn: arena, platforms, parachute, three phases, minions, sprites |
 | `09-end.js` | the closing cutscene and the end card |
 | `99-debug.js` | developer-menu buttons ("CHAPTER 3: THE EVOLVED TRAIL") and the optional test hooks |
 | `patch/journal.js` | research notes, achievements and an "Evolved" creature entry for the journal |

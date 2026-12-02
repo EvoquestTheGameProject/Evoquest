@@ -1,6 +1,6 @@
 const run=require("./run.js");
 run(async(p,E)=>{
- for(const dev of ["c3_wfol","c3_wfol2","c3_wdome","c3_wdome2","c3_wdark","c3_wdark2","c3_wlab","c3_wlab2","c3_wparts","c3_wgusher","c3_wsweeper","c3_whyper"]){
+ for(const dev of ["c3_wfol","c3_wfol2","c3_wdome","c3_wdome2","c3_wdark","c3_wdark2","c3_wlab","c3_wlab2","c3_wparts","c3_wgusher","c3_wsweeper","c3_whyper","c3_wwall","c3_wbrain","c3_wboss1","c3_wboss2","c3_wboss3"]){
   await E((d)=>window.__evoP6.dev(d),dev);
   const r=await E(()=>{let seed=12345;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;};const k=window.__evoP6.keys();let err=null;
     try{for(let i=0;i<2500;i++){if(i%20===0){k.l=rnd()<0.4?1:0;k.r=rnd()<0.5?1:0;k.u=rnd()<0.1?1:0;}

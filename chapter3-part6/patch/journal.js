@@ -26,6 +26,9 @@ ach:`  { id: "tracker", n: "TRACKER", d: "Follow the Evolved to the Dome without
   { id: "tapes", n: "VIDEO ARCHIVIST", d: "Find all 6 VHS tapes.", t: (d) => ["vhs1","vhs2","vhs3","vhs4","vhs5","vhs6"].every((i) => d.got.includes(i)) },
   { id: "gusher", n: "TOUGH TARGET", d: "Build the Venom Gusher.", t: (d) => d.got.includes("gusher") },
   { id: "sweeper", n: "CROWD CONTROL", d: "Build the Evo Sweeper.", t: (d) => d.got.includes("sweeper") },
+  { id: "eeg", n: "BRAIN WAVES", d: "Record the Evolution's brain with the EEG and decode its message.", t: () => { try { return !!c3s().c5.isl.p6.eeg; } catch (e) { return false; } } },
+  { id: "acidhorn", n: "RHINO DOWN", d: "Defeat Acidhorn.", t: () => { try { return !!c3s().c5.isl.p6.boss; } catch (e) { return false; } } },
+  { id: "chute", n: "SOFT LANDING", d: "Make a parachute from a tarp and cord.", t: () => { try { return !!c3s().c5.isl.p6.chute; } catch (e) { return false; } } },
   { id: "hypervex", n: "LONG SHOT", d: "Build the Hypervex.", t: (d) => d.got.includes("hypervex") },
 `,
 see:`  if (d.room === "fol" || d.room === "slab") see("evolved");
