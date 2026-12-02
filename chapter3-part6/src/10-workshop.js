@@ -39,8 +39,6 @@ function p6RangeDraw(){if(room!=="slab")return;const g=C2_FLOOR,x=1330;if(x<camX
 rooms.slab.ints.push({id:"c5_llift",x:1330,r:0,label:"MAINTENANCE LIFT"});
 /* ---------------- the weapon, held in both hands, at the game's own pixel size ---------------- */
 const P6H={};
-function p6HeldSpr(k){if(P6H[k])return P6H[k];const sp=p6WeaponSprite(k),bb={gusher:[0,2,172,64],sweeper:[0,6,152,64],hypervex:[0,0,176,62]}[k],w=64,h=Math.max(10,Math.round(w*bb[3]/bb[2])),c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.imageSmoothingEnabled=!0;g.imageSmoothingQuality="high";g.drawImage(sp,bb[0],bb[1],bb[2],bb[3],0,0,w,h);
-  const im=g.getImageData(0,0,w,h),d=im.data;for(let i=0;i<d.length;i+=4){d[i+3]=d[i+3]>110?255:0;}g.putImageData(im,0,0);return(P6H[k]=c);}
 function p6HeldDraw(){const P=c7S().p6;if(!P||!P.up||!hasGun||C3.cut||P6.hide||player.punch>0||modal)return;
   const sp=p6HeldSpr(P.up),f=player.face,W=sp.width/2,H=sp.height/2,hx=player.x+f*7,cy=player.y-18-(player.climb?0:0),
     skin=(()=>{try{return q.sk[playerLook.sk][1];}catch(e){return"#d8a070";}})(),shirt=(()=>{try{return q.oc[playerLook.oc][1];}catch(e){return"#3a5a9a";}})();

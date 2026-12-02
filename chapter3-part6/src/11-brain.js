@@ -24,10 +24,6 @@ function p6PaintBrain(t,i,seed){const O=i*336;t.grad(0,184,["#1c0a14","#321222",
   for(let k=0;k<22;k++){const gx=r(k,seed+30)*384,gy=20+r(k,seed+31)*150,rad=1+(r(k,seed+32)*3|0),g=k%3===0;t.disc(gx,gy,rad+2,g?[24,64,34]:[90,20,50],0.6);t.disc(gx,gy,rad,g?[110,230,130]:[255,130,180]);t.px(gx-1,gy-1,[255,255,255],0.8);}
   t.grad(184,216,["#2a1c22","#1c1218","#120a0e"]);for(let k=0;k<26;k++){const x=r(k,seed+44)*384,y=190+r(k,seed+45)*22;t.disc(x,y,3+(r(k,seed+46)*5|0),[130,40,70],0.55);t.disc(x-1,y-1,1,[255,170,200],0.6);}
   t.rect(0,184,384,1,[140,60,90]);t.light&&t.light(190,70,150,"#ff7ab0",0.25);}
-function p6SprBrain(){return p6Sprite("brainmass",110,84,(t)=>{/* the Evolution's brain: two lobes, folds, glowing veins, a stalk */
-  p6Ell(t,36,34,32,28,P6C.flesh,{seed:900});p6Ell(t,76,34,32,28,P6C.flesh,{seed:901});p6Ell(t,56,62,14,18,P6C.flesh,{seed:902});p6Box(t,50,66,12,18,P6C.flesh,{seed:903,round:"v",bev:0});
-  for(let k=0;k<26;k++){let x=10+r(k,3)*90,y=10+r(k,4)*46;for(let j=0;j<18;j++){x+=Math.sin(j/2.4+k)*1.5;y+=Math.cos(j/3+k*2)*1.2;t.px(x,y,[70,14,34],0.9);t.px(x+1,y-1,[246,170,190],0.5);}}
-  t.line(55,6,55,60,[60,10,28]);for(let k=0;k<8;k++){const x=14+r(k,9)*84,y=14+r(k,10)*40;t.px(x,y,[120,255,170]);t.light&&t.light(x,y,8,"#7affb0",0.3);}t.light&&t.light(55,34,60,"#ff6ab0",0.4);});}
 function p6SprEeg(){return p6Sprite("eeg",112,96,(t)=>{p6Box(t,0,56,112,6,P6C.steelW,{seed:910,bev:1});p6Box(t,6,62,6,34,P6C.steel,{seed:911,round:"v"});p6Box(t,100,62,6,34,P6C.steel,{seed:912,round:"v"});p6Box(t,6,78,100,3,P6C.steel,{seed:913,bev:0});
   /* the amplifier box with a round screen (a trace on a green screen), knobs and a paper printer */
   p6Box(t,10,16,60,40,[[30,34,38],[70,78,84],[120,128,134],[170,178,184]],{seed:914,bev:2,nz:0.12,rust:0.15});p6Box(t,16,20,40,30,P6C.dark,{seed:915,bev:2,nz:0.02});p6Box(t,18,22,36,26,[[2,18,10],[8,40,22]],{seed:916,bev:1,nz:0.02});
@@ -55,7 +51,7 @@ function p6BrainArrow(){const S=p6S();if(C3.cut||modal)return;if(S.eeg)return p6
 function p6BrainBack(){const T=P6BR.t,g=C2_FLOOR,pu=Math.min(1,Math.exp(-(T%110)/8)+(T%110>=16?0.6*Math.exp(-((T%110)-16)/8):0));
   if(camX<80){ctx.drawImage(p6SprDoor(),0,0,56,96,10,g-48,28,48);fill("#c8ccd4",16,g-44,16,1);glow(24,g-24,24,p6S().eeg?"90,255,140":"255,60,40",0.3);}
   {const x=160;ctx.drawImage(p6SprEeg(),0,0,112,96,x-28,g-48,56,48);glow(x-6,g-30,24,"64,255,144",0.25);}
-  {const x=300,s=1+0.04*pu;ctx.save();ctx.translate(x,g-4);ctx.scale(s,s);ctx.drawImage(p6SprBrain(),0,0,110,84,-27,-62,54,42);ctx.restore();glow(x,g-40,50,"255,100,170",0.22+0.18*pu);if(!p6S().sample){ctx.strokeStyle="rgba(255,150,200,.6)";ctx.lineWidth=1;for(let q=0;q<6;q++){ctx.beginPath();ctx.moveTo(x-20+q*8,g-20);ctx.quadraticCurveTo(x-20+q*8+Math.sin(T/30+q)*4,g-10,x-26+q*10,g);ctx.stroke();}}}
+  {const x=300,s=1+0.04*pu;ctx.save();ctx.translate(x,g-4);ctx.scale(s,s);ctx.drawImage(p6SprBrain(),0,0,130,150,-33,-76,66,76);ctx.restore();glow(x,g-40,50,"255,100,170",0.22+0.18*pu);if(!p6S().sample){ctx.strokeStyle="rgba(255,150,200,.6)";ctx.lineWidth=1;for(let q=0;q<6;q++){ctx.beginPath();ctx.moveTo(x-20+q*8,g-20);ctx.quadraticCurveTo(x-20+q*8+Math.sin(T/30+q)*4,g-10,x-26+q*10,g);ctx.stroke();}}}
   for(const s of P6BR.sp){ctx.globalAlpha=Math.max(0,s.a);fill(s.c,s.x,s.y,0.8,0.8);}ctx.globalAlpha=1;
   const e=c10Env(player.x,player.y-14);De.brain=Object.assign(De.brain||{},{c:"90,50,70",l:"255,150,190",a:0.18+e.a*0.2,dk:0.48});}
 function p6BrainTint(){const T=P6BR.t,pu=Math.min(1,Math.exp(-(T%110)/8));ctx.save();ctx.setTransform(ctx.canvas.width/192,0,0,ctx.canvas.height/108,0,0);
@@ -79,7 +75,7 @@ function p6EegOpen(){p6Css();const el=c5Overlay("#p6Eeg",'<div class="gcard c4ca
   el.onclick=(ev)=>{const b=ev.target.closest&&ev.target.closest("[data-p6e]");if(b&&!b.disabled)p6EegAct(b.dataset.p6e);};
   qs("#p6eCv").onclick=(ev)=>{if(!P6E||P6E.step!==2)return;const cv=ev.currentTarget,r2=cv.getBoundingClientRect(),x=(ev.clientX-r2.left)/r2.width*384,y=(ev.clientY-r2.top)/r2.height*216;let best=-1,bd=24;P6_EEGSPOTS.forEach((s,i)=>{const d=Math.hypot(s[0]-x,s[1]-y);if(d<bd){bd=d;best=i;}});if(best>=0)p6EegAct("spot:"+best);};
   el.__stop=()=>{if(P6E)cancelAnimationFrame(P6E.raf);};const loop=()=>{if(!P6E)return;P6E.raf=requestAnimationFrame(loop);if(window.__evoPaused)return;P6E.t++;if(P6E.rec===1){P6E.recT++;if(P6E.recT>260){P6E.rec=2;p6EegStage();}}if(P6E.step===6&&P6E.typed<P6_MSG.length&&P6E.t%4===0){P6E.typed++;if(P6_MSG[P6E.typed-1]!==" ")p6Tone(500+P6E.typed*12,0.04,"square",0.03);if(P6E.typed>=P6_MSG.length)p6EegStage();}p6EegPaint();};P6E.raf=requestAnimationFrame(loop);p6EegStage();$sx("click");}
-const P6_EEGSPOTS=[[150,70,"FRONT"],[100,110,"LEFT SIDE"],[200,110,"RIGHT SIDE"],[150,150,"BACK"],[150,108,"TOP"]];
+const P6_EEGSPOTS=[[100,102,"FRONT"],[86,124,"SIDE"],[46,104,"BACK"],[54,132,"LOW BACK"],[74,80,"TOP"]];
 function p6EegClose(){const el=qs("#p6Eeg");if(P6E)cancelAnimationFrame(P6E.raf);P6E=null;if(!el||el.hidden)return;el.hidden=!0;modal=0;updateGuide();}
 function p6EegMsg(h){const m=qs("#p6eMsg");m&&(m.innerHTML=h);}
 function p6EegStage(extra){const E=P6E,b=qs("#p6eB");if(!E||!b)return;const B=(a,l,dis)=>'<button class="gbtn alt" data-p6e="'+a+'"'+(dis?" disabled":"")+">"+l+"</button>";let h="",m="";
@@ -103,26 +99,5 @@ function p6EegAct(a){const E=P6E;if(!E)return;$sx("click");
   if(a==="rec"){E.rec=1;E.recT=0;return p6EegStage();}
   if(a.slice(0,2)==="a:"){const k=+a[2];if(k===1){E.step=6;E.typed=0;$sx("success");return p6EegStage('<b class="ok">YES: 10 waves a second is alpha.</b> A calm, awake rhythm. The brain is resting but listening.');}$sx("locked");E.tries++;return p6EegStage('<b class="no">COUNT AGAIN.</b> '+(k===0?"2 waves a second would be slow delta waves, like deep sleep. The bumps in the bracket are much closer together.":"25 waves a second would be fast beta waves, like busy thinking. These bumps are slower.")+(E.tries>=2?'<br><span class="hint">HINT: the bracket marks 1 second. Count the peaks inside it: about ten.</span>':""));}
   if(a==="done"){const S=p6S();S.eeg=1;S.msg=1;c2Save("brain");p6EegClose();$sx("success");updateGuide();toast("<b>MESSAGE RECEIVED:</b><br>"+P6_MSG+"<br>Go to the arena door on the far LEFT.",8000);}}
-function p6EegPaint(){const cv=qs("#p6eCv");if(!cv||!P6E)return;const g=cv.getContext("2d"),E=P6E,T=E.t;g.imageSmoothingEnabled=!1;const F=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h);};
-  const bg=g.createLinearGradient(0,0,0,216);bg.addColorStop(0,"#0c1a18");bg.addColorStop(1,"#050c0a");g.fillStyle=bg;g.fillRect(0,0,384,216);
-  /* the sample in its jar, with electrodes on it */
-  F("#1a2a30",20,20,110,150);F("rgba(120,230,170,.12)",24,24,102,142);g.fillStyle="#ff86b4";g.beginPath();g.ellipse(76,98,40,32,0,0,7);g.fill();g.fillStyle="#c84a7a";g.beginPath();g.ellipse(76,104,38,26,0,0,7);g.fill();for(let k=0;k<7;k++){g.strokeStyle="#7a1e44";g.lineWidth=1.4;g.beginPath();g.arc(52+k*8,92+((k*7)%12),7,0,3);g.stroke();}
-  if(E.step>=1)F("#e8e0c0",62,130,28,5);
-  P6_EEGSPOTS.forEach((s2,i)=>{const sx=s2[0]-74,sy=s2[1]-52;if(E.step===2){g.strokeStyle="rgba(255,226,112,"+(0.5+0.4*Math.sin(T/8))+")";g.lineWidth=1.4;g.beginPath();g.arc(20+sx+54,20+sy+30,9,0,7);g.stroke();}});
-  E.elec.forEach((i)=>{const s2=P6_EEGSPOTS[i],x=20+s2[0]-74+54,y=20+s2[1]-52+30;g.fillStyle="#9ae8ff";g.beginPath();g.arc(x,y,4,0,7);g.fill();g.strokeStyle="#c8d4dc";g.lineWidth=1.5;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+30,y-30,150,60+i*6);g.stroke();});
-  if(E.ground){g.strokeStyle="#ffe070";g.lineWidth=2;g.beginPath();g.moveTo(76,132);g.quadraticCurveTo(110,170,150,68);g.stroke();}
-  /* the screen */
-  F("#02080a",146,16,230,184);F("#06180f",150,20,222,176);for(let y=24;y<196;y+=12)F("rgba(90,255,150,.1)",150,y,222,1);for(let x=150;x<372;x+=22)F("rgba(90,255,150,.08)",x,20,1,176);
-  const ready=E.step>=2&&E.elec.length>=1,cy=108;
-  if(E.step<=1){g.fillStyle="#3aff7a";g.font='7px "Press Start 2P",monospace';g.fillText(E.step===0?"NO SIGNAL":"CONNECT THE ELECTRODES",160,110);}
-  else{const A0=E.step===2?0:E.gain*7,hum=E.step>=2&&!(E.filt&&E.step>=4);
-    const sig=(t)=>{let v=0;const f=E.step===6||E.rec===2?10:E.step===5?10:10;v+=Math.sin(t*6.283*f);v+=0.4*Math.sin(t*6.283*3.1+1);v+=0.2*Math.sin(t*6.283*0.7);return v;};
-    g.lineWidth=1.4;g.strokeStyle=(E.step===3&&E.gain>6)?"#ff9a5a":"#5aff9a";g.beginPath();const off=(E.step===5&&E.rec===1?E.recT:E.step>=5?E.recT:T)*0.9;let clip=0;
-    for(let x=0;x<220;x++){const t=(x+off)/220*1.5;let v=sig(t)*A0*(E.step===2?0:1)*0.5;if(hum)v+=Math.sin((x+off)*2.2)*4+(r(x,3)-0.5)*5;if(E.step===2)v=(r(x+((T>>1)),9)-0.5)*3;const lim=60;if(Math.abs(v)>lim){clip=1;v=Math.sign(v)*lim;}const y=cy-v;x?g.lineTo(150+x+1,y):g.moveTo(151,y);}
-    g.stroke();if(E.step===3){F("rgba(90,255,150,.14)",150,cy-40,222,80);g.strokeStyle="rgba(90,255,150,.5)";g.lineWidth=1;g.strokeRect(150,cy-40,222,80);g.fillStyle="#8aff9a";g.font='5px "Press Start 2P",monospace';g.fillText(clip?"CLIPPED":E.gain<4?"TOO SMALL":E.gain>6?"TOO BIG":"JUST RIGHT",156,28);}
-    if(E.step>=4){g.fillStyle=E.filt?"#8aff9a":"#ff9a5a";g.font='5px "Press Start 2P",monospace';g.fillText(E.filt?"50 Hz HUM: REMOVED":"50 Hz HUM: PRESENT",156,28);}
-    if(E.step===5&&E.rec===2){/* the one-second bracket: 10 bumps inside it */F("#ffe070",150+8,cy+50,220/1.5,1);F("#ffe070",150+8,cy+46,1,8);F("#ffe070",150+8+220/1.5,cy+46,1,8);g.fillStyle="#ffe070";g.font='6px "Press Start 2P",monospace';g.fillText("1 SECOND",190,cy+66);}}
-  if(E.step===6){g.fillStyle="#8aff9a";g.font='7px "Press Start 2P",monospace';const m=P6_MSG.slice(0,E.typed);const words=m.split(" ");let line="",y=150;for(const w2 of words){if((line+w2).length>31){g.fillText(line,156,y);y+=12;line="";}line+=w2+" ";}g.fillText(line,156,y);}
-  g.fillStyle="#9ab0d8";g.font='6px "Press Start 2P",monospace';g.fillText("EEG  STEP "+Math.min(5,E.step)+"/5",20,190);}
 {const _x=c5Esc;c5Esc=function(){const e=qs("#p6Eeg");if(e&&!e.hidden){p6EegClose();return!0;}return _x();};}
 {const _x=c5CloseAll;c5CloseAll=function(){const e=qs("#p6Eeg");if(e&&!e.hidden){e.hidden=!0;e.__stop&&e.__stop();}return _x();};}

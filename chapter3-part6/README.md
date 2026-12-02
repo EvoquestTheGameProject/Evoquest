@@ -53,6 +53,11 @@ After "Back to the City" (the old end card is gone) the quest continues:
    1. a plain bog rhino that **rams** (3 hearts). If he misses you, he rams a platform's supports and it collapses;
    2. acid eats his hide (ribs and jaw show), more platforms, he **spits acid** and **summons Evolved**;
    3. full form with canisters and tubes: ram combos, acid rain, a stomp shockwave, spit and summons.
+   Acidhorn matches the concept picture: he is drawn in parts (torso, head, jaw, tail, four strapped legs, a canister rack) shaded with a height field, so he reads as
+   a huge hunched dark purple-grey rhino with a long white curved horn, bone spikes, an open chest with ribs and a skull, glowing green canisters with looping tubes,
+   and acid dripping onto slime puddles. The three forms are painted separately. He is animated from his state (gait and hoof dust, paw scrape and crouch before a
+   charge, lowered horn at a gallop, drooping head when dazed, rear-up roar, leg-lift stomp, open jaw when spitting, slow collapse when he dies), with a title card,
+   phase banners, damage numbers, hit-stop, a trailing health bar, camera framing for both of you, and an arena of his own: a bone-rib cathedral with acid vats.
    Make a **parachute** (a tarp at the far left and cord at the far right, any time) so a collapsing platform does no fall damage. Venom cells restore ammo.
    The part ends with the Time Calibrator and the summary card.
 
@@ -75,7 +80,12 @@ After "Back to the City" (the old end card is gone) the quest continues:
 | `08a-range-art.js` | painted sprites for the old range (still used for the ammo rack and banner art) |
 | `10-workshop.js` | the educational workshop, the lab without scavenging, the lift, held two-handed weapons |
 | `11-brain.js` | the flesh wall as a target, the Growth Chamber, the brain sample, the EEG mini-game |
-| `12-boss.js` | Acidhorn: arena, platforms, parachute, three phases, minions, sprites |
+| `12-boss.js` | Acidhorn: platforms, parachute, three phases and their attacks, minions, hit handling, plumbing |
+| `13-acidhorn-art.js` | Acidhorn's painted parts (`p6Vol` height-field shading) in three forms, and the canister rack |
+| `13b-arena.js` | Acidhorn's cathedral: bone-rib arches, acid vats with floating Evolved, pipes, alarm lamps, grating floor |
+| `14-boss-fx.js` | his pose and animation, effects, damage numbers, camera framing, boss bar, banners, the opening cutscene |
+| `15-held.js` | the three weapons as crisp 64x28 sprites with an outline, for holding in both hands |
+| `16-brain-art.js` | the painted brain (vat and sample jar) and the EEG machine screen |
 | `09-end.js` | the closing cutscene and the end card |
 | `99-debug.js` | developer-menu buttons ("CHAPTER 3: THE EVOLVED TRAIL") and the optional test hooks |
 | `patch/journal.js` | research notes, achievements and an "Evolved" creature entry for the journal |

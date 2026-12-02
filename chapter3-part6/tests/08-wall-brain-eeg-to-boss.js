@@ -12,7 +12,7 @@ run(async(p,E)=>{
  await click('[data-p6e="g:1"]');console.log("wrong g:",(await p.textContent("#p6eMsg")).slice(0,60));await click('[data-p6e="g:0"]');
  // electrodes: click canvas spots
  const box=await p.locator("#p6eCv").boundingBox();
- for(const [x,y] of [[150,70],[100,110],[200,110]]){await p.mouse.click(box.x+x/384*box.width,box.y+y/216*box.height);await p.waitForTimeout(120);}
+ for(const [x,y] of [[100,102],[86,124],[46,104]]){await p.mouse.click(box.x+x/384*box.width,box.y+y/216*box.height);await p.waitForTimeout(120);}
  await p.screenshot({path:"eeg1.png"});
  await click('[data-p6e="next"]');
  for(let i=0;i<4;i++)await click('[data-p6e="gain+"]');await p.screenshot({path:"eeg2.png"});await click('[data-p6e="next"]');
