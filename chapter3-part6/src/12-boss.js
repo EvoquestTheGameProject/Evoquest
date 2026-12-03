@@ -21,7 +21,7 @@ function p6Hurt(n,dir,why){if(invuln>0||dead||Eo.god)return;hp-=n;invuln=70;hurt
   if(hp<=0){hp=0;p6Die(why||"ACIDHORN GOT YOU","Acidhorn hits like a truck: 3 hearts per ram. Jump onto a platform when he charges, shoot him while he is dazed, and make a parachute so a falling platform doesn't hurt you.");}}
 function p6ZBurst(x,y,n,col){for(let q=0;q<n;q++)parts.push({x,y,vx:(Math.random()-0.5)*3,vy:-Math.random()*2.6,g:0.1,life:30,c:col||(q%2?"#9aff40":"#d8c8a0"),s:1.5});}
 /* ---------------- damage to Acidhorn ---------------- */
-function p6BossHit(t,dmg,opts){const B=t;if(B.hp<=0||B.st==="trans"||B.st==="dead"||B.st==="intro")return;opts=opts||{};const S=p6S(),mul={gusher:1.25,sweeper:1.7,hypervex:1.0}[S.up]||1;let d=dmg*mul*(B.st==="stun"?1.5:1);B.hp-=d;if(!opts.dot){B.flash=6;$sx("bosshit");P6W.hitFl=1;p6ZBurst(B.x+B.face*34,B.y-26,5);}
+function p6BossHit(t,dmg,opts){const B=t;if(B.hp<=0||B.st==="trans"||B.st==="dead"||B.st==="intro")return;opts=opts||{};const S=p6S(),mul={gusher:1.25,sweeper:1.7,hypervex:1.0}[S.up]||1;let d=dmg*mul*(B.st==="stun"?1.5:1);B.hp-=d;if(!opts.dot){B.flash=6;$sx("p6hit");P6W.hitFl=1;p6ZBurst(B.x+B.face*34,B.y-26,5);}
   if(opts.ven){B.ven=B.ven||{n:0,t:0};B.ven.n=Math.min(10,B.ven.n+opts.ven);B.ven.t=300;}
   if(B.hp<=0){B.hp=0;B.ven=null;p6BossPhaseEnd();}}
 function p6BossPhaseEnd(){const B=P6Z.B,S=p6S();P6Z.acid=[];P6Z.mark=[];P6Z.wave=[];for(const m of P6W.tg.filter((t)=>t.kind==="minion")){m.hp=0;}P6W.tg=P6W.tg.filter((t)=>t.kind!=="minion");
@@ -43,25 +43,25 @@ function p6BossStep(){const S=p6S(),B=P6Z.B;if(!B||!P6Z.ready)return;P6Z.t++;P6.
   const dx=player.x-B.x;
   if(B.st==="intro"){B.face=-1;if(B.t>1)B.st="idle";}
   else if(B.st==="idle"){B.face=dx>=0?1:-1;if(Math.abs(dx)>50){B.x+=B.face*0.35;B.gait+=0.12;}B.wait--;if(B.wait<=0)p6ZPickAttack();}
-  else if(B.st==="tele"){B.face=B.t<B.tele*0.6?(dx>=0?1:-1):B.face;if(B.t===Math.floor(B.tele*0.6))p6ZAimCharge();if(B.t%14===0){$sx("bstep");shake=Math.max(shake,2);p6ZBurst(B.x+B.face*36,g,5,"#b0a090");}
-    if(B.t>=B.tele){B.st="charge";B.t=0;B.vx=B.face*(B.phase===1?3.1:B.phase===2?3.6:4.1);$sx("roar");}}
+  else if(B.st==="tele"){B.face=B.t<B.tele*0.6?(dx>=0?1:-1):B.face;if(B.t===Math.floor(B.tele*0.6))p6ZAimCharge();if(B.t%14===0){$sx("p6step");shake=Math.max(shake,2);p6ZBurst(B.x+B.face*36,g,5,"#b0a090");}
+    if(B.t>=B.tele){B.st="charge";B.t=0;B.vx=B.face*(B.phase===1?3.1:B.phase===2?3.6:4.1);$sx("p6charge");}}
   else if(B.st==="charge"){B.x+=B.vx;B.gait+=0.5;if(B.t%3===0)parts.push({x:B.x-B.face*30,y:g,vx:-B.face*0.6,vy:-0.3,g:0.02,life:18,c:"#b0a090",s:1.4});
     if(Math.abs(dx)<B.w/2+5&&player.y>g-26&&invuln<=0&&!dead){p6Hurt(3,B.face,"ACIDHORN RAMMED YOU");}
     let crash=!1;for(const p of P6Z.pl){if(p.st!=="ok")continue;for(const px of [p.x-p.w/2+3,p.x+p.w/2-3]){const hx=B.x+B.face*P6_HEAD;if((B.vx>0&&hx-B.vx<px&&hx>=px-4)||(B.vx<0&&hx-B.vx>px&&hx<=px+4)){p6ZCollapse(p);crash=!0;}}}
     if(B.x<=P6_HEAD+10||B.x>=P6_ZW-P6_HEAD-10||(B.tx!=null&&((B.vx>0&&B.x>=B.tx)||(B.vx<0&&B.x<=B.tx)))){crash=!0;}
-    if(crash){B.x=c3Clamp(B.x,P6_HEAD+10,P6_ZW-P6_HEAD-10);if(B.combo>0){B.combo--;B.st="tele";B.tele=22;B.t=0;B.vx=0;}else{B.st="stun";B.t=0;B.vx=0;B.stun=B.phase===1?110:B.phase===2?90:70;$sx("crash");shake=Math.max(shake,12);p6ZBurst(B.x+B.face*40,g-10,14,"#c8b8a0");P6Z.mark=[];}}}
+    if(crash){B.x=c3Clamp(B.x,P6_HEAD+10,P6_ZW-P6_HEAD-10);if(B.combo>0){B.combo--;B.st="tele";B.tele=22;B.t=0;B.vx=0;}else{B.st="stun";B.t=0;B.vx=0;B.stun=B.phase===1?110:B.phase===2?90:70;$sx("p6stun");shake=Math.max(shake,12);p6ZBurst(B.x+B.face*40,g-10,14,"#c8b8a0");P6Z.mark=[];}}}
   else if(B.st==="stun"){if(B.t>=B.stun){B.st="idle";B.wait=B.phase===1?70:50;}}
-  else if(B.st==="spit"){B.face=dx>=0?1:-1;if(B.t===22||(B.phase===3&&B.t===46)||(B.phase===3&&B.t===70)){const sx=B.x+B.face*54,sy=g-27,tt=44,vx=(player.x-sx)/tt,vy=(player.y-24-sy-0.5*0.06*tt*tt)/tt;P6Z.acid.push({x:sx,y:sy,vx,vy,t:0});$sx("spit");p6Tone(260,0.2,"sawtooth",0.07,120);}if(B.t>(B.phase===3?100:56)){B.st="idle";B.wait=50;}}
+  else if(B.st==="spit"){B.face=dx>=0?1:-1;if(B.t===22||(B.phase===3&&B.t===46)||(B.phase===3&&B.t===70)){const sx=B.x+B.face*54,sy=g-27,tt=44,vx=(player.x-sx)/tt,vy=(player.y-24-sy-0.5*0.06*tt*tt)/tt;P6Z.acid.push({x:sx,y:sy,vx,vy,t:0});$sx("p6spit");}if(B.t>(B.phase===3?100:56)){B.st="idle";B.wait=50;}}
   else if(B.st==="summon"){B.face=dx>=0?1:-1;if(B.t===36){$sx("roar");shake=Math.max(shake,10);p6ZSummon(B.phase===2?3:4);}if(B.t>90){B.st="idle";B.wait=60;}}
   else if(B.st==="rain"){B.face=dx>=0?1:-1;if(B.t%12===1&&B.rn<9){B.rn++;P6Z.mark.push({drop:1,x:c3Clamp(player.x+(Math.random()-0.5)*120,16,P6_ZW-16),t:0});}if(B.t>130){B.st="idle";B.wait=40;}}
   else if(B.st==="stomp"){if(B.t===46){$sx("slam");shake=Math.max(shake,14);p6ZBurst(B.x,g,16,"#c8b8a0");P6Z.wave.push({x:B.x,v:2.4,t:0},{x:B.x,v:-2.4,t:0});}if(B.t>90){B.st="idle";B.wait=44;}}
-  else if(B.st==="trans"){B.vx=0;if(B.t===70){B.phase++;B.hp=P6_BH[B.phase-1];B.max=B.hp;hp=Math.max(hp,5);updateHud();p6ZPlats();$sx("stinger");shake=Math.max(shake,16);P6Z.flash=1;toast(B.phase===2?"Acid eats through Acidhorn's hide. He spits acid and calls the Evolved.":"The canisters on his back burst open. Everything he has is coming.",5200);}
+  else if(B.st==="trans"){B.vx=0;if(B.t===70){B.phase++;B.hp=P6_BH[B.phase-1];B.max=B.hp;hp=Math.max(hp,5);updateHud();p6ZPlats();$sx("stinger");$sx("p6phase");shake=Math.max(shake,16);P6Z.flash=1;toast(B.phase===2?"Acid eats through Acidhorn's hide. He spits acid and calls the Evolved.":"The canisters on his back burst open. Everything he has is coming.",5200);}
     if(B.t>=150){B.st="idle";B.wait=90;B.summonCd=240;c2Save("boss");}}
   else if(B.st==="dead"){if(B.t===200){p6BossWin();}}
   /* hazards */
   for(const a of P6Z.acid){a.t++;a.x+=a.vx;a.y+=a.vy;a.vy+=0.06;if(Math.hypot(a.x-player.x,a.y-(player.y-16))<7&&invuln<=0){p6Hurt(1,a.vx>0?1:-1,"ACID BURNED YOU");a.t=999;}if(a.y>=g-1){P6Z.pud.push({x:a.x,t:0});p6ZBurst(a.x,g,6);a.t=999;}}P6Z.acid=P6Z.acid.filter((a)=>a.t<400);
   for(const p of P6Z.pud){p.t++;if(Math.abs(player.x-p.x)<14&&player.y>=g-3&&invuln<=0&&p.t%30===5){p6Hurt(1,1,"ACID BURNED YOU");}}P6Z.pud=P6Z.pud.filter((p)=>p.t<420);
-  for(const m of P6Z.mark){m.t++;if(m.drop&&m.t===50){P6Z.acid.push({x:m.x,y:0,vx:0,vy:2.4,t:0});$sx("spit");}}P6Z.mark=P6Z.mark.filter((m)=>m.drop?m.t<56:B.st==="tele"||B.st==="charge");
+  for(const m of P6Z.mark){m.t++;if(m.drop&&m.t===50){P6Z.acid.push({x:m.x,y:0,vx:0,vy:2.4,t:0});$sx("p6spit");}}P6Z.mark=P6Z.mark.filter((m)=>m.drop?m.t<56:B.st==="tele"||B.st==="charge");
   for(const w of P6Z.wave){w.t++;w.x+=w.v;if(Math.abs(player.x-w.x)<5&&player.y>=g-7&&invuln<=0)p6Hurt(2,w.v>0?1:-1,"THE SHOCKWAVE GOT YOU");}P6Z.wave=P6Z.wave.filter((w)=>w.x>0&&w.x<P6_ZW);
   /* the Evolved he called */
   for(const m of P6W.tg){if(m.kind!=="minion"||m.hp<=0)continue;const mdx=player.x-m.x;m.f=mdx>=0?1:-1;if(m.cd>0)m.cd--;if(Math.abs(mdx)>10)m.x+=m.f*0.9;else if(m.cd<=0&&Math.abs(player.y-g)<14){p6Hurt(1,m.f);m.cd=60;}

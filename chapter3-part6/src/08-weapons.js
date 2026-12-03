@@ -27,9 +27,9 @@ function p6RangeCheck(){const S=p6S();if(S.test||!S.up)return;
 function p6WFire(){const S=p6S(),d=P6_WDEF[S.up];if(P6W.cd>0)return;
   if(ammo<=0){$sx("empty");P6W.cd=22;toast("<b>EMPTY.</b> The venom regenerates slowly. Or refill at the <b>ammo rack</b> on the range.",1800);return;}
   const f=player.face,mx=player.x+13*f*Po,my=player.y-20.3;ammo--;P6W.cd=d.cd;P6W.idle=0;updateHud();player.kb=3;player.kbv=-0.9*f;
-  if(S.up==="gusher"){$sx("shoot");P6W.shots.push({k:"g",x:mx,y:my,vx:5.4*f,life:55,t:0});shake=Math.max(shake,3);p6Tone(180,0.18,"sawtooth",0.07,90);for(let q=0;q<8;q++)parts.push({x:mx,y:my,vx:f*(1+2.4*Math.random()),vy:1.6*(Math.random()-0.5),g:0.06,life:14,c:q%2?"#ff7a5a":"#ffd0a0",s:1});}
-  else if(S.up==="sweeper"){$sx("spit");$sx("shoot");P6W.shots.push({k:"s",x:mx,y:my,vx:2.7*f,vy:-1.1,life:120,t:0});shake=Math.max(shake,4);p6Tone(120,0.3,"square",0.06,60);for(let q=0;q<9;q++)parts.push({x:mx,y:my,vx:f*(0.6+2*Math.random()),vy:1.6*(Math.random()-0.5),g:0.05,life:18,c:q%2?"#8aff6a":"#e8ffd0",s:1});}
-  else{$sx("shoot");shake=Math.max(shake,5);p6Tone(900,0.14,"square",0.06,2400);p6Noise(0.12,0.08,4000,0.5);p6Hyper(mx,my,f);for(let q=0;q<6;q++)parts.push({x:mx,y:my,vx:f*(1+3*Math.random()),vy:0.6*(Math.random()-0.5),g:0,life:10,c:"#bff4ff",s:1});}}
+  if(S.up==="gusher"){$sx("p6gusher");P6W.shots.push({k:"g",x:mx,y:my,vx:5.4*f,life:55,t:0});shake=Math.max(shake,3);for(let q=0;q<8;q++)parts.push({x:mx,y:my,vx:f*(1+2.4*Math.random()),vy:1.6*(Math.random()-0.5),g:0.06,life:14,c:q%2?"#ff7a5a":"#ffd0a0",s:1});}
+  else if(S.up==="sweeper"){$sx("p6sweeper");P6W.shots.push({k:"s",x:mx,y:my,vx:2.7*f,vy:-1.1,life:120,t:0});shake=Math.max(shake,4);for(let q=0;q<9;q++)parts.push({x:mx,y:my,vx:f*(0.6+2*Math.random()),vy:1.6*(Math.random()-0.5),g:0.05,life:18,c:q%2?"#8aff6a":"#e8ffd0",s:1});}
+  else{$sx("p6hyper");shake=Math.max(shake,5);p6Hyper(mx,my,f);for(let q=0;q<6;q++)parts.push({x:mx,y:my,vx:f*(1+3*Math.random()),vy:0.6*(Math.random()-0.5),g:0,life:10,c:"#bff4ff",s:1});}}
 function p6Hyper(x0,y0,f){const range=250;let hits=0,xEnd=x0+f*range;
   const order=p6Tgs().filter((t)=>t.hp>0).sort((a,b)=>Math.abs(a.x-x0)-Math.abs(b.x-x0));
   for(const t of order){const b=p6TgBox(t);if(f>0?b.x1<x0:b.x0>x0)continue;const tx=f>0?b.x0:b.x1,dist=Math.abs(tx-x0);if(dist>range)continue;

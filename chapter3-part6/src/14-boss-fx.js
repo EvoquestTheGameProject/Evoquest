@@ -36,13 +36,13 @@ function p6ZFxStep(){const B=P6Z.B;if(!B)return;const g=C2_FLOOR,T=P6Z.t,f=B.fac
     if(B.st==="dead"){P6Z.hs=10;P6Z.flash=1;}
     if(B.st==="trans"){P6Z.hs=6;}}
   /* gait: dust at every hoof strike, and the ground shakes at a gallop */
-  const gp=Math.floor(B.gait/Math.PI);if(B.gp!==gp){B.gp=gp;if(B.st==="charge"||(B.st==="idle"&&Math.abs(B.x-B.lx)>0.05)){const big=B.st==="charge";for(let q=0;q<(big?6:3);q++)parts.push({x:B.x+f*(q%2?-30:20)+Math.random()*8,y:g-1,vx:(Math.random()-0.5)*1.2,vy:-Math.random()*(big?1.4:0.7),g:0.04,life:big?34:22,c:big?"#a89886":"#8a7a6a",s:big?1.9:1.3});if(big){shake=Math.max(shake,3);if(gp%2===0)$sx("bstep");}else $sx("bstep");}}
+  const gp=Math.floor(B.gait/Math.PI);if(B.gp!==gp){B.gp=gp;if(B.st==="charge"||(B.st==="idle"&&Math.abs(B.x-B.lx)>0.05)){const big=B.st==="charge";for(let q=0;q<(big?6:3);q++)parts.push({x:B.x+f*(q%2?-30:20)+Math.random()*8,y:g-1,vx:(Math.random()-0.5)*1.2,vy:-Math.random()*(big?1.4:0.7),g:0.04,life:big?34:22,c:big?"#a89886":"#8a7a6a",s:big?1.9:1.3});if(big){shake=Math.max(shake,3);if(gp%2===0)$sx("p6step");}else $sx("p6step");}}
   /* speed lines when he gallops */
   if(B.st==="charge"&&T%2===0)P6Z.sp.push({x:B.x-f*(70+Math.random()*30),y:g-8-Math.random()*56,l:14+Math.random()*16,f,t:0});
   P6Z.sp=P6Z.sp.filter((s)=>{s.t++;s.x-=s.f*2.2;return s.t<12;});
   /* steam from the nostrils, sometimes a snort */
-  if(B.st!=="dead"&&T%46===0)parts.push({x:B.x+f*52,y:g-31,vx:f*0.5,vy:-0.15,g:-0.01,life:26,c:"#d8dce8",s:1.6});
-  if(B.st==="tele"&&B.t%5===0)parts.push({x:B.x+f*52,y:g-31,vx:f*0.9,vy:-0.1,g:-0.005,life:22,c:"#e8ecf8",s:1.8});
+  if(B.st!=="dead"&&T%46===0)parts.push({x:B.x+f*33,y:g-33,vx:f*0.5,vy:-0.15,g:-0.01,life:26,c:"#d8dce8",s:1.6});
+  if(B.st==="tele"&&B.t%5===0)parts.push({x:B.x+f*33,y:g-33,vx:f*0.9,vy:-0.1,g:-0.005,life:22,c:"#e8ecf8",s:1.8});
   if(B.st==="tele"&&B.pz.rot<0.1&&B.t%4===0)parts.push({x:B.x+f*(14+Math.random()*8),y:g-1,vx:-f*(0.6+Math.random()),vy:-Math.random()*0.8,g:0.05,life:24,c:"#b0a090",s:1.6});/* scraping the floor */
   /* acid: drips from the jaw and the opened chest, splashes on the floor */
   if(B.phase>=2&&B.st!=="dead"&&T%7===0){const hx=B.x+f*(46+Math.random()*16),cy=g-(24+Math.random()*10),cxx=B.x-f*(10+Math.random()*30);const sx=Math.random()<0.5?hx:cxx;parts.push({x:sx,y:sx===hx?cy:g-48+Math.random()*10,vx:0,vy:0.2,g:0.1,life:32,c:Math.random()<0.5?"#9aff40":"#d0ff90",s:1.1});}
@@ -50,14 +50,14 @@ function p6ZFxStep(){const B=P6Z.B;if(!B)return;const g=C2_FLOOR,T=P6Z.t,f=B.fac
   P6Z.dp=P6Z.dp.filter((d)=>++d.t<260);
   /* summon: green circles open on the ground where the Evolved will rise */
   if(B.st==="summon"&&B.t===10){P6Z.cr.push({x:24,t:0},{x:P6_ZW-24,t:0});$sx("rumble");}
-  if(B.st==="summon"&&B.t===36){p6ZRing(B.x,g-1,120,"#9aff40",30,2);p6ZRing(24,g-1,40,"#9aff40",26,2);p6ZRing(P6_ZW-24,g-1,40,"#9aff40",26,2);}
+  if(B.st==="summon"&&B.t===36){$sx("p6roar");p6ZRing(B.x,g-1,120,"#9aff40",30,2);p6ZRing(24,g-1,40,"#9aff40",26,2);p6ZRing(P6_ZW-24,g-1,40,"#9aff40",26,2);}
   P6Z.cr=P6Z.cr.filter((c)=>++c.t<90);
-  if(B.st==="stomp"&&B.t===46){p6ZRing(B.x+f*12,g-1,70,"#d8c8a0",26,2.2);p6ZRing(B.x+f*12,g-1,40,"#fff0c0",18,1.6);P6Z.hs=4;}
+  if(B.st==="stomp"&&B.t===46){$sx("p6slam");p6ZRing(B.x+f*12,g-1,70,"#d8c8a0",26,2.2);p6ZRing(B.x+f*12,g-1,40,"#fff0c0",18,1.6);P6Z.hs=4;}
   /* the phase change: spray, rings, a white flash and the captions */
   if(B.st==="trans"){if(B.t%6===0){const a=Math.random()*6.28;parts.push({x:B.x+Math.cos(a)*20,y:g-40+Math.sin(a)*14,vx:Math.cos(a)*2,vy:Math.sin(a)*2-0.8,g:0.07,life:34,c:B.phase===1?"#9aff40":"#ffe070",s:1.6});}
-    if(B.t===2||B.t===35)p6ZRing(B.x,g-40,90,"#9aff40",30,2);if(B.t===70){p6ZRing(B.x,g-40,160,"#e0ffb0",36,3);P6Z.cap={a:B.phase===2?"PHASE 2":"PHASE 3",b:B.phase===2?"THE ACID EATS THROUGH":"FULL FORM",t:0};}}
-  if(B.st==="dead"){if(B.t%7===0){const px=B.x+(Math.random()-0.5)*80,py=g-20-Math.random()*40;p6ZBurst(px,py,10,"#9aff40");parts.push({x:px,y:py,vx:0,vy:-1.4,g:0.05,life:30,c:"#fff0c0",s:2});$sx("bossdie");shake=Math.max(shake,5);}
-    if(B.t===110){p6ZRing(B.x,g-30,200,"#e0ffb0",44,4);p6ZRing(B.x,g-30,120,"#9aff40",30,3);shake=Math.max(shake,26);P6Z.flash=1;$sx("roar");for(let q=0;q<40;q++){const a=Math.random()*6.28,v=1+Math.random()*3;parts.push({x:B.x,y:g-30,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,g:0.08,life:50,c:q%2?"#9aff40":"#d8c8a0",s:2});}}}
+    if(B.t===2||B.t===35)p6ZRing(B.x,g-40,90,"#9aff40",30,2);if(B.t===30)$sx("p6roar");if(B.t===70){p6ZRing(B.x,g-40,160,"#e0ffb0",36,3);P6Z.cap={a:B.phase===2?"PHASE 2":"PHASE 3",b:B.phase===2?"THE ACID EATS THROUGH":"FULL FORM",t:0};}}
+  if(B.st==="dead"){if(B.t===1)$sx("p6roar");if(B.t%7===0){const px=B.x+(Math.random()-0.5)*80,py=g-20-Math.random()*40;p6ZBurst(px,py,10,"#9aff40");parts.push({x:px,y:py,vx:0,vy:-1.4,g:0.05,life:30,c:"#fff0c0",s:2});$sx("p6pop");shake=Math.max(shake,5);}
+    if(B.t===110){p6ZRing(B.x,g-30,200,"#e0ffb0",44,4);p6ZRing(B.x,g-30,120,"#9aff40",30,3);shake=Math.max(shake,26);P6Z.flash=1;$sx("p6die");for(let q=0;q<40;q++){const a=Math.random()*6.28,v=1+Math.random()*3;parts.push({x:B.x,y:g-30,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,g:0.08,life:50,c:q%2?"#9aff40":"#d8c8a0",s:2});}}}
   /* camera shake and the trembling of the body */
   if(B.pz.shk>0.5&&T%2===0)shake=Math.max(shake,B.pz.shk>1.2?5:2);
   B.lx=B.x;B.ghost+=(B.hp-B.ghost)*0.04;if(B.ghost<B.hp)B.ghost=B.hp;

@@ -13,8 +13,10 @@ const MARK="/* ======================= END CHAPTER 2, PART 3 ===================
 let out=fs.readFileSync(BASE,"utf8");
 if(out.split(MARK).length!==2)throw new Error("insertion marker not found exactly once in the base file");
 const code=fs.readdirSync(path.join(ROOT,"src")).filter((f)=>f.endsWith(".js")).sort().map((f)=>fs.readFileSync(path.join(ROOT,"src",f),"utf8")).join("\n");
-if(/<\/script/i.test(code))throw new Error("a source file contains </script");
-out=out.replace(MARK,()=>code+"\n"+MARK);
+/* binary assets (assets/*.png) are inlined as data URIs where a source file writes "@@DATAURI:png:name.png@@" */
+const codeA=code.replace(/@@DATAURI:png:([\w.\-]+)@@/g,(m,n)=>"data:image/png;base64,"+fs.readFileSync(path.join(ROOT,"assets",n)).toString("base64"));
+if(/<\/script/i.test(codeA))throw new Error("a source file contains </script");
+out=out.replace(MARK,()=>codeA+"\n"+MARK);
 /* journal additions and the new ambient sounds: each anchor must exist exactly once */
 const J=require("./patch/journal.js");
 const once=(re,fn)=>{const m=out.match(re);if(!m||out.split(m[0]).length!==2)throw new Error("journal anchor not found exactly once: "+re);out=out.replace(m[0],fn);};
