@@ -28,28 +28,67 @@ function c19Read(cv){if(!C19.sm){C19.sm=document.createElement("canvas");C19.sm.
   if(acc){const mx=Math.max(acc[0],acc[1],acc[2],1),L=[acc[0]/mx*255,acc[1]/mx*255,acc[2]/mx*255];for(let j=0;j<3;j++)C19.acc[j]+=(L[j]-C19.acc[j])*k;}
   C19.lum+=((A[0]*0.3+A[1]*0.59+A[2]*0.11)/255-C19.lum)*k;}
 const c19Rgb=(c,a)=>"rgba("+(c[0]|0)+","+(c[1]|0)+","+(c[2]|0)+","+a+")";
+/* ---------------- the depth pass: real light and texture on flat pixel art ----------------
+   Brightness is read as height. Light from the upper left then gives every shape a lit bevel on its upper-left edge and a cool shadow on
+   its lower-right edge, so walls, panels, faces and props stop looking like flat cut-outs. Large flat areas get a fine, stable surface grain
+   (one value per art pixel, warm on the light side) so plaster, metal and cloth read as materials. Runs on the 384x216 frame. */
+function c19Relief(g,cv,k,tex,ox,oy){const W=cv.width,H=cv.height;if(W>420)return;const t0=performance.now();
+  const im=g.getImageData(0,0,W,H),d=im.data,N=W*H;if(!C19.L||C19.L.length!==N)C19.L=new Float32Array(N);const L=C19.L;
+  for(let i=0,p=0;p<N;p++,i+=4)L[p]=d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11;
+  const s=2,S=s*W+s,S2=s*W-s,o=ox|0,oq=oy|0;
+  /* the light direction: toward the scene's own light where there is one, else the house light from the upper left */
+  const hasL=C19.lx!=null&&C19.lw>0.05,lxs=hasL?C19.lx*W/96:-W,lys=hasL?C19.ly*H/54:-H,mix=hasL?Math.min(0.85,C19.lw*1.4):0;
+  for(let y=s;y<H-s;y++){let p=y*W+s,i=p*4;const hy=(((y+oq)>>1)*19349663)|0;
+    for(let x=s;x<W-s;x++,p++,i+=4){const c=L[p],gx=L[p+s]-L[p-s],gy=L[p+W*s]-L[p-W*s];
+      let vx=-0.7071,vy=-0.7071;if(mix){let ax=lxs-x,ay=lys-y;const n=Math.abs(ax)+Math.abs(ay)+1;ax/=n;ay/=n;vx=vx+(ax*1.3-vx)*mix;vy=vy+(ay*1.3-vy)*mix;}
+      let sh=-(gx*vx+gy*vy)*k*1.05+((L[p+S]-L[p-S])-(L[p+S2]-L[p-S2]))*0.06*k;  /* lit where the slope faces the light */
+      const ao=Math.max(0,L[p-S]-c-30)*0.12;sh-=ao;                       /* contact shadow under a bright edge */
+      if(tex){const gr=Math.abs(gx)+Math.abs(gy);if(gr<14){let h=((((x+o)>>1)*73856093)^hy)>>>0;h=(h%23)-11;sh+=h*tex*(1-gr/14)*(0.55+c/200);}}
+      if(sh>50)sh=50;else if(sh<-50)sh=-50;
+      if(sh>0){d[i]+=sh*1.12;d[i+1]+=sh;d[i+2]+=sh*0.8;}else{d[i]+=sh*1.1;d[i+1]+=sh*0.95;d[i+2]+=sh*0.7;}}}
+  g.putImageData(im,0,0);const dt=performance.now()-t0;C19.rt=C19.rt?C19.rt*0.9+dt*0.1:dt;}
+/* volumetric light: find where the light in the frame actually comes from (the bright-pass centroid) and blur the bright-pass outward from it,
+   so a TV, a lamp, the sun or a glowing tank throws real rays through the scene */
+function c19Rays(g,cv,amt){const S=C11.S;if(!S||amt<=0)return;const W=cv.width,H=cv.height;
+  if(C19.n%6===1){const d=S.getContext("2d").getImageData(0,0,96,54).data;let sx=0,sy=0,sw=0;
+    for(let y=0,i=0;y<54;y++)for(let x=0;x<96;x++,i+=4){const v=d[i]+d[i+1]+d[i+2];if(v>90){const w=v*v;sx+=x*w;sy+=y*w;sw+=w;}}
+    if(sw>0){const lx=sx/sw,ly=sy/sw;C19.lx=C19.lx==null?lx:C19.lx+(lx-C19.lx)*0.3;C19.ly=C19.ly==null?ly:C19.ly+(ly-C19.ly)*0.3;}C19.lw+=((Math.min(1,sw/4e7))-(C19.lw||0))*0.3;}
+  if(!C19.lw||C19.lx==null)return;if(!C19.ry){C19.ry=document.createElement("canvas");C19.ry.width=96;C19.ry.height=54;}
+  const r=C19.ry.getContext("2d"),cx=C19.lx,cy=C19.ly;r.globalCompositeOperation="source-over";r.clearRect(0,0,96,54);r.globalCompositeOperation="lighter";r.imageSmoothingEnabled=!0;
+  for(let k=0;k<12;k++){const sc=1+k*0.075;r.globalAlpha=0.3*(1-k/12);r.drawImage(S,cx-cx*sc,cy-cy*sc,96*sc,54*sc);}
+  g.globalCompositeOperation="lighter";g.globalAlpha=amt*Math.min(1,0.35+C19.lw);g.imageSmoothingEnabled=!0;g.drawImage(C19.ry,0,0,W,H);g.globalAlpha=1;}
 /* the finishing pass, on a 2d context g of canvas cv; t in ms; open = 0..1 of the iris */
-function c19Finish(g,cv,t,open){const W=cv.width,H=cv.height,u=W/192;if(++C19.n%10===1)c19Read(cv);const A=C19.acc,L=C19.lum;
+function c19Finish(g,cv,t,open,o){o=o||{};const W=cv.width,H=cv.height,u=W/192;if(++C19.n%10===1)c19Read(cv);const A=C19.acc,L=C19.lum;
   g.save();g.setTransform(1,0,0,1,0,0);
+  try{c19Relief(g,cv,o.relief==null?0.42:o.relief,o.tex==null?0.55:o.tex,o.ox,o.oy);}catch(e){}
   /* contrast and colour: the frame soft-lit by itself deepens the shadows and makes the colours sing */
   if(!C19.cp||C19.cp.width!==W){C19.cp=document.createElement("canvas");C19.cp.width=W;C19.cp.height=H;}const cg=C19.cp.getContext("2d");cg.globalCompositeOperation="copy";cg.drawImage(cv,0,0);
   g.globalCompositeOperation="soft-light";g.globalAlpha=0.55;g.imageSmoothingEnabled=!1;g.drawImage(C19.cp,0,0);
   /* grade: teal-blue into the shadows, the accent warmed into the highlights; the strength follows how flat the frame is */
   g.globalCompositeOperation="soft-light";g.globalAlpha=0.34;let q=g.createLinearGradient(0,0,W*0.3,H);q.addColorStop(0,"#1a3550");q.addColorStop(0.55,c19Rgb(A,1));q.addColorStop(1,"#3a2418");g.fillStyle=q;g.fillRect(0,0,W,H);
   /* light shafts from the upper left */
-  g.globalCompositeOperation="screen";const ra=0.06+0.1*Math.min(1,L*1.6);
+  g.globalCompositeOperation="screen";const ra=0.03+0.05*Math.min(1,L*1.6);
   for(let k=0;k<5;k++){const x0=W*(-0.12+k*0.17)+Math.sin(t/2600+k*1.7)*W*0.025,w0=W*(0.035+0.025*((k*7)%3)),sl=W*0.32,a=ra*(0.55+0.45*Math.sin(t/1900+k*2.3));
     const s=g.createLinearGradient(x0,0,x0+sl,H);s.addColorStop(0,"rgba(255,246,220,"+a+")");s.addColorStop(0.7,c19Rgb([(A[0]+255)/2,(A[1]+255)/2,(A[2]+255)/2],a*0.35));s.addColorStop(1,"rgba(0,0,0,0)");
     g.fillStyle=s;g.beginPath();g.moveTo(x0,0);g.lineTo(x0+w0,0);g.lineTo(x0+w0*2.4+sl,H);g.lineTo(x0+sl,H);g.closePath();g.fill();}
+  /* depth: haze in the accent colour high up, the foreground sinking into shadow */
+  g.globalCompositeOperation="screen";let hz=g.createLinearGradient(0,0,0,H*0.6);hz.addColorStop(0,c19Rgb(A,0.10));hz.addColorStop(1,c19Rgb(A,0));g.fillStyle=hz;g.fillRect(0,0,W,H*0.6);
+  g.globalCompositeOperation="multiply";hz=g.createLinearGradient(0,H*0.72,0,H);hz.addColorStop(0,"rgba(255,255,255,1)");hz.addColorStop(1,"rgba(120,120,150,1)");g.fillStyle=hz;g.fillRect(0,H*0.72,W,H*0.28);
+  /* the light spills: surfaces near the scene's light pick up its colour */
+  if(C19.lx!=null&&C19.lw>0.05){const px=C19.lx*W/96,py=C19.ly*H/54,R=W*0.55,lp=g.createRadialGradient(px,py,0,px,py,R);lp.addColorStop(0,c19Rgb(A,0.5*Math.min(1,C19.lw*1.5)));lp.addColorStop(1,c19Rgb(A,0));
+    g.globalCompositeOperation="soft-light";g.fillStyle=lp;g.fillRect(0,0,W,H);g.globalCompositeOperation="screen";g.globalAlpha=0.35;g.fillRect(0,0,W,H);g.globalAlpha=1;}
+  /* volumetric rays from the scene's own lights */
+  c19Rays(g,cv,0.55);
   /* the anamorphic flare: squeeze the bright-pass sideways, stretch it back, tint it cool */
   if(C11.S){if(!C19.st){C19.st=document.createElement("canvas");C19.st.width=12;C19.st.height=54;}const st=C19.st,sg=st.getContext("2d");sg.globalCompositeOperation="source-over";sg.imageSmoothingEnabled=!0;sg.clearRect(0,0,12,54);sg.drawImage(C11.S,0,0,12,54);
     sg.globalCompositeOperation="multiply";sg.fillStyle="#8ab8ff";sg.fillRect(0,0,12,54);
     g.globalCompositeOperation="lighter";g.globalAlpha=0.5;g.imageSmoothingEnabled=!0;g.drawImage(st,0,0,12,54,-W*0.1,0,W*1.2,H);g.globalAlpha=1;}
   /* motes at three depths: far ones small and slow, near ones big, soft and quick */
   g.globalCompositeOperation="screen";g.imageSmoothingEnabled=!1;
+  g.globalCompositeOperation="lighter";
   for(const m of C19.mo){const z=m.z,sp=(0.6+z*0.7)*m.sp,x=((m.x+t*0.0000065*sp+Math.sin(t/3100+m.ph)*0.01)%1+1)%1,y=((m.y-t*0.0000045*sp+Math.sin(t/1700+m.ph)*0.006)%1+1)%1,tw=0.5+0.5*Math.sin(t/(380+z*90)+m.ph);
-    const s=Math.round(u*(z===2?2:z===1?1:0.5)*2)/2,a=(z===2?0.28:z===1?0.36:0.42)*tw*(0.7+L);g.fillStyle=c19Rgb([(A[0]+510)/3,(A[1]+510)/3,(A[2]+510)/3],a);g.fillRect(Math.round(x*W/u)*u,Math.round(y*H/u)*u,s,s);
-    if(z===2&&tw>0.8){g.fillStyle=c19Rgb(A,0.05);g.fillRect(Math.round(x*W/u)*u-u,Math.round(y*H/u)*u-u,s+u*2,s+u*2);}}
+    const X=Math.round(x*W/u)*u,Y=Math.round(y*H/u)*u,a=(z===2?0.22:z===1?0.18:0.14)*tw*(0.5+L*1.2),col=c19Rgb([(A[0]+765)/4,(A[1]+700)/4,(A[2]+620)/4],a);g.fillStyle=col;
+    if(z===2){g.fillRect(X,Y-u*0.5,u,u*2);g.fillRect(X-u*0.5,Y,u*2,u);}else g.fillRect(X,Y,u*(z?1:0.5),u*(z?1:0.5));}
   /* a deep oval vignette */
   if(!C19.vg||C19.vgW!==W){C19.vgW=W;const v=g.createRadialGradient(W/2,H*0.47,H*0.3,W/2,H*0.47,W*0.6);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(0.65,"rgba(0,0,0,.18)");v.addColorStop(1,"rgba(0,0,0,.62)");C19.vg=v;}
   g.globalCompositeOperation="source-over";g.globalAlpha=1;g.fillStyle=C19.vg;g.fillRect(0,0,W,H);
@@ -61,11 +100,22 @@ function c19Finish(g,cv,t,open){const W=cv.width,H=cv.height,u=W/192;if(++C19.n%
 const c19Ease=(k)=>k<0?0:k>1?1:1-Math.pow(1-k,3);
 /* in-engine cutscenes */
 {const _r=render;render=function(){_r();try{if(window.__evoNoFx||window.__evoNoC19||!GM.on)return;const cut=c11InCut(),now=performance.now();
-    if(cut&&!C19.was)C19.cut0=now;C19.was=cut;if(!cut)return;const cv=qs("#gc");c19Finish(cv.getContext("2d"),cv,now,c19Ease((now-C19.cut0)/700));}catch(e){}};}
+    if(cut&&!C19.was)C19.cut0=now;C19.was=cut;const cv=qs("#gc"),g=cv.getContext("2d"),ox=Math.round(2*(camX||0)),oy=Math.round(2*(camY||0));
+    if(!cut){/* gameplay: the same light and material pass, lighter, and only while it stays cheap */if(!window.__evoNoRelief&&!(C19.rt>7)){g.save();g.setTransform(1,0,0,1,0,0);try{c19Relief(g,cv,0.3,0.32,ox,oy);}catch(e){}g.restore();}return;}
+    c19Finish(g,cv,now,c19Ease((now-C19.cut0)/700),{relief:0.42,tex:0.5,ox,oy});}catch(e){}};}
 /* drawn cutscenes */
 {const _se=window.se;window.se=function(){_se.apply(this,arguments);try{if(window.__evoNoFx||window.__evoNoC19)return;const O=(0,eval)("ot");if(!O||O.hidden)return;
     const sc=(0,eval)("scene"),g=(0,eval)("ht"),now=performance.now();if(sc!==C19.dcut){C19.dcut=sc;C19.dcut0=now;}
-    c19Finish(g,g.canvas,now,c19Ease((now-C19.dcut0)/650));}catch(e){}};}
+    c19Scene(g,g.canvas,sc,now);c19Finish(g,g.canvas,now,c19Ease((now-C19.dcut0)/650));}catch(e){}};}
+/* living light for particular drawn scenes */
+function c19Scene(g,cv,sc,t){const W=cv.width,H=cv.height;g.save();g.setTransform(1,0,0,1,0,0);
+  if(sc==="m9_room"){/* the TV is the only light in the room: it flickers with the film and washes the walls blue-white */
+    const f=0.55+0.25*Math.sin(t/90)+0.2*Math.sin(t/37+1.3)+(Math.sin(t/613)>0.92?0.5:0),x=W*0.8,y=H*0.5,q=g.createRadialGradient(x,y,4,x,y,W*0.75);
+    q.addColorStop(0,"rgba(170,210,255,"+(0.2*f)+")");q.addColorStop(0.5,"rgba(90,130,220,"+(0.08*f)+")");q.addColorStop(1,"rgba(40,60,140,0)");g.globalCompositeOperation="screen";g.fillStyle=q;g.fillRect(0,0,W,H);}
+  else if(sc==="m9_film"||sc==="m10_sea"||sc==="m10_road"){/* lightning, now and then */
+    const k=(t/4700)%1,fl=k<0.02?1-k/0.02:k>0.05&&k<0.065?0.6:0;if(fl>0){g.globalCompositeOperation="screen";g.fillStyle="rgba(200,215,255,"+(0.35*fl)+")";g.fillRect(0,0,W,H);}}
+  else if(sc==="m9_tunnel"){/* the time tunnel pulses */const f=0.5+0.5*Math.sin(t/140),q=g.createRadialGradient(W/2,H/2,0,W/2,H/2,W*0.6);q.addColorStop(0,"rgba(160,240,255,"+(0.18*f)+")");q.addColorStop(1,"rgba(60,90,255,0)");g.globalCompositeOperation="screen";g.fillStyle=q;g.fillRect(0,0,W,H);}
+  g.restore();}
 /* captions follow the film: a soft rise-in on every new line (tnCap is a const, so the change is noticed from the render loop) */
 function c19CapWatch(){const el=document.getElementById("tnCap");if(!el)return;const t=el.hidden?"":el.textContent;if(t!==C19.cap){C19.cap=t;if(t){el.classList.remove("c19in");void el.offsetWidth;el.classList.add("c19in");}}}
 {const _r=render;render=function(){_r();try{c19CapWatch();}catch(e){}};}
