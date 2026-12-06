@@ -99,3 +99,24 @@ function p6VFront(){const T=++P6V.t,g=C2_FLOOR;
 /* ---------------- 4. sound: the arena and the Growth Chamber get their own beds ---------------- */
 {const _a=window.__evoRoom;window.__evoRoom=function(){const v=_a?_a():undefined;if(v==="p6_street"||v==="p6_dome"){if(room==="boss")return"p6_boss";if(room==="brain")return"p6_brain";}return v;};}
 {const _b=window.__evoBoss;window.__evoBoss=function(){if(room==="boss"&&P6Z&&P6Z.B&&p6Is()&&P6Z.B.st!=="dead")return"ph"+(P6Z.B.phase||1);return _b?_b.apply(this,arguments):undefined;};}
+/* ---------------- 5. light: shafts through the roof, wet-floor reflections and a soft bloom on everything bright ---------------- */
+function p6VShafts(){const T=P6V.t,g=C2_FLOOR;ctx.save();ctx.globalCompositeOperation="lighter";
+  const shaft=(x,top,w,lean,col,a)=>{const gr=ctx.createLinearGradient(0,top,0,g);gr.addColorStop(0,"rgba("+col+","+a+")");gr.addColorStop(1,"rgba("+col+",0)");ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(x-w*0.3,top);ctx.lineTo(x+w*0.3,top);ctx.lineTo(x+w+lean,g);ctx.lineTo(x-w+lean,g);ctx.closePath();ctx.fill();};
+  if(room==="dome"){for(let k=-1;k<5;k++){const x=Math.floor(camX/90)*90+k*90+40;shaft(x,0,10+4*Math.sin(T/70+k),26,"200,215,255",0.06+0.03*Math.sin(T/53+k*1.7));}}
+  else if(room==="boss"){const ph=P6Z&&P6Z.B?P6Z.B.phase:1;for(let b=Math.floor(camX/96)-1;b<=Math.floor((camX+192)/96)+1;b++){const cx=b*96+48;shaft(cx,14,13,0,"120,255,70",(0.035+0.02*Math.sin(T/30+b))*(ph>=3?1.6:ph>=2?1.25:1));}}
+  else if(room==="slab"){for(let k=-1;k<4;k++){const x=Math.floor(camX/64)*64+k*64+11;shaft(x,13,8,0,"220,250,255",0.05+0.015*Math.sin(T/41+k));}}
+  else if(room==="fol"){for(let k=-1;k<4;k++){const x=Math.floor(camX/120)*120+k*120+60;shaft(x,0,16,-30,"255,140,70",0.035+0.02*Math.sin(T/47+k));}}
+  ctx.restore();}
+{const _f=c7Front;c7Front=function(){const r=_f.apply(this,arguments);if(p6Is()&&room!=="dark"&&!C3.cut){try{p6VShafts();}catch(e){}}return r;};}
+const P6_POST={boss:{r:0.34,b:0.32,w:1},slab:{r:0.3,b:0.18,w:0},dome:{r:0.2,b:0.2,w:0.5},brain:{r:0.16,b:0.3,w:0.7},fol:{r:0.08,b:0.3,w:0}};
+function p6Post(){const P=P6_POST[room];if(!P)return;const cv=ctx.canvas,s=cv.width/192,fy=C2_FLOOR,h=108-fy,T=P6V.t;if(!(s>0))return;
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);const sm=ctx.imageSmoothingEnabled;
+  /* the floor mirrors what stands on it: eight bands, fading with depth and rippling when the floor is wet */
+  const n=8;for(let b=0;b<n;b++){const d0=b*h/n,dh=h/n,src=(fy-d0-dh)*s,dst=(fy+d0)*s,ox=P.w?Math.sin(T/9+b*1.3)*0.5*P.w*s:0;
+    ctx.globalAlpha=P.r*(1-b/n);ctx.save();ctx.translate(ox,dst+dh*s);ctx.scale(1,-1);ctx.drawImage(cv,0,src,cv.width,dh*s,0,0,cv.width,dh*s);ctx.restore();}
+  /* bloom: a small copy multiplied by itself keeps only the bright parts, then it is spread back over the frame */
+  const bc=P6V.bc||(P6V.bc=document.createElement("canvas"));if(bc.width!==64){bc.width=64;bc.height=36;}const bg=bc.getContext("2d");
+  bg.imageSmoothingEnabled=true;bg.globalCompositeOperation="copy";bg.globalAlpha=1;bg.drawImage(cv,0,0,64,36);bg.globalCompositeOperation="multiply";bg.drawImage(bc,0,0);bg.drawImage(bc,0,0);
+  ctx.globalAlpha=P.b;ctx.globalCompositeOperation="lighter";ctx.imageSmoothingEnabled=true;ctx.drawImage(bc,0,0,cv.width,cv.height);
+  ctx.imageSmoothingEnabled=sm;ctx.restore();}
+{const _t=c7Tint;c7Tint=function(){if(p6Is()&&!C3.cut){try{p6Post();}catch(e){}}return _t.apply(this,arguments);};}

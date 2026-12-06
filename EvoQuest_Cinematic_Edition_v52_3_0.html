@@ -9645,7 +9645,7 @@ function p6BrainBack(){const T=P6BR.t,g=C2_FLOOR,pu=Math.min(1,Math.exp(-(T%110)
   {const x=160;ctx.drawImage(p6SprEeg(),0,0,112,96,x-28,g-48,56,48);glow(x-6,g-30,24,"64,255,144",0.25);}
   {const x=300,s=1+0.04*pu;ctx.save();ctx.translate(x,g-4);ctx.scale(s,s);ctx.drawImage(p6SprBrain(),0,0,130,150,-33,-76,66,76);ctx.restore();glow(x,g-40,50,"255,100,170",0.22+0.18*pu);if(!p6S().sample){ctx.strokeStyle="rgba(255,150,200,.6)";ctx.lineWidth=1;for(let q=0;q<6;q++){ctx.beginPath();ctx.moveTo(x-20+q*8,g-20);ctx.quadraticCurveTo(x-20+q*8+Math.sin(T/30+q)*4,g-10,x-26+q*10,g);ctx.stroke();}}}
   for(const s of P6BR.sp){ctx.globalAlpha=Math.max(0,s.a);fill(s.c,s.x,s.y,0.8,0.8);}ctx.globalAlpha=1;
-  const e=c10Env(player.x,player.y-14);De.brain=Object.assign(De.brain||{},{c:"90,50,70",l:"255,150,190",a:0.18+e.a*0.2,dk:0.48});}
+  const e=c10Env(player.x,player.y-14);De.brain=Object.assign(De.brain||{},{c:"90,50,70",l:"255,150,190",a:0.07+e.a*0.08,dk:0.48});}
 function p6BrainTint(){const T=P6BR.t,pu=Math.min(1,Math.exp(-(T%110)/8));ctx.save();ctx.setTransform(ctx.canvas.width/192,0,0,ctx.canvas.height/108,0,0);
   const L=[{x:300,y:60,r:90,i:0.55+0.3*pu,c:"255,100,170"},{x:160,y:60,r:50,i:0.45,c:"64,255,144"},{x:24,y:60,r:30,i:0.3,c:"90,255,140"},{x:player.x,y:C2_FLOOR-20,r:26,i:0.25,c:"230,220,255"}];
   ctx.drawImage(c10LM(L,0.5,"20,4,14"),0,0,192,108);for(const l of L){const x=l.x-camX;if(x<-l.r||x>192+l.r)continue;glow(x,l.y,l.r*0.55,l.c,0.12*l.i);}
@@ -10030,7 +10030,7 @@ function p6ZFxStep(){const B=P6Z.B;if(!B)return;const g=C2_FLOOR,T=P6Z.t,f=B.fac
 /* damage numbers, and a hit-stop on the heavy ones */
 {const _h=p6BossHit;p6BossHit=function(t,dmg,opts){const b=t.hp;_h.apply(this,arguments);const d=b-t.hp;if(d>0.04&&!(opts&&opts.dot)){P6Z.dn.push({x:t.x+t.face*(24+Math.random()*26),y:C2_FLOOR-52-Math.random()*16,v:d,t:0});if(d>=2.2)P6Z.hs=Math.max(P6Z.hs||0,3);}};}
 /* the camera keeps Acidhorn and the player in the shot */
-{const _c=tnCamX;tnCamX=function(){const v=_c();if(room!=="boss"||!P6Z.B||C3.cut||(TC&&TC.cx!=null))return v;const B=P6Z.B;let c;if(B.st==="dead"||B.st==="trans")c=B.x-96;else{c=player.x*0.45+B.x*0.55-B.face*16-96;c=Math.max(player.x-160,Math.min(player.x-34,c));}return c3Clamp(c,0,P6_ZW-192);};}
+{const _c=tnCamX;tnCamX=function(){const v=_c();if(room!=="boss"||!P6Z.B||C3.cut||(TC&&TC.cx!=null))return v;const B=P6Z.B;let c;if(B.st==="dead"||B.st==="trans")c=B.x-96;else{c=player.x*0.45+B.x*0.55-B.face*16-96;c=Math.max(player.x-150,Math.min(player.x-50,c));}return c3Clamp(c,0,P6_ZW-192);};}
 /* ---------------- drawing the beast ---------------- */
 function p6ZBezPt(a,b,c,d,u){const v=1-u;return[v*v*v*a[0]+3*v*v*u*b[0]+3*v*u*u*c[0]+u*u*u*d[0],v*v*v*a[1]+3*v*v*u*b[1]+3*v*u*u*c[1]+u*u*u*d[1]];}
 function p6ZDrawRhino(B){const g=C2_FLOOR,f=B.face,P=B.pz||(B.pz=p6ZPose0()),form=B.phase>=3?3:B.phase>=2?2:1,T=P6Z.t;
@@ -10095,15 +10095,15 @@ function p6ZBack(){const g=C2_FLOOR,T=P6Z.t,B=P6Z.B;
   /* circles where the Evolved will rise */
   for(const c of P6Z.cr){const u=c.t/90;ctx.save();ctx.globalAlpha=Math.min(1,u*6)*(1-u);ctx.strokeStyle="#9aff40";ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(c.x,g-0.6,6+u*18,1.6+u*3,0,0,7);ctx.stroke();ctx.beginPath();ctx.ellipse(c.x,g-0.6,3+u*8,0.9+u*1.4,0,0,7);ctx.stroke();glow(c.x,g-3,16+u*14,"140,255,60",0.35*(1-u));ctx.restore();}
   /* the boss, then the platforms in front of him */
+  p6ZPlatforms();
   if(B)p6ZDrawRhino(B);
   for(const s of P6Z.sp){ctx.globalAlpha=0.5*(1-s.t/12);fill("#e8e0d0",s.x,s.y,s.l,0.5);ctx.globalAlpha=1;}
-  p6ZPlatforms();
   for(const m of P6Z.mark){if(m.drop){const a=0.3+0.5*(m.t/50);ctx.globalAlpha=Math.min(1,a);fill("#9aff40",m.x-4,g-0.5,8,1);fill("#9aff40",m.x-0.4,0,0.8,g);ctx.globalAlpha=1;if(m.t>30){ctx.fillStyle="rgba(150,255,70,.7)";ctx.fillRect(m.x-1.4,0,2.8,5+Math.random()*3);glow(m.x,4,12,"140,255,60",0.4);}}else{const a=0.35+0.3*Math.sin(P6Z.t/3);ctx.globalAlpha=a;const x0=Math.min(m.x0,m.x1),w=Math.abs(m.x1-m.x0);fill("#ff3a2a",x0,g-0.6,w,1.4);for(let k=0;k<w;k+=10)fill("#ff6a4a",x0+k,g-3,2,3);fill("#ff3a2a",m.x1-1,g-6,2,6);ctx.globalAlpha=1;}}
   for(const w of P6Z.wave){const vx=w.v>0?1:-1;ctx.fillStyle="#d8c8a0";ctx.fillRect(w.x-3,g-7,6,7);ctx.fillStyle="#9a8a70";ctx.fillRect(w.x-3,g-7,6,1.2);ctx.fillStyle="rgba(255,235,190,.35)";ctx.fillRect(w.x-vx*8-3,g-4,6,4);glow(w.x,g-3,12,"255,220,150",0.35);}
   for(const m of P6W.tg){if(m.kind!=="minion"||m.hp<=0)continue;p6Mut({x:m.x,look:m.look,f:m.f,lane:0,ph:m.ph,s:0.95,idle:0});if(m.flash>0)glow(m.x,g-14,10,"255,255,255",0.4);const bw=12;fill("rgba(0,0,0,.6)",m.x-bw/2,g-34,bw,1.6);fill("#6aff7a",m.x-bw/2,g-34,bw*m.hp/m.max,1.6);}
   for(const a of P6Z.acid){ctx.drawImage(p6SprAcid(),0,0,14,14,a.x-3.5,a.y-3.5,7,7);ctx.globalAlpha=0.4;ctx.drawImage(p6SprAcid(),0,0,14,14,a.x-a.vx*2-2.5,a.y-a.vy*2-2.5,5,5);ctx.globalAlpha=1;}
   for(const r2 of P6Z.rg){const u=r2.t/r2.life;ctx.save();ctx.globalAlpha=(1-u)*0.9;ctx.strokeStyle=r2.col;ctx.lineWidth=r2.w*(1-u*0.6);ctx.beginPath();ctx.ellipse(r2.x,r2.y,r2.r1*u,Math.max(1,r2.r1*u*0.3),0,0,7);ctx.stroke();ctx.restore();}
-  const e=c10Env(player.x,player.y-14);De.boss=Object.assign(De.boss||{},{c:"40,70,50",l:"150,255,120",a:0.14+e.a*0.2,dk:0.5});}
+  const e=c10Env(player.x,player.y-14);De.boss=Object.assign(De.boss||{},{c:"40,70,50",l:"150,255,120",a:0.05+e.a*0.08,dk:0.5});}
 /* platforms, their supports, the tarp and the cord, the venom cells: unchanged behaviour, in the new place */
 function p6ZPlatforms(){const g=C2_FLOOR,T=P6Z.t;
   for(const p of P6Z.pl){if(p.x+p.w<camX||p.x-p.w>camX+192)continue;const ph=g-p.y;
@@ -10129,12 +10129,12 @@ function p6ZTint(){const B=P6Z.B;ctx.save();ctx.setTransform(ctx.canvas.width/19
   const vg=C3.cache.p6zv||(C3.cache.p6zv=(()=>{const q=ctx.createRadialGradient(96,54,34,96,54,118);q.addColorStop(0,"rgba(0,0,0,0)");q.addColorStop(1,"rgba(2,10,6,.6)");return q;})());ctx.fillStyle=vg;ctx.fillRect(0,0,192,108);
   if(hurtFlash>0){ctx.fillStyle="rgba(255,30,30,"+0.25*hurtFlash/14+")";ctx.fillRect(0,0,192,108);}
   if(B&&B.st!=="intro"){/* the boss bar: three chunks, 50 / 75 / 100, with a trailing ghost of recent damage */
-    const x=28,y=5,w=136,tot=225,hh=5;fill("rgba(0,0,0,.7)",x-3,y-3,w+6,hh+13);fill("#c8c0a0",x-3,y-3,w+6,0.6);fill("#c8c0a0",x-3,y+hh+9.4,w+6,0.6);
+    const x=40,y=96,w=112,tot=225,hh=3;fill("rgba(0,0,0,.55)",x-3,y-3,w+6,hh+13);fill("#c8c0a0",x-3,y-3,w+6,0.6);fill("#c8c0a0",x-3,y+hh+9.4,w+6,0.6);
     let ax=x;for(let i=0;i<3;i++){const sw=w*P6_BH[i]/tot,ph=i+1,col=ph===1?"#e8c070":ph===2?"#9aff40":"#ff4a3a";fill("#1a0a0a",ax,y,sw-1,hh);
       if(B.phase===ph){fill("#fff0d0",ax,y,(sw-1)*Math.min(1,B.ghost/B.max),hh);fill(col,ax,y,(sw-1)*(B.hp/B.max),hh);fill("rgba(255,255,255,.35)",ax,y,(sw-1)*(B.hp/B.max),1);}else if(B.phase<ph){fill(col,ax,y,sw-1,hh);fill("rgba(0,0,0,.35)",ax,y,sw-1,hh);}else{fill("#3a1a1a",ax,y,sw-1,hh);}
       fill("#000",ax+sw-1,y-1,1,hh+2);ax+=sw;}
     text("ACIDHORN",x,y+hh+6.4,"#ffd8b8",'3.6px "Press Start 2P",monospace');for(let i=0;i<3;i++)fill(i<B.phase?(i===0?"#e8c070":i===1?"#9aff40":"#ff4a3a"):"#3a2a2a",x+w-14+i*5,y+hh+3.4,3.4,3.4);}
-  if(p6S().chute)text("PARACHUTE",150,100,"#8aff9a",'3px "Press Start 2P",monospace');
+  if(p6S().chute)text("PARACHUTE",157,92,"#8aff9a",'3px "Press Start 2P",monospace');
   ctx.restore();}
 /* ---------------- the opening: the camera sweeps the hall, then he wakes ---------------- */
 function p6CutBoss(c){const t=c.t,B=P6Z.B;P6Z.t++;if(B){B.t=t;B.face=-1;B.gait+=0.02;p6ZFxStep();}
@@ -10191,16 +10191,43 @@ function p6picKit(form){if(P6PIC.kit[form])return P6PIC.kit[form];const W=P6PIC.
     const gc=mk();gc.getContext("2d").putImageData(glowPx[n],0,0);K.glow[n]=gc;
     const rc=mk(),rg=rc.getContext("2d");rg.drawImage(part[n],0,0);rg.globalCompositeOperation="source-in";rg.fillStyle="#9a86c4";rg.fillRect(0,0,W,W);(K.rim=K.rim||{})[n]=rc;
     const fc=mk(),fg=fc.getContext("2d");fg.drawImage(part[n],0,0);fg.globalCompositeOperation="source-in";fg.fillStyle="#fff";fg.fillRect(0,0,W,W);K.flash[n]=fc;}
+  /* drip points, found on the picture itself: the lowest pixel of every glowing streak. Where nothing is below it the drop falls off him;
+     where skin is below it the acid runs down the hide instead. Spread out so they do not bunch. [x, y, falls, period, phase, run length] */
+  K.drips={};for(const n of names){if(n==="ground")continue;const G=glowPx[n].data,Q=px[n].data,L=[];
+    for(let y=2;y<W-3;y++)for(let x=1;x<W-1;x++){const i=(y*W+x)*4;if(!G[i+3])continue;const b=i+W*4;if(G[b+3])continue;
+      let run=0;for(let k=1;k<12&&Q[i+W*4*k+3];k++)run=k;L.push([x,y,Q[b+3]?0:1,run]);}
+    L.sort((a,b)=>((a[0]*37+a[1]*61)%101)-((b[0]*37+b[1]*61)%101));const out=[],cap=n==="body"?18:n==="head"?9:6;
+    for(const q of L){if(out.length>=cap)break;if(!q[2]&&q[3]<4)continue;if(out.every((o)=>Math.abs(o[0]-q[0])+Math.abs(o[1]-q[1])>8))out.push(q);}
+    K.drips[n]=out.map((q)=>[q[0],q[1],q[2],70+((q[0]*13+q[1]*7)%80),(q[0]*29+q[1]*13)%151,q[3]]);}
   return P6PIC.kit[form]=K;}
-/* the drips: [x, y on the picture, which part it hangs from, period] */
-const P6PIC_DRIPS=[[21,115,"head",83],[26,113,"head",71],[33,110,"head",97],[43,108,"head",61],[63,111,"body",89],[75,118,"body",77],[113,131,"hr",101],[119,133,"hr",79],[110,92,"body",93],[150,88,"tend",67],[146,80,"tend",111],[88,112,"body",73]];
+/* the flowing sheen: a scratch canvas where bright bands slide down through the glow mask, so the acid looks liquid, not painted on */
+const P6PIC_FLOW={c:null,g:null,band:null};
+function p6picFlow(A,n,T,a){if(a<=0.01)return;const W=P6PIC.W;let F=P6PIC_FLOW;if(!F.c){F.c=document.createElement("canvas");F.c.width=F.c.height=W;F.g=F.c.getContext("2d");
+    const q=F.g.createLinearGradient(0,0,0,10);q.addColorStop(0,"rgba(240,255,190,0)");q.addColorStop(0.6,"rgba(240,255,190,1)");q.addColorStop(1,"rgba(240,255,190,0)");F.band=q;}
+  const g=F.g;g.globalCompositeOperation="source-over";g.clearRect(0,0,W,W);g.drawImage(A.glow[n],0,0);g.globalCompositeOperation="source-in";g.fillStyle=F.band;
+  const seed=n.length*29;for(let k=0;k<4;k++){const y=((T*0.42+k*(W/4)+seed)%(W+20))-10;g.save();g.translate(0,y);g.fillRect(0,0,W,10);g.restore();}
+  ctx.save();ctx.globalCompositeOperation="lighter";ctx.globalAlpha=a;ctx.drawImage(F.c,0,0);ctx.restore();}
+/* drops that came off him and puddles they leave, in world space */
+const P6PIC_FX={dr:[],pd:[],T:-1};
+function p6picFxStep(T){const F=P6PIC_FX;if(F.T===T)return;F.T=T;const g=C2_FLOOR;
+  F.dr=F.dr.filter((d)=>{d.vy+=0.11;d.x+=d.vx;d.y+=d.vy;if(d.y<g-0.5)return!0;
+    for(let k=0;k<3;k++)parts.push({x:d.x,y:g-1,vx:(Math.random()-0.5)*0.9,vy:-0.4-Math.random()*0.7,g:0.09,life:12+Math.random()*6|0,c:d.c,s:0.9});
+    const near=F.pd.find((p)=>Math.abs(p.x-d.x)<4);if(near){near.r=Math.min(7,near.r+0.7);near.life=Math.max(near.life,260);}else F.pd.push({x:d.x,r:1.4,life:300,c:d.c,hot:d.hot,s:Math.random()*9});
+    if(F.pd.length>22)F.pd.shift();return!1;});
+  F.pd=F.pd.filter((p)=>--p.life>0);}
+function p6picPuddles(T){const g=C2_FLOOR;for(const p of P6PIC_FX.pd){const a=Math.min(1,p.life/80);
+    ctx.save();ctx.globalAlpha=0.75*a;ctx.fillStyle=p.hot?"#3f8a12":"#4a5a1c";ctx.beginPath();ctx.ellipse(p.x,g-0.3,p.r,0.8+p.r*0.12,0,0,7);ctx.fill();
+    ctx.globalAlpha=0.8*a;ctx.fillStyle=p.hot?"#b8ff5a":"#8a9a40";ctx.fillRect(p.x-p.r*0.5,g-0.9,p.r*0.5,0.5);ctx.restore();
+    if(p.hot){glow(p.x,g-1,p.r*2.4,"120,255,40",0.13*a);if(((T+p.s*7)|0)%23===0)parts.push({x:p.x+(Math.random()-0.5)*p.r*1.6,y:g-1,vx:0,vy:-0.25,g:-0.005,life:22,c:"rgba(200,255,150,.6)",s:0.8});}}}
+
 const P6PIC_CANS=[[79,41,12,17],[104,46,13,16],[117,104,11,12]];/* x,y,w,h of the canisters, for the bubbles */
 function p6picWorld(B,x,y){const f=B.face;return[B.x+(-f)*(x-P6PIC.AX)*P6PIC.S,C2_FLOOR+(y-P6PIC.AY)*P6PIC.S];}
 const P6PIC_OLD=p6ZDrawRhino;
 p6ZDrawRhino=function(B){
   if(!P6PIC.ready)return P6PIC_OLD(B);
   const g=C2_FLOOR,f=B.face,P=B.pz||(B.pz=p6ZPose0()),form=B.phase>=3?3:B.phase>=2?2:1,T=P6Z.t,S=P6PIC.S,K=P6RS/S,A=p6picKit(form),W=P6PIC.W;
-  const dying=B.st==="dead",al=dying?Math.max(0,1-Math.max(0,B.t-150)/50):1;if(al<=0)return;
+  const dying=B.st==="dead",al=dying?Math.max(0,1-Math.max(0,B.t-150)/50):1;p6picFxStep(T);p6picPuddles(T);if(al<=0)return;
+  const M0=ctx.getTransform().inverse(),hot=form>=2,live=!dying||B.t<120;
   const RIM=[[-1,0],[1,0],[0,-1],[0,1]],cl=(v,m)=>Math.max(-m,Math.min(m,v));
   /* the shadow, and a green glow on the floor from phase 2 on */
   ctx.save();ctx.globalAlpha=0.4*al;ctx.fillStyle="#000";ctx.beginPath();ctx.ellipse(B.x,g,52,2.4,0,0,7);ctx.fill();ctx.restore();
@@ -10210,9 +10237,21 @@ p6ZDrawRhino=function(B){
   const sk=P.shk?(Math.random()-0.5)*P.shk*0.8:0;ctx.translate(B.x+sk,g);ctx.scale(-f*S,S);ctx.translate(-P6PIC.AX,-P6PIC.AY);
   const flash=B.flash>0?Math.min(1,B.flash/6):0;
   const draw=(n)=>{if(n!=="ground"){ctx.save();ctx.globalAlpha=al*0.32;for(const o of RIM)ctx.drawImage(A.rim[n],o[0],o[1]);ctx.restore();}ctx.drawImage(A.part[n],0,0);if(gl>0.02){ctx.save();ctx.globalCompositeOperation="lighter";ctx.globalAlpha=al*Math.min(0.85,gl);ctx.drawImage(A.glow[n],0,0);ctx.restore();}
+    if(n!=="ground")p6picFlow(A,n,T,al*(form>=3?0.55:form===2?0.4:0.16));
     if(flash>0){ctx.save();ctx.globalAlpha=al*0.55*flash;ctx.drawImage(A.flash[n],0,0);ctx.restore();}};
-  const dropAt=(n)=>{for(const d of P6PIC_DRIPS){if(d[2]!==n)continue;const per=d[3]*(form>=3?1:form===2?1.5:99),u=((T+d[0]*7+d[1]*3)%per)/per;if(form===1&&u>0.0)continue;
-      const len=u<0.7?u/0.7*9:9,hx=d[0],hy=d[1];ctx.fillStyle=form>=3?"#7fe41e":"#6aa81a";ctx.fillRect(hx,hy,1,len);ctx.fillStyle="#d8ff80";ctx.fillRect(hx,hy+len-0.5,1.4,1.4);}};
+  /* each drip: a bead swells at the bottom of a streak, stretches on a thin neck, and either lets go (and becomes a real falling drop)
+     or slides down the hide leaving a wet trail. Phase 1 oozes slow brown-green bog slime; phases 2 and 3 run with glowing acid. */
+  const DC=form>=3?["#7fe41e","#d8ff80","#4aa010"]:form===2?["#6aba1a","#c8f070","#3a8010"]:["#5a6a22","#a0b050","#3a4416"];
+  const slow=form>=3?0.8:form===2?1:1.9;
+  const dropAt=(n)=>{const L=A.drips[n];if(!L||!live)return;for(const d of L){const per=d[3]*slow,u=((T+d[4])%per)/per,hx=d[0],hy=d[1]+1;
+      if(d[2]){ /* falls off */
+        if(u<0.62){const r=0.8+u/0.62*1.4,len=u/0.62*4;ctx.fillStyle=DC[2];ctx.fillRect(hx-0.2,hy-0.5,1.4,len);ctx.fillStyle=DC[0];ctx.fillRect(hx+0.5-r/2,hy+len-r,r,r+0.3);ctx.fillStyle=DC[1];ctx.fillRect(hx,hy+len-r,0.9,0.9);}
+        else if(u<0.7){const k=(u-0.62)/0.08,len=4+k*5;ctx.fillStyle=DC[2];ctx.fillRect(hx,hy-0.5,0.9,len-2);ctx.fillStyle=DC[0];ctx.fillRect(hx-0.6,hy+len-2.2,2.2,2.6);ctx.fillStyle=DC[1];ctx.fillRect(hx-0.2,hy+len-2.2,0.9,0.9);}
+        else{const k=(u-0.7)/0.3;if(k<0.3){ctx.fillStyle=DC[2];ctx.fillRect(hx,hy-0.5,0.9,2.5*(1-k/0.3));}
+          const f0=((T-1+d[4])%per)/per;if(f0<0.7&&u>=0.7&&!dying){const w=M0.multiply(ctx.getTransform()).transformPoint(new DOMPoint(hx+0.5,hy+8.5));P6PIC_FX.dr.push({x:w.x,y:w.y,vx:B.vx*0.3||0,vy:0.25,c:DC[0],hot});}}}
+      else{ /* runs down the hide */
+        const run=Math.max(4,d[5]),p=u<0.15?0:Math.min(1,(u-0.15)/0.7),y=hy+p*run,a=u>0.85?1-(u-0.85)/0.15:1;
+        ctx.save();ctx.globalAlpha*=0.55*a;ctx.fillStyle=DC[2];ctx.fillRect(hx-0.2,hy,1.4,y-hy);ctx.globalAlpha/=0.55;ctx.fillStyle=DC[0];ctx.fillRect(hx-0.5,y-0.4,2,2+Math.min(1,p*3)*0.8);ctx.fillStyle=DC[1];ctx.fillRect(hx-0.2,y-0.4,0.9,0.9);ctx.restore();}}};
   const legDraw=(l)=>{const i=l.i,a=-cl(P.lg[i],0.6)*0.55,lift=P.lift[i]*K*0.9;ctx.save();ctx.translate(l.piv[0],l.piv[1]-lift);ctx.rotate(a);ctx.scale(1,P.lsy);ctx.translate(-l.piv[0],-l.piv[1]);draw(l.n);dropAt(l.n);ctx.restore();};
   /* the whole animal pitches about his hind hooves (rears, drops his head to charge) and breathes */
   ctx.save();ctx.translate(0,(P.bob-P.sink)*K);ctx.translate(132,146);ctx.rotate(-P.rot);ctx.scale(P.sx,P.sy*(1+0.012*P.chest));ctx.translate(-132,-146);
@@ -10239,7 +10278,8 @@ p6ZDrawRhino=function(B){
   ctx.save();draw("ground");ctx.globalCompositeOperation="lighter";ctx.globalAlpha=al*(form>=2?0.12+0.08*Math.sin(T/13):0);ctx.drawImage(A.glow.ground,0,0);ctx.restore();
   ctx.restore();
   /* acid that falls off him: it drops to the floor and splashes there */
-  if(form>=2&&B.st!=="dead"&&T%6===0){const d=P6PIC_DRIPS[(T/6|0)%P6PIC_DRIPS.length],u=((T+d[0]*7+d[1]*3)%(d[3]*(form>=3?1:1.5)))/(d[3]*(form>=3?1:1.5));if(u>0.69&&u<0.76){const w=p6picWorld(B,d[0],d[1]+9);parts.push({x:w[0],y:w[1],vx:(Math.random()-0.5)*0.2,vy:0.3,g:0.12,life:Math.max(8,((g-w[1])/2.2)|0),c:"#9aff40",s:1.2});}}
+  /* the falling drops, drawn as short streaks with a lit head */
+  for(const d of P6PIC_FX.dr){ctx.save();ctx.globalAlpha=0.85;ctx.fillStyle=d.c;ctx.fillRect(d.x-0.4,d.y-Math.min(2.6,d.vy*0.9),0.8,Math.min(2.6,d.vy*0.9)+0.8);ctx.restore();if(d.hot)glow(d.x,d.y,3,"140,255,60",0.18);}
   if(B.st==="stun"){for(let k=0;k<4;k++){const a=T/9+k*1.57,w=p6picWorld(B,24,70);fill("#ffe070",w[0]+Math.cos(a)*10,w[1]-6+Math.sin(a)*3.2,1.6,1.6);}}
 };
 
@@ -10465,6 +10505,146 @@ function p6VFront(){const T=++P6V.t,g=C2_FLOOR;
 /* ---------------- 4. sound: the arena and the Growth Chamber get their own beds ---------------- */
 {const _a=window.__evoRoom;window.__evoRoom=function(){const v=_a?_a():undefined;if(v==="p6_street"||v==="p6_dome"){if(room==="boss")return"p6_boss";if(room==="brain")return"p6_brain";}return v;};}
 {const _b=window.__evoBoss;window.__evoBoss=function(){if(room==="boss"&&P6Z&&P6Z.B&&p6Is()&&P6Z.B.st!=="dead")return"ph"+(P6Z.B.phase||1);return _b?_b.apply(this,arguments):undefined;};}
+/* ---------------- 5. light: shafts through the roof, wet-floor reflections and a soft bloom on everything bright ---------------- */
+function p6VShafts(){const T=P6V.t,g=C2_FLOOR;ctx.save();ctx.globalCompositeOperation="lighter";
+  const shaft=(x,top,w,lean,col,a)=>{const gr=ctx.createLinearGradient(0,top,0,g);gr.addColorStop(0,"rgba("+col+","+a+")");gr.addColorStop(1,"rgba("+col+",0)");ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(x-w*0.3,top);ctx.lineTo(x+w*0.3,top);ctx.lineTo(x+w+lean,g);ctx.lineTo(x-w+lean,g);ctx.closePath();ctx.fill();};
+  if(room==="dome"){for(let k=-1;k<5;k++){const x=Math.floor(camX/90)*90+k*90+40;shaft(x,0,10+4*Math.sin(T/70+k),26,"200,215,255",0.06+0.03*Math.sin(T/53+k*1.7));}}
+  else if(room==="boss"){const ph=P6Z&&P6Z.B?P6Z.B.phase:1;for(let b=Math.floor(camX/96)-1;b<=Math.floor((camX+192)/96)+1;b++){const cx=b*96+48;shaft(cx,14,13,0,"120,255,70",(0.035+0.02*Math.sin(T/30+b))*(ph>=3?1.6:ph>=2?1.25:1));}}
+  else if(room==="slab"){for(let k=-1;k<4;k++){const x=Math.floor(camX/64)*64+k*64+11;shaft(x,13,8,0,"220,250,255",0.05+0.015*Math.sin(T/41+k));}}
+  else if(room==="fol"){for(let k=-1;k<4;k++){const x=Math.floor(camX/120)*120+k*120+60;shaft(x,0,16,-30,"255,140,70",0.035+0.02*Math.sin(T/47+k));}}
+  ctx.restore();}
+{const _f=c7Front;c7Front=function(){const r=_f.apply(this,arguments);if(p6Is()&&room!=="dark"&&!C3.cut){try{p6VShafts();}catch(e){}}return r;};}
+const P6_POST={boss:{r:0.34,b:0.32,w:1},slab:{r:0.3,b:0.18,w:0},dome:{r:0.2,b:0.2,w:0.5},brain:{r:0.16,b:0.3,w:0.7},fol:{r:0.08,b:0.3,w:0}};
+function p6Post(){const P=P6_POST[room];if(!P)return;const cv=ctx.canvas,s=cv.width/192,fy=C2_FLOOR,h=108-fy,T=P6V.t;if(!(s>0))return;
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);const sm=ctx.imageSmoothingEnabled;
+  /* the floor mirrors what stands on it: eight bands, fading with depth and rippling when the floor is wet */
+  const n=8;for(let b=0;b<n;b++){const d0=b*h/n,dh=h/n,src=(fy-d0-dh)*s,dst=(fy+d0)*s,ox=P.w?Math.sin(T/9+b*1.3)*0.5*P.w*s:0;
+    ctx.globalAlpha=P.r*(1-b/n);ctx.save();ctx.translate(ox,dst+dh*s);ctx.scale(1,-1);ctx.drawImage(cv,0,src,cv.width,dh*s,0,0,cv.width,dh*s);ctx.restore();}
+  /* bloom: a small copy multiplied by itself keeps only the bright parts, then it is spread back over the frame */
+  const bc=P6V.bc||(P6V.bc=document.createElement("canvas"));if(bc.width!==64){bc.width=64;bc.height=36;}const bg=bc.getContext("2d");
+  bg.imageSmoothingEnabled=true;bg.globalCompositeOperation="copy";bg.globalAlpha=1;bg.drawImage(cv,0,0,64,36);bg.globalCompositeOperation="multiply";bg.drawImage(bc,0,0);bg.drawImage(bc,0,0);
+  ctx.globalAlpha=P.b;ctx.globalCompositeOperation="lighter";ctx.imageSmoothingEnabled=true;ctx.drawImage(bc,0,0,cv.width,cv.height);
+  ctx.imageSmoothingEnabled=sm;ctx.restore();}
+{const _t=c7Tint;c7Tint=function(){if(p6Is()&&!C3.cut){try{p6Post();}catch(e){}}return _t.apply(this,arguments);};}
+
+/* ======================= ACIDHORN: A HEAVIER, LIVELIER WALK =======================
+   p6ZPoseStep (14-boss-fx) eases the pose toward a target every frame. This layer adds motion on top of it as short-lived offsets, applied
+   only while he is drawn, so they never feed back into that easing:
+     - walking: a longer stride, feet that lift high on the swing and plant flat, the body rolling forward and back with each push,
+       a head that nods twice per stride a little behind the legs, the tendril lagging, a squash on every footfall;
+     - standing: a slow weight shift from side to side and, every few seconds, a snort that throws his head and blows acid vapour. */
+const P6AW={w:0,sn:0,snT:0};
+function p6AWalking(B){return B.st==="idle"&&Math.abs(B.x-(B.lx==null?B.x:B.lx))>0.05;}
+{const _p=p6ZPoseStep;p6ZPoseStep=function(B){_p(B);const walk=p6AWalking(B);P6AW.w+=((walk?1:0)-P6AW.w)*0.12;
+  /* the snort: only when he is standing still and calm */
+  if(B.st==="idle"&&!walk&&P6AW.sn<=0&&++P6AW.snT>230+((B.x|0)%60)){P6AW.snT=0;P6AW.sn=34;}
+  if(P6AW.sn>0){P6AW.sn--;if(B.st!=="idle"||walk)P6AW.sn=0;
+    if(P6AW.sn===20){const w=p6picWorld(B,10,104),f=B.face,hot=B.phase>=2;
+      for(let k=0;k<7;k++)parts.push({x:w[0],y:w[1],vx:f*(0.5+Math.random()*0.9),vy:(Math.random()-0.6)*0.5,g:-0.012,life:24+Math.random()*14|0,c:hot?"rgba(170,255,110,.55)":"rgba(190,200,170,.5)",s:1.5});
+    }}};}
+/* the offsets of the moment, from the gait phase */
+function p6AOffsets(B){const w=P6AW.w,g=B.gait||0,T=P6Z.t,O={rot:0,hd:0,tail:0,sy:1,sx:1,bob:0,lg:[0,0,0,0],lift:[0,0,0,0]};
+  if(w>0.01){const s=Math.sin(g),c=Math.cos(g);
+    O.rot=w*0.028*Math.sin(2*g);                         /* rolls onto the front legs, then back onto the hind */
+    O.hd=w*(0.07*Math.sin(2*g-0.9)+0.03);               /* nods with every step, a beat behind */
+    O.tail=w*0.32*Math.sin(g-1.1);                       /* the tendril lags and swings */
+    O.sy=1-w*0.022*Math.pow(Math.abs(Math.cos(2*g)),3); /* squash on each footfall */
+    O.sx=1+w*0.012*Math.pow(Math.abs(Math.cos(2*g)),3);
+    for(let i=0;i<4;i++){const ph=i===0||i===3?0:Math.PI,si=Math.sin(g+ph),co=Math.cos(g+ph);
+      O.lg[i]=w*0.2*si;                                  /* a longer stride */
+      O.lift[i]=w*3.2*Math.pow(Math.max(0,co),1.6);}}   /* lift high on the swing, plant flat on the stance */
+  /* standing: a weight shift and the breath in his flanks */
+  const st=1-w;if(B.st==="idle"&&st>0.01){O.rot+=st*0.01*Math.sin(T/57);O.hd+=st*0.025*Math.sin(T/57+1.2);}
+  if(P6AW.sn>0){const k=P6AW.sn/34,e=Math.sin(k*Math.PI);O.hd+=-0.16*e*(P6AW.sn>20?1:-0.5);O.rot+=-0.03*e;}
+  return O;}
+{const _d=p6ZDrawRhino;p6ZDrawRhino=function(B){const P=B.pz;if(!P||B.st==="dead")return _d(B);
+  const O=p6AOffsets(B),keep={rot:P.rot,hd:P.hd,tail:P.tail,sy:P.sy,sx:P.sx,lg:P.lg.slice(),lift:P.lift.slice()};
+  P.rot+=O.rot;P.hd+=O.hd;P.tail+=O.tail;P.sy*=O.sy;P.sx*=O.sx;for(let i=0;i<4;i++){P.lg[i]+=O.lg[i];P.lift[i]+=O.lift[i];}
+  try{_d(B);}finally{Object.assign(P,{rot:keep.rot,hd:keep.hd,tail:keep.tail,sy:keep.sy,sx:keep.sx});P.lg=keep.lg;P.lift=keep.lift;}};}
+
+/* ======================= CINEMATIC PASS FOR EVERY CUTSCENE (chapters 1 to 3) =======================
+   Two kinds of cutscene exist: the drawn ones on the #cs canvas (the opening, the Chapter 1 ending, the old movie, the voyage home) and the
+   in-engine ones (C3.cut / c2cut / cine / TC) that play over the game rooms on #gc. The v52 c11 layer already adds bloom, grain and a
+   vignette. On top of that, while any cutscene plays:
+     - a colour grade that reads the frame (average and accent colour) so every scene gets shadows and highlights that suit it;
+     - light shafts from the upper left (the house light direction), stronger in bright scenes;
+     - dust and spores drifting at three depths, lit in the scene's accent colour;
+     - an anamorphic flare: bright things smear into thin horizontal streaks;
+     - an iris that opens on each new cut, and a slow breathing exposure;
+     - letterbox bars, captions, dialogue and title cards restyled to read like film subtitles.
+   Everything is post-processing on the finished frame: no scene, room or story code is changed. window.__evoNoFx turns it all off. */
+const C19={sm:null,avg:[40,44,56],acc:[150,200,255],lum:0.25,n:0,mo:[],st:null,cut0:0,was:0,dcut:"",dcut0:0};
+for(let i=0;i<54;i++)C19.mo.push({x:Math.random(),y:Math.random(),z:i%3,ph:Math.random()*7,sp:0.4+Math.random()*0.8});
+/* the newer drawn scenes get their own grade (the c11 table only knows the first eleven) */
+Object.assign(C11_GRADE,{
+  m9_room:{tint:["#101a3a","#9ad0ff"],leak:"120,190,255",lx:0.8,ly:0.2,bloom:1.1},
+  m9_film:{tint:["#1a2a3a","#ffd890"],leak:"255,210,140",lx:0.2,ly:0.1,bloom:1.2},
+  m9_tunnel:{tint:["#0a1a4a","#7af0ff"],leak:"110,240,255",lx:0.5,ly:0.5,bloom:1.35},
+  m9_me:{tint:["#1a1a3a","#ffc890"],leak:"255,190,130",lx:0.15,ly:0.2,bloom:1.0},
+  m10_city:{tint:["#0a1430","#ffb070"],leak:"255,170,100",lx:0.85,ly:0.15,bloom:1.15},
+  m10_road:{tint:["#1a1a2a","#ffd8a0"],leak:"255,200,140",lx:0.2,ly:0.1,bloom:1.05},
+  m10_sea:{tint:["#0a2a3a","#bfefff"],leak:"170,230,255",lx:0.5,ly:0.0,bloom:1.15}});
+/* read the frame: a 6x6 shrink gives the average colour, the most saturated cell gives the accent */
+function c19Read(cv){if(!C19.sm){C19.sm=document.createElement("canvas");C19.sm.width=C19.sm.height=6;}const s=C19.sm.getContext("2d",{willReadFrequently:!0});
+  s.imageSmoothingEnabled=!0;s.clearRect(0,0,6,6);s.drawImage(cv,0,0,6,6);const d=s.getImageData(0,0,6,6).data;let r=0,g=0,b=0,best=-1,acc=null;
+  for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]),sat=(mx-mn)*(mx/255);if(sat>best){best=sat;acc=[d[i],d[i+1],d[i+2]];}}
+  const n=d.length/4,A=[r/n,g/n,b/n],k=0.25;for(let j=0;j<3;j++)C19.avg[j]+=(A[j]-C19.avg[j])*k;
+  if(acc){const mx=Math.max(acc[0],acc[1],acc[2],1),L=[acc[0]/mx*255,acc[1]/mx*255,acc[2]/mx*255];for(let j=0;j<3;j++)C19.acc[j]+=(L[j]-C19.acc[j])*k;}
+  C19.lum+=((A[0]*0.3+A[1]*0.59+A[2]*0.11)/255-C19.lum)*k;}
+const c19Rgb=(c,a)=>"rgba("+(c[0]|0)+","+(c[1]|0)+","+(c[2]|0)+","+a+")";
+/* the finishing pass, on a 2d context g of canvas cv; t in ms; open = 0..1 of the iris */
+function c19Finish(g,cv,t,open){const W=cv.width,H=cv.height,u=W/192;if(++C19.n%10===1)c19Read(cv);const A=C19.acc,L=C19.lum;
+  g.save();g.setTransform(1,0,0,1,0,0);
+  /* contrast and colour: the frame soft-lit by itself deepens the shadows and makes the colours sing */
+  if(!C19.cp||C19.cp.width!==W){C19.cp=document.createElement("canvas");C19.cp.width=W;C19.cp.height=H;}const cg=C19.cp.getContext("2d");cg.globalCompositeOperation="copy";cg.drawImage(cv,0,0);
+  g.globalCompositeOperation="soft-light";g.globalAlpha=0.55;g.imageSmoothingEnabled=!1;g.drawImage(C19.cp,0,0);
+  /* grade: teal-blue into the shadows, the accent warmed into the highlights; the strength follows how flat the frame is */
+  g.globalCompositeOperation="soft-light";g.globalAlpha=0.34;let q=g.createLinearGradient(0,0,W*0.3,H);q.addColorStop(0,"#1a3550");q.addColorStop(0.55,c19Rgb(A,1));q.addColorStop(1,"#3a2418");g.fillStyle=q;g.fillRect(0,0,W,H);
+  /* light shafts from the upper left */
+  g.globalCompositeOperation="screen";const ra=0.06+0.1*Math.min(1,L*1.6);
+  for(let k=0;k<5;k++){const x0=W*(-0.12+k*0.17)+Math.sin(t/2600+k*1.7)*W*0.025,w0=W*(0.035+0.025*((k*7)%3)),sl=W*0.32,a=ra*(0.55+0.45*Math.sin(t/1900+k*2.3));
+    const s=g.createLinearGradient(x0,0,x0+sl,H);s.addColorStop(0,"rgba(255,246,220,"+a+")");s.addColorStop(0.7,c19Rgb([(A[0]+255)/2,(A[1]+255)/2,(A[2]+255)/2],a*0.35));s.addColorStop(1,"rgba(0,0,0,0)");
+    g.fillStyle=s;g.beginPath();g.moveTo(x0,0);g.lineTo(x0+w0,0);g.lineTo(x0+w0*2.4+sl,H);g.lineTo(x0+sl,H);g.closePath();g.fill();}
+  /* the anamorphic flare: squeeze the bright-pass sideways, stretch it back, tint it cool */
+  if(C11.S){if(!C19.st){C19.st=document.createElement("canvas");C19.st.width=12;C19.st.height=54;}const st=C19.st,sg=st.getContext("2d");sg.globalCompositeOperation="source-over";sg.imageSmoothingEnabled=!0;sg.clearRect(0,0,12,54);sg.drawImage(C11.S,0,0,12,54);
+    sg.globalCompositeOperation="multiply";sg.fillStyle="#8ab8ff";sg.fillRect(0,0,12,54);
+    g.globalCompositeOperation="lighter";g.globalAlpha=0.5;g.imageSmoothingEnabled=!0;g.drawImage(st,0,0,12,54,-W*0.1,0,W*1.2,H);g.globalAlpha=1;}
+  /* motes at three depths: far ones small and slow, near ones big, soft and quick */
+  g.globalCompositeOperation="screen";g.imageSmoothingEnabled=!1;
+  for(const m of C19.mo){const z=m.z,sp=(0.6+z*0.7)*m.sp,x=((m.x+t*0.0000065*sp+Math.sin(t/3100+m.ph)*0.01)%1+1)%1,y=((m.y-t*0.0000045*sp+Math.sin(t/1700+m.ph)*0.006)%1+1)%1,tw=0.5+0.5*Math.sin(t/(380+z*90)+m.ph);
+    const s=Math.round(u*(z===2?2:z===1?1:0.5)*2)/2,a=(z===2?0.28:z===1?0.36:0.42)*tw*(0.7+L);g.fillStyle=c19Rgb([(A[0]+510)/3,(A[1]+510)/3,(A[2]+510)/3],a);g.fillRect(Math.round(x*W/u)*u,Math.round(y*H/u)*u,s,s);
+    if(z===2&&tw>0.8){g.fillStyle=c19Rgb(A,0.05);g.fillRect(Math.round(x*W/u)*u-u,Math.round(y*H/u)*u-u,s+u*2,s+u*2);}}
+  /* a deep oval vignette */
+  if(!C19.vg||C19.vgW!==W){C19.vgW=W;const v=g.createRadialGradient(W/2,H*0.47,H*0.3,W/2,H*0.47,W*0.6);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(0.65,"rgba(0,0,0,.18)");v.addColorStop(1,"rgba(0,0,0,.62)");C19.vg=v;}
+  g.globalCompositeOperation="source-over";g.globalAlpha=1;g.fillStyle=C19.vg;g.fillRect(0,0,W,H);
+  /* breathing exposure and the iris */
+  g.globalCompositeOperation="source-over";const br=0.03+0.02*Math.sin(t/2100);g.fillStyle="rgba(0,0,0,"+br+")";g.fillRect(0,0,W,H);
+  if(open<1){const R=Math.hypot(W,H)*0.55*Math.max(0.001,open),ir=g.createRadialGradient(W/2,H*0.46,R*0.82,W/2,H*0.46,R);ir.addColorStop(0,"rgba(0,0,0,0)");ir.addColorStop(1,"rgba(0,0,0,1)");
+    g.fillStyle=ir;g.fillRect(0,0,W,H);}
+  g.restore();}
+const c19Ease=(k)=>k<0?0:k>1?1:1-Math.pow(1-k,3);
+/* in-engine cutscenes */
+{const _r=render;render=function(){_r();try{if(window.__evoNoFx||window.__evoNoC19||!GM.on)return;const cut=c11InCut(),now=performance.now();
+    if(cut&&!C19.was)C19.cut0=now;C19.was=cut;if(!cut)return;const cv=qs("#gc");c19Finish(cv.getContext("2d"),cv,now,c19Ease((now-C19.cut0)/700));}catch(e){}};}
+/* drawn cutscenes */
+{const _se=window.se;window.se=function(){_se.apply(this,arguments);try{if(window.__evoNoFx||window.__evoNoC19)return;const O=(0,eval)("ot");if(!O||O.hidden)return;
+    const sc=(0,eval)("scene"),g=(0,eval)("ht"),now=performance.now();if(sc!==C19.dcut){C19.dcut=sc;C19.dcut0=now;}
+    c19Finish(g,g.canvas,now,c19Ease((now-C19.dcut0)/650));}catch(e){}};}
+/* captions follow the film: a soft rise-in on every new line (tnCap is a const, so the change is noticed from the render loop) */
+function c19CapWatch(){const el=document.getElementById("tnCap");if(!el)return;const t=el.hidden?"":el.textContent;if(t!==C19.cap){C19.cap=t;if(t){el.classList.remove("c19in");void el.offsetWidth;el.classList.add("c19in");}}}
+{const _r=render;render=function(){_r();try{c19CapWatch();}catch(e){}};}
+/* the look of bars, captions, dialogue and title cards */
+(()=>{const st=document.createElement("style");st.id="c19css";st.textContent=
+  "#tnBarT,#tnBarB{background:linear-gradient(#000,#020306)!important}#tnBarT.on{box-shadow:0 1px 0 rgba(160,200,255,.10),0 8px 26px rgba(0,0,0,.55)}#tnBarB.on{box-shadow:0 -1px 0 rgba(160,200,255,.10),0 -8px 26px rgba(0,0,0,.55)}"+
+  "#tnCap{background:linear-gradient(180deg,rgba(6,10,24,.90),rgba(2,4,12,.84))!important;border:0!important;border-top:1px solid rgba(150,195,255,.38)!important;border-bottom:1px solid rgba(150,195,255,.16)!important;"+
+  "box-shadow:0 0 0 2px rgba(0,0,0,.55),0 8px 28px rgba(0,0,0,.55),inset 0 0 22px rgba(70,120,210,.14);text-shadow:0 1px 0 #000,0 0 10px rgba(140,190,255,.35);padding:10px 16px!important;letter-spacing:.02em}"+
+  "#tnCap.c19in{animation:c19cap .5s cubic-bezier(.2,.8,.2,1) both}@keyframes c19cap{0%{opacity:0;transform:translate(-50%,7px);filter:blur(2px)}100%{opacity:1;transform:translate(-50%,0);filter:none}}"+
+  "#dlg{background:linear-gradient(180deg,rgba(6,12,30,.94),rgba(3,6,16,.92))!important;border:0!important;border-top:1px solid rgba(143,234,255,.55)!important;border-bottom:1px solid rgba(143,234,255,.2)!important;"+
+  "box-shadow:0 0 0 2px rgba(0,0,0,.6),0 10px 34px rgba(0,0,0,.6),inset 0 0 30px rgba(60,140,220,.12)!important;animation:c19dlg .45s ease both}@keyframes c19dlg{0%{opacity:0;transform:translate(-50%,8px)}100%{opacity:1;transform:translate(-50%,0)}}"+
+  "#card{background:radial-gradient(ellipse at 50% 50%,#0b1424 0%,#000 70%)!important;letter-spacing:.12em;text-shadow:0 0 18px rgba(143,234,255,.45),3px 3px 0 var(--dk)!important;transition:opacity .6s ease!important}"+
+  "#card.on{animation:c19card 2.4s ease both}@keyframes c19card{0%{transform:scale(1.06);filter:blur(3px)}35%{filter:none}100%{transform:scale(1)}}"+
+  "@media (prefers-reduced-motion:reduce){#tnCap.c19in,#dlg,#card.on{animation:none!important}}";document.head.appendChild(st);})();
+GM.c3.c19=()=>({acc:C19.acc.map((v)=>v|0),lum:+C19.lum.toFixed(2),n:C19.n,grades:Object.keys(C11_GRADE).length});
 
 /* ---------------- developer tools + test hooks ---------------- */
 {const _p=c3DevPre;c3DevPre=function(a){if(!p6Is(a)&&a!=="p6")return _p(a);_p("tlab");const I=c7S();Object.assign(I,{lab:1,doc:1,tm:1,sci:1,think:1,hyp:1,back:1,city:1,ce1:1,ce2:1,cend:1,done:1});const P=p6S();P.on=1;inv.includes("pcrow")||inv.push("pcrow");got.add("pcrow");if(!hasGun&&!P.dis){hasGun=!0;ammo=0;}if(!P.dis)inv.includes("blaster")||inv.push("blaster");};}

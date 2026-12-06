@@ -53,7 +53,7 @@ function p6BrainBack(){const T=P6BR.t,g=C2_FLOOR,pu=Math.min(1,Math.exp(-(T%110)
   {const x=160;ctx.drawImage(p6SprEeg(),0,0,112,96,x-28,g-48,56,48);glow(x-6,g-30,24,"64,255,144",0.25);}
   {const x=300,s=1+0.04*pu;ctx.save();ctx.translate(x,g-4);ctx.scale(s,s);ctx.drawImage(p6SprBrain(),0,0,130,150,-33,-76,66,76);ctx.restore();glow(x,g-40,50,"255,100,170",0.22+0.18*pu);if(!p6S().sample){ctx.strokeStyle="rgba(255,150,200,.6)";ctx.lineWidth=1;for(let q=0;q<6;q++){ctx.beginPath();ctx.moveTo(x-20+q*8,g-20);ctx.quadraticCurveTo(x-20+q*8+Math.sin(T/30+q)*4,g-10,x-26+q*10,g);ctx.stroke();}}}
   for(const s of P6BR.sp){ctx.globalAlpha=Math.max(0,s.a);fill(s.c,s.x,s.y,0.8,0.8);}ctx.globalAlpha=1;
-  const e=c10Env(player.x,player.y-14);De.brain=Object.assign(De.brain||{},{c:"90,50,70",l:"255,150,190",a:0.18+e.a*0.2,dk:0.48});}
+  const e=c10Env(player.x,player.y-14);De.brain=Object.assign(De.brain||{},{c:"90,50,70",l:"255,150,190",a:0.07+e.a*0.08,dk:0.48});}
 function p6BrainTint(){const T=P6BR.t,pu=Math.min(1,Math.exp(-(T%110)/8));ctx.save();ctx.setTransform(ctx.canvas.width/192,0,0,ctx.canvas.height/108,0,0);
   const L=[{x:300,y:60,r:90,i:0.55+0.3*pu,c:"255,100,170"},{x:160,y:60,r:50,i:0.45,c:"64,255,144"},{x:24,y:60,r:30,i:0.3,c:"90,255,140"},{x:player.x,y:C2_FLOOR-20,r:26,i:0.25,c:"230,220,255"}];
   ctx.drawImage(c10LM(L,0.5,"20,4,14"),0,0,192,108);for(const l of L){const x=l.x-camX;if(x<-l.r||x>192+l.r)continue;glow(x,l.y,l.r*0.55,l.c,0.12*l.i);}

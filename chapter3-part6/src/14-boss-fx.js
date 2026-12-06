@@ -69,7 +69,7 @@ function p6ZFxStep(){const B=P6Z.B;if(!B)return;const g=C2_FLOOR,T=P6Z.t,f=B.fac
 /* damage numbers, and a hit-stop on the heavy ones */
 {const _h=p6BossHit;p6BossHit=function(t,dmg,opts){const b=t.hp;_h.apply(this,arguments);const d=b-t.hp;if(d>0.04&&!(opts&&opts.dot)){P6Z.dn.push({x:t.x+t.face*(24+Math.random()*26),y:C2_FLOOR-52-Math.random()*16,v:d,t:0});if(d>=2.2)P6Z.hs=Math.max(P6Z.hs||0,3);}};}
 /* the camera keeps Acidhorn and the player in the shot */
-{const _c=tnCamX;tnCamX=function(){const v=_c();if(room!=="boss"||!P6Z.B||C3.cut||(TC&&TC.cx!=null))return v;const B=P6Z.B;let c;if(B.st==="dead"||B.st==="trans")c=B.x-96;else{c=player.x*0.45+B.x*0.55-B.face*16-96;c=Math.max(player.x-160,Math.min(player.x-34,c));}return c3Clamp(c,0,P6_ZW-192);};}
+{const _c=tnCamX;tnCamX=function(){const v=_c();if(room!=="boss"||!P6Z.B||C3.cut||(TC&&TC.cx!=null))return v;const B=P6Z.B;let c;if(B.st==="dead"||B.st==="trans")c=B.x-96;else{c=player.x*0.45+B.x*0.55-B.face*16-96;c=Math.max(player.x-150,Math.min(player.x-50,c));}return c3Clamp(c,0,P6_ZW-192);};}
 /* ---------------- drawing the beast ---------------- */
 function p6ZBezPt(a,b,c,d,u){const v=1-u;return[v*v*v*a[0]+3*v*v*u*b[0]+3*v*u*u*c[0]+u*u*u*d[0],v*v*v*a[1]+3*v*v*u*b[1]+3*v*u*u*c[1]+u*u*u*d[1]];}
 function p6ZDrawRhino(B){const g=C2_FLOOR,f=B.face,P=B.pz||(B.pz=p6ZPose0()),form=B.phase>=3?3:B.phase>=2?2:1,T=P6Z.t;
@@ -134,15 +134,15 @@ function p6ZBack(){const g=C2_FLOOR,T=P6Z.t,B=P6Z.B;
   /* circles where the Evolved will rise */
   for(const c of P6Z.cr){const u=c.t/90;ctx.save();ctx.globalAlpha=Math.min(1,u*6)*(1-u);ctx.strokeStyle="#9aff40";ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(c.x,g-0.6,6+u*18,1.6+u*3,0,0,7);ctx.stroke();ctx.beginPath();ctx.ellipse(c.x,g-0.6,3+u*8,0.9+u*1.4,0,0,7);ctx.stroke();glow(c.x,g-3,16+u*14,"140,255,60",0.35*(1-u));ctx.restore();}
   /* the boss, then the platforms in front of him */
+  p6ZPlatforms();
   if(B)p6ZDrawRhino(B);
   for(const s of P6Z.sp){ctx.globalAlpha=0.5*(1-s.t/12);fill("#e8e0d0",s.x,s.y,s.l,0.5);ctx.globalAlpha=1;}
-  p6ZPlatforms();
   for(const m of P6Z.mark){if(m.drop){const a=0.3+0.5*(m.t/50);ctx.globalAlpha=Math.min(1,a);fill("#9aff40",m.x-4,g-0.5,8,1);fill("#9aff40",m.x-0.4,0,0.8,g);ctx.globalAlpha=1;if(m.t>30){ctx.fillStyle="rgba(150,255,70,.7)";ctx.fillRect(m.x-1.4,0,2.8,5+Math.random()*3);glow(m.x,4,12,"140,255,60",0.4);}}else{const a=0.35+0.3*Math.sin(P6Z.t/3);ctx.globalAlpha=a;const x0=Math.min(m.x0,m.x1),w=Math.abs(m.x1-m.x0);fill("#ff3a2a",x0,g-0.6,w,1.4);for(let k=0;k<w;k+=10)fill("#ff6a4a",x0+k,g-3,2,3);fill("#ff3a2a",m.x1-1,g-6,2,6);ctx.globalAlpha=1;}}
   for(const w of P6Z.wave){const vx=w.v>0?1:-1;ctx.fillStyle="#d8c8a0";ctx.fillRect(w.x-3,g-7,6,7);ctx.fillStyle="#9a8a70";ctx.fillRect(w.x-3,g-7,6,1.2);ctx.fillStyle="rgba(255,235,190,.35)";ctx.fillRect(w.x-vx*8-3,g-4,6,4);glow(w.x,g-3,12,"255,220,150",0.35);}
   for(const m of P6W.tg){if(m.kind!=="minion"||m.hp<=0)continue;p6Mut({x:m.x,look:m.look,f:m.f,lane:0,ph:m.ph,s:0.95,idle:0});if(m.flash>0)glow(m.x,g-14,10,"255,255,255",0.4);const bw=12;fill("rgba(0,0,0,.6)",m.x-bw/2,g-34,bw,1.6);fill("#6aff7a",m.x-bw/2,g-34,bw*m.hp/m.max,1.6);}
   for(const a of P6Z.acid){ctx.drawImage(p6SprAcid(),0,0,14,14,a.x-3.5,a.y-3.5,7,7);ctx.globalAlpha=0.4;ctx.drawImage(p6SprAcid(),0,0,14,14,a.x-a.vx*2-2.5,a.y-a.vy*2-2.5,5,5);ctx.globalAlpha=1;}
   for(const r2 of P6Z.rg){const u=r2.t/r2.life;ctx.save();ctx.globalAlpha=(1-u)*0.9;ctx.strokeStyle=r2.col;ctx.lineWidth=r2.w*(1-u*0.6);ctx.beginPath();ctx.ellipse(r2.x,r2.y,r2.r1*u,Math.max(1,r2.r1*u*0.3),0,0,7);ctx.stroke();ctx.restore();}
-  const e=c10Env(player.x,player.y-14);De.boss=Object.assign(De.boss||{},{c:"40,70,50",l:"150,255,120",a:0.14+e.a*0.2,dk:0.5});}
+  const e=c10Env(player.x,player.y-14);De.boss=Object.assign(De.boss||{},{c:"40,70,50",l:"150,255,120",a:0.05+e.a*0.08,dk:0.5});}
 /* platforms, their supports, the tarp and the cord, the venom cells: unchanged behaviour, in the new place */
 function p6ZPlatforms(){const g=C2_FLOOR,T=P6Z.t;
   for(const p of P6Z.pl){if(p.x+p.w<camX||p.x-p.w>camX+192)continue;const ph=g-p.y;
@@ -168,12 +168,12 @@ function p6ZTint(){const B=P6Z.B;ctx.save();ctx.setTransform(ctx.canvas.width/19
   const vg=C3.cache.p6zv||(C3.cache.p6zv=(()=>{const q=ctx.createRadialGradient(96,54,34,96,54,118);q.addColorStop(0,"rgba(0,0,0,0)");q.addColorStop(1,"rgba(2,10,6,.6)");return q;})());ctx.fillStyle=vg;ctx.fillRect(0,0,192,108);
   if(hurtFlash>0){ctx.fillStyle="rgba(255,30,30,"+0.25*hurtFlash/14+")";ctx.fillRect(0,0,192,108);}
   if(B&&B.st!=="intro"){/* the boss bar: three chunks, 50 / 75 / 100, with a trailing ghost of recent damage */
-    const x=28,y=5,w=136,tot=225,hh=5;fill("rgba(0,0,0,.7)",x-3,y-3,w+6,hh+13);fill("#c8c0a0",x-3,y-3,w+6,0.6);fill("#c8c0a0",x-3,y+hh+9.4,w+6,0.6);
+    const x=40,y=96,w=112,tot=225,hh=3;fill("rgba(0,0,0,.55)",x-3,y-3,w+6,hh+13);fill("#c8c0a0",x-3,y-3,w+6,0.6);fill("#c8c0a0",x-3,y+hh+9.4,w+6,0.6);
     let ax=x;for(let i=0;i<3;i++){const sw=w*P6_BH[i]/tot,ph=i+1,col=ph===1?"#e8c070":ph===2?"#9aff40":"#ff4a3a";fill("#1a0a0a",ax,y,sw-1,hh);
       if(B.phase===ph){fill("#fff0d0",ax,y,(sw-1)*Math.min(1,B.ghost/B.max),hh);fill(col,ax,y,(sw-1)*(B.hp/B.max),hh);fill("rgba(255,255,255,.35)",ax,y,(sw-1)*(B.hp/B.max),1);}else if(B.phase<ph){fill(col,ax,y,sw-1,hh);fill("rgba(0,0,0,.35)",ax,y,sw-1,hh);}else{fill("#3a1a1a",ax,y,sw-1,hh);}
       fill("#000",ax+sw-1,y-1,1,hh+2);ax+=sw;}
     text("ACIDHORN",x,y+hh+6.4,"#ffd8b8",'3.6px "Press Start 2P",monospace');for(let i=0;i<3;i++)fill(i<B.phase?(i===0?"#e8c070":i===1?"#9aff40":"#ff4a3a"):"#3a2a2a",x+w-14+i*5,y+hh+3.4,3.4,3.4);}
-  if(p6S().chute)text("PARACHUTE",150,100,"#8aff9a",'3px "Press Start 2P",monospace');
+  if(p6S().chute)text("PARACHUTE",157,92,"#8aff9a",'3px "Press Start 2P",monospace');
   ctx.restore();}
 /* ---------------- the opening: the camera sweeps the hall, then he wakes ---------------- */
 function p6CutBoss(c){const t=c.t,B=P6Z.B;P6Z.t++;if(B){B.t=t;B.face=-1;B.gait+=0.02;p6ZFxStep();}
