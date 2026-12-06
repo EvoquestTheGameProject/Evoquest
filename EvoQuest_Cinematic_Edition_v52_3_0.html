@@ -8240,7 +8240,7 @@ function p6Echo(d){/* the reply comes back later the farther away the wall is */
 {const _a=c7Pre;c7Pre=function(){if(p6Is()&&P6.hide){player.vx=0;player.walk=0;jumpBuf=0;}return _a();};}
 {const _a=window.__evoRoom;window.__evoRoom=()=>{if((p6Is()||room==="crt")&&C3&&!C3.dreamOn)return room==="slab"?"lab":room==="dark"?"p6_dark":room==="dome"?"p6_dome":"p6_street";return _a();};}
 /* the player vanishes while hiding: wrap the sprite painter, nothing else changes */
-{const _M=Ma;Ma=function(t,a,e,o,r,n){if(e===playerLook&&Math.abs(t-player.x)<0.6&&p6Is()){if(P6.hide)return;if(room==='dark'){const ga=ctx.globalAlpha;ctx.globalAlpha=ga*0.3;try{return _M.apply(this,arguments);}finally{ctx.globalAlpha=ga;}}}return _M.apply(this,arguments);};}
+{const _M=Ma;Ma=function(t,a,e,o,r,n){if(e===playerLook&&typeof player!=="undefined"&&player&&Math.abs(t-player.x)<0.6&&p6Is()){if(P6.hide)return;if(room==='dark'){const ga=ctx.globalAlpha;ctx.globalAlpha=ga*0.3;try{return _M.apply(this,arguments);}finally{ctx.globalAlpha=ga;}}}return _M.apply(this,arguments);};}
 /* ---------------- retry: back to the last checkpoint of the new part ---------------- */
 {const _r=c5Retry;c5Retry=function(){if(!p6Is())return _r();const S=p6S();qs("#gd").hidden=!0;dead=!1;hp=5;invuln=60;player.kb=0;shots=[];won=0;fadeNow=1;fadeTo=0;C3.task=null;C3.busy=0;C3.cut=null;tnBars(0);P6.hide=0;P6.al=0;P6.noise=0;
   enterRoom(room,"R");p6Respawn();updateBag();updateHud();updateGuide();return!0;};}
