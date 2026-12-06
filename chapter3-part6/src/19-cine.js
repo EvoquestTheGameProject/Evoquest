@@ -20,6 +20,7 @@ Object.assign(C11_GRADE,{
   m10_city:{tint:["#0a1430","#ffb070"],leak:"255,170,100",lx:0.85,ly:0.15,bloom:1.15},
   m10_road:{tint:["#1a1a2a","#ffd8a0"],leak:"255,200,140",lx:0.2,ly:0.1,bloom:1.05},
   m10_sea:{tint:["#0a2a3a","#bfefff"],leak:"170,230,255",lx:0.5,ly:0.0,bloom:1.15}});
+for(const k in C11_GRADE)C11_GRADE[k].bloom*=0.5;/* calmer bloom: the cutscenes were too bright */
 /* read the frame: a 6x6 shrink gives the average colour, the most saturated cell gives the accent */
 function c19Read(cv){if(!C19.sm){C19.sm=document.createElement("canvas");C19.sm.width=C19.sm.height=6;}const s=C19.sm.getContext("2d",{willReadFrequently:!0});
   s.imageSmoothingEnabled=!0;s.clearRect(0,0,6,6);s.drawImage(cv,0,0,6,6);const d=s.getImageData(0,0,6,6).data;let r=0,g=0,b=0,best=-1,acc=null;
@@ -72,17 +73,17 @@ function c19Finish(g,cv,t,open,o){o=o||{};const W=cv.width,H=cv.height,u=W/192;i
     const s=g.createLinearGradient(x0,0,x0+sl,H);s.addColorStop(0,"rgba(255,246,220,"+a+")");s.addColorStop(0.7,c19Rgb([(A[0]+255)/2,(A[1]+255)/2,(A[2]+255)/2],a*0.35));s.addColorStop(1,"rgba(0,0,0,0)");
     g.fillStyle=s;g.beginPath();g.moveTo(x0,0);g.lineTo(x0+w0,0);g.lineTo(x0+w0*2.4+sl,H);g.lineTo(x0+sl,H);g.closePath();g.fill();}
   /* depth: haze in the accent colour high up, the foreground sinking into shadow */
-  g.globalCompositeOperation="screen";let hz=g.createLinearGradient(0,0,0,H*0.6);hz.addColorStop(0,c19Rgb(A,0.10));hz.addColorStop(1,c19Rgb(A,0));g.fillStyle=hz;g.fillRect(0,0,W,H*0.6);
+  g.globalCompositeOperation="screen";let hz=g.createLinearGradient(0,0,0,H*0.6);hz.addColorStop(0,c19Rgb(A,0.04));hz.addColorStop(1,c19Rgb(A,0));g.fillStyle=hz;g.fillRect(0,0,W,H*0.6);
   g.globalCompositeOperation="multiply";hz=g.createLinearGradient(0,H*0.72,0,H);hz.addColorStop(0,"rgba(255,255,255,1)");hz.addColorStop(1,"rgba(120,120,150,1)");g.fillStyle=hz;g.fillRect(0,H*0.72,W,H*0.28);
   /* the light spills: surfaces near the scene's light pick up its colour */
-  if(C19.lx!=null&&C19.lw>0.05){const px=C19.lx*W/96,py=C19.ly*H/54,R=W*0.55,lp=g.createRadialGradient(px,py,0,px,py,R);lp.addColorStop(0,c19Rgb(A,0.5*Math.min(1,C19.lw*1.5)));lp.addColorStop(1,c19Rgb(A,0));
-    g.globalCompositeOperation="soft-light";g.fillStyle=lp;g.fillRect(0,0,W,H);g.globalCompositeOperation="screen";g.globalAlpha=0.35;g.fillRect(0,0,W,H);g.globalAlpha=1;}
+  if(C19.lx!=null&&C19.lw>0.05){const px=C19.lx*W/96,py=C19.ly*H/54,R=W*0.55,lp=g.createRadialGradient(px,py,0,px,py,R);lp.addColorStop(0,c19Rgb(A,0.3*Math.min(1,C19.lw*1.5)));lp.addColorStop(1,c19Rgb(A,0));
+    g.globalCompositeOperation="soft-light";g.fillStyle=lp;g.fillRect(0,0,W,H);g.globalCompositeOperation="screen";g.globalAlpha=0.12;g.fillRect(0,0,W,H);g.globalAlpha=1;}
   /* volumetric rays from the scene's own lights */
-  c19Rays(g,cv,0.55);
+  c19Rays(g,cv,0.28);
   /* the anamorphic flare: squeeze the bright-pass sideways, stretch it back, tint it cool */
   if(C11.S){if(!C19.st){C19.st=document.createElement("canvas");C19.st.width=12;C19.st.height=54;}const st=C19.st,sg=st.getContext("2d");sg.globalCompositeOperation="source-over";sg.imageSmoothingEnabled=!0;sg.clearRect(0,0,12,54);sg.drawImage(C11.S,0,0,12,54);
     sg.globalCompositeOperation="multiply";sg.fillStyle="#8ab8ff";sg.fillRect(0,0,12,54);
-    g.globalCompositeOperation="lighter";g.globalAlpha=0.5;g.imageSmoothingEnabled=!0;g.drawImage(st,0,0,12,54,-W*0.1,0,W*1.2,H);g.globalAlpha=1;}
+    g.globalCompositeOperation="lighter";g.globalAlpha=0.22;g.imageSmoothingEnabled=!0;g.drawImage(st,0,0,12,54,-W*0.1,0,W*1.2,H);g.globalAlpha=1;}
   /* motes at three depths: far ones small and slow, near ones big, soft and quick */
   g.globalCompositeOperation="screen";g.imageSmoothingEnabled=!1;
   g.globalCompositeOperation="lighter";
@@ -92,8 +93,10 @@ function c19Finish(g,cv,t,open,o){o=o||{};const W=cv.width,H=cv.height,u=W/192;i
   /* a deep oval vignette */
   if(!C19.vg||C19.vgW!==W){C19.vgW=W;const v=g.createRadialGradient(W/2,H*0.47,H*0.3,W/2,H*0.47,W*0.6);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(0.65,"rgba(0,0,0,.18)");v.addColorStop(1,"rgba(0,0,0,.62)");C19.vg=v;}
   g.globalCompositeOperation="source-over";g.globalAlpha=1;g.fillStyle=C19.vg;g.fillRect(0,0,W,H);
+  /* dimmer, moodier: pull the whole frame down like a cinema, keeping the colour */
+  g.globalCompositeOperation="multiply";g.globalAlpha=1;g.fillStyle="rgb(188,190,204)";g.fillRect(0,0,W,H);
   /* breathing exposure and the iris */
-  g.globalCompositeOperation="source-over";const br=0.03+0.02*Math.sin(t/2100);g.fillStyle="rgba(0,0,0,"+br+")";g.fillRect(0,0,W,H);
+  g.globalCompositeOperation="source-over";const br=0.16+0.02*Math.sin(t/2100);g.fillStyle="rgba(0,0,0,"+br+")";g.fillRect(0,0,W,H);
   if(open<1){const R=Math.hypot(W,H)*0.55*Math.max(0.001,open),ir=g.createRadialGradient(W/2,H*0.46,R*0.82,W/2,H*0.46,R);ir.addColorStop(0,"rgba(0,0,0,0)");ir.addColorStop(1,"rgba(0,0,0,1)");
     g.fillStyle=ir;g.fillRect(0,0,W,H);}
   g.restore();}
@@ -131,3 +134,7 @@ function c19CapWatch(){const el=document.getElementById("tnCap");if(!el)return;c
   "#card.on{animation:c19card 2.4s ease both}@keyframes c19card{0%{transform:scale(1.06);filter:blur(3px)}35%{filter:none}100%{transform:scale(1)}}"+
   "@media (prefers-reduced-motion:reduce){#tnCap.c19in,#dlg,#card.on{animation:none!important}}";document.head.appendChild(st);})();
 GM.c3.c19=()=>({acc:C19.acc.map((v)=>v|0),lum:+C19.lum.toFixed(2),n:C19.n,grades:Object.keys(C11_GRADE).length});
+
+/* the warning screen: advice for the best experience */
+(()=>{const w=document.getElementById("bootWarn");if(!w||w.querySelector(".c20"))return;const b=document.getElementById("bootOk"),add=(t)=>{const p=document.createElement("p");p.className="c20";p.textContent=t;w.insertBefore(p,b);};
+  add("For the best experience, dim the lights in your room.");add("Wear headphones or headsets for the full sound.");})();
