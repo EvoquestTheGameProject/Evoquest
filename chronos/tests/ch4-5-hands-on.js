@@ -172,6 +172,7 @@ async function grabber(b) {
   ok(await p.E(it + ".label()") === "THE PUMP INTAKE (JAMMED)", "the intake is jammed");
   await p.E(it + ".use()"); await p.waitForTimeout(200);
   ok(await p.E("!crHas('4.intake')&&!!window.__evoHO.HO.card"), "without a grabber it explains and floats a card");
+  ok(await p.E("CR_R.hbUnder.props.find(q=>q.id==='toolbox').x<HB_UP_LAND-6-14"), "the toolbox is on the near side of the flood wall: reachable before the pump is cleared");
   await p.E("CR_R.hbUnder.props.find(q=>q.id==='toolbox').use()"); await p.waitForTimeout(200);
   ok(await p.E("fkS().m.scrap>=2&&fkS().m.wire>=1"), "the toolbox gives grabber parts");
   await build(p, "grab");

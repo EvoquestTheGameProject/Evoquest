@@ -20509,9 +20509,9 @@ const HK_TR_X = 420, PL_X = 636;
   const d = CR_R.hbUnder, p = d.props.find((q) => q.id === "intake"), _u = p.use, _l = p.label;
   p.label = () => (hoOn() && !crHas("4.intake") ? (inv.includes("crgrab") ? "REACH INTO THE PUMP INTAKE" : "THE PUMP INTAKE (JAMMED)") : typeof _l === "function" ? _l() : _l);
   p.use = function () { if (!hoOn() || crHas("4.intake")) return _u.apply(this, arguments);
-    if (!inv.includes("crgrab")) { $sx("locked"); hoCard(HB_UP_INTAKE, C2_FLOOR - 24, "THE PUMP INTAKE", "Rubbish is jammed a metre down the pipe: too deep for your arm. You need something long that grips.", 7000); toast("A metre of rubbish is jammed down the pipe. Your arm won't reach: <b>build a grabber</b> at the workbench (CRAFT). The toolbox on the landing has parts.", 4200); return; }
+    if (!inv.includes("crgrab")) { $sx("locked"); hoCard(HB_UP_INTAKE, C2_FLOOR - 24, "THE PUMP INTAKE", "Rubbish is jammed a metre down the pipe: too deep for your arm. You need something long that grips.", 7000); toast("A metre of rubbish is jammed down the pipe. Your arm won't reach: <b>build a grabber</b> at the workbench (CRAFT). The toolbox by the pump has parts.", 4200); return; }
     crAct(50, "REACHING DOWN THE PIPE", () => { hbUpN().intake = 3; $sx("crate"); crDo("4.intake"); toast("<b>INTAKE CLEAR.</b> The grabber's long reach pulled the whole clump out at once. Water swirls into the grate now.", 3200); }, "swing"); };
-  hoHeap("hbUnder", "toolbox", HB_UP_LAND + 30, "OPEN THE FLOATING TOOLBOX", () => !inv.includes("crgrab") && !crHas("4.intake"), FK_REC.grab.need, "FLOATING TOOLBOX", "A long rod, twisted wire, a spring. Tongs are levers with a long reach: you stay out of the hole and the fingers do the work.", "Enough for a grabber.");
+  hoHeap("hbUnder", "toolbox", 96, "OPEN THE FLOATING TOOLBOX", () => !inv.includes("crgrab") && !crHas("4.intake"), FK_REC.grab.need, "FLOATING TOOLBOX", "A long rod, twisted wire, a spring. Tongs are levers with a long reach: you stay out of the hole and the fingers do the work.", "Enough for a grabber.");
 }
 
 /* ---------------- 6. the winch house: bolt cutters are built, not taken ---------------- */
