@@ -19532,7 +19532,7 @@ function fkPickStep() {
     if (Math.abs(player.x - p.x) < 7 && Math.abs(player.y - p.y) < 10 && !CR.hide) {
       S.got[p.key] = 1; S.m[p.k] = (S.m[p.k] || 0) + 1; $sx("pickup"); p6Tone(880, 0.05, "triangle", 0.03, 1320);
       FK.fx.push({ x: p.x, y: p.y - 8, t: 0, s: "+1 " + FK_MAT[p.k].n });
-      if (!S.tip[p.k]) { S.tip[p.k] = 1; toast("<b>" + FK_MAT[p.k].n + ".</b> " + FK_MAT[p.k].tip + " <span style='color:#9fe0ff'>Press C (or CRAFT) to build with it.</span>", 4600); }
+      if (!S.tip[p.k]) { S.tip[p.k] = 1; if (!window.__evoBM) toast("<b>" + FK_MAT[p.k].n + ".</b> " + FK_MAT[p.k].tip + " <span style='color:#9fe0ff'>Press C (or CRAFT) to build with it.</span>", 4600); }
       try { c2Save(room); } catch (e) {}
       fkBtns();
     }
@@ -20747,6 +20747,68 @@ function hwDraw(g) {
   const d = CR_R.syRim, _bk = d.back;
   d.back = function () { const r = _bk ? _bk.apply(this, arguments) : undefined; if (hoOn() && !crHas("5.hatch") && syN().plat) { try { const g = C2_FLOOR, hx = SY_RM_HATCH; fill("rgba(150,70,25,.75)", hx - 6, g + 4.4, 3, 1); fill("rgba(150,70,25,.75)", hx + 2, g + 5, 4, 1); } catch (e) {} } return r; };
 }
+
+/* ---------------- 10. the materials are real bag items, with the full item card ----------------
+   Scrap, wire, cloth, cells and antiseptic used to live only in the workbench's count. Now each one sits in the BAG with its
+   quantity ("SCRAP STEEL x3") and opens the same card as every other item: what it is, the science, real-world use, how to
+   use it, safety and a fact. The first time you pick a kind up, the GOT card pops, like a new tool. The bag follows the
+   workbench count by itself (a 4 per second check), so every way of gaining or spending materials is covered. */
+const BM = {
+  scrap: { w: "HEAPS, CRATES AND RUBBLE", why: "Bent steel from railings, shelves and machinery. A magnet picks it up.",
+    what: "Bent and broken pieces of steel from old railings, shelving and machinery.",
+    sci: "Steel is iron with a little carbon in it. Its atoms sit in rows that can slide a tiny bit, so steel springs back when bent gently and carries a heavy load. A magnet pulls it because iron is magnetic.",
+    real: "Old cars, cans and girders are melted down and rolled into new beams. Recycling steel uses far less energy than making it from ore.",
+    how: "Search heaps and crates to find it. Spend it at the workbench (CRAFT, or press C) to build a hook, grabber, lever bar, bolt cutters or a lure.",
+    safe: "Scrap edges are sharp and rusty. Wear gloves, and clean any cut well.",
+    fact: "Steel is one of the most recycled materials on Earth." },
+  wire: { w: "TROLLEYS, TOOLBOXES AND BROKEN MACHINES", why: "Copper wire with a plastic skin. Carries current and bends without snapping.",
+    what: "A coil of copper wire with a plastic skin.",
+    sci: "In copper, some electrons are free to wander, so a push (voltage) sets them flowing as a current. Copper is soft enough to bend into loops without snapping. The plastic sleeve stops the current taking shortcuts.",
+    real: "Almost every cable in a house, car and phone is copper. Power lines use aluminium because it is lighter.",
+    how: "Spend it at the workbench: wire makes eyes, loops and coils. In a circuit it carries current between the parts.",
+    safe: "Never touch bare wire that might be connected to mains power. A shorted wire gets hot fast.",
+    fact: "The finest copper wire in coils can be thinner than a human hair." },
+  cloth: { w: "CLINIC SHELVES AND LOCKERS", why: "Clean cotton cloth. Soaks up liquid and helps blood clot.",
+    what: "Clean cotton cloth, folded flat.",
+    sci: "Cotton fibres are tiny hollow tubes. They soak up liquid by capillary action, the same pull that lifts water up a thin straw. Pressed on a wound, the fibres give the blood something to clot against.",
+    real: "Bandages, dressings and towels in clinics and first-aid kits are made of cotton.",
+    how: "Spend two at the workbench with antiseptic to make a field dressing.",
+    safe: "Only a clean cloth goes on a wound. A dirty one can carry germs in.",
+    fact: "Capillary action is also how trees lift water from roots to leaves." },
+  cell: { w: "TORCHES, REMOTES AND BATTERY BOXES", why: "A sealed battery cell. Pushes a current when a circuit is closed.",
+    what: "A battery cell: a sealed can with two metal ends.",
+    sci: "Two different metals in a chemical paste want to swap electrons. The cell makes them go round an outside circuit instead, and that flow is a current. When the chemicals are used up the cell goes flat.",
+    real: "Phones, torches, remote controls and electric cars all run on cells.",
+    how: "Spend it at the workbench in gadgets that need a current, like the buzzer lure and the flash pop.",
+    safe: "Never join a cell's two ends with a wire: it heats up fast. Don't puncture or burn cells.",
+    fact: "The first battery, in 1800, was a stack of metal discs separated by wet cloth." },
+  chem: { w: "MED BAY CABINETS", why: "Alcohol-based antiseptic. Kills germs on contact.",
+    what: "A small bottle of alcohol-based antiseptic.",
+    sci: "Alcohol breaks the oily outer layer of many germs and strips the proteins inside them, so they die before they can multiply. It dries fast, which is why it feels cold.",
+    real: "Used to clean skin before injections, and in hand gels.",
+    how: "Spend one at the workbench with two cloths to make a field dressing.",
+    safe: "Flammable: keep it away from flames. Don't swallow it.",
+    fact: "Evaporating alcohol takes heat from your skin, which is why it feels cold." }
+};
+const BM_ID = (k) => "crm_" + k;
+for (const k of FK_KINDS) { const B = BM[k], nm = FK_MAT[k].n[0] + FK_MAT[k].n.slice(1).toLowerCase();
+  crItem(BM_ID(k), { n: nm, where: B.w, why: B.why, info: FK_MAT[k].tip }, { what: B.what, sci: B.sci, real: B.real, how: B.how, safe: B.safe, fact: B.fact });
+  Object.defineProperty(items[BM_ID(k)], "n", { get: () => nm + " x" + (hoMat(k) || 0), configurable: true, enumerable: true }); }
+function hoMat(k) { try { return (fkS().m[k] || 0); } catch (e) { return 0; } }
+{ const _ic = crIcon; crIcon = function (k) { const q = /^crm_(\w+)$/.exec(k); if (!q || !FK_ART[q[1]]) return _ic.apply(this, arguments);
+  return p6Sprite("ic_" + k, 24, 24, (t) => { p6Box(t, 1, 1, 22, 22, [[8, 12, 22], [8, 12, 22]], { bev: 0, nz: 0 });
+    FK_ART[q[1]].forEach((row, y) => { for (let x = 0; x < 10; x++) { const ch = row[x]; if (ch !== "." && FK_PAL[ch]) { const c = ewHex(FK_PAL[ch]); for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) t.px(2 + x * 2 + dx, 4 + y * 2 + dy, c); } } }); }); }; }
+function hoBagSync() {
+  if (!hoOn()) return; let S; try { S = fkS(); } catch (e) { return; } S.cd = S.cd || {}; let ch = 0;
+  for (const k of FK_KINDS) { const id = BM_ID(k), have = (S.m[k] || 0) > 0, inBag = inv.includes(id);
+    if (have && !inBag) { inv.push(id); got.add(id); ch = 1;
+      if (!S.cd[k] && !(window.__evoP6Test && !window.__evoCards)) { if (modal) { inv.pop(); ch = ch; continue; } S.cd[k] = 1; $sx("pickup"); setTimeout(() => { if (!modal) ia(id); }, 250); }
+      else S.cd[k] = 1; }
+    else if (!have && inBag) { inv.splice(inv.indexOf(id), 1); ch = 1; } }
+  if (ch) updateBag(); else { const b = document.querySelector("#bagB"); if (b && !modal) { const n = "BAG " + inv.length; if (b.lastChild && b.lastChild.nodeType === 3 && b.lastChild.nodeValue !== n) b.lastChild.nodeValue = n; } }
+}
+setInterval(() => { try { hoBagSync(); } catch (e) {} }, 250);
+window.__evoBM = { BM, sync: hoBagSync, id: BM_ID };
 
 /* ---------------- dev jumps ---------------- */
 CR_DEV.push(["c3_rhgap", "CH4: THE ROOFTOP GAP (PLANK IN BAG)", () => crDevGo("hbRoof", HB_RF_GAP[0] - 24, (C) => { hbDevDone(C, "4.gap"); delete C.done["4.gap"]; hbN().ladder = 1; hbN().plank = 0; inv.includes("crplank") || inv.push("crplank"); })]);

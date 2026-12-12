@@ -8,12 +8,12 @@ const HTML = path.resolve(process.argv[2] || path.join(__dirname, "..", "EvoQues
 const SHOTS = process.argv[3] || "";
 let fails = 0;
 const ok = (c, m) => { console.log((c ? "  ok   " : "  FAIL ") + m); if (!c) fails++; };
-async function page(b, arcade = true) {
+async function page(b, arcade = true, cards = false) {
   const p = await (await b.newContext({ viewport: { width: 960, height: 540 } })).newPage();
   p.errs = [];
   p.on("pageerror", (e) => p.errs.push("PE " + e.message));
   p.on("console", (m) => { if (m.type() === "error") p.errs.push("CE " + m.text()); });
-  await p.addInitScript((a) => { window.__evoSkipIntro = 1; window.__evoP6Test = 1; if (a) window.__evoArcade = 1; }, arcade);
+  await p.addInitScript(([a, c]) => { window.__evoSkipIntro = 1; window.__evoP6Test = 1; if (a) window.__evoArcade = 1; if (c) { window.__evoCards = 1; window.__evoFast = 1; } }, [arcade, cards]);
   await p.goto("file://" + HTML); await p.waitForTimeout(1200);
   await p.evaluate(() => window.startGame("Tester", { gd: 0, hs: 2, hc: 2, sk: 5, fc: 0, ey: 0, gl: 0, bs: 0, bc: 2, mo: 0, cl: 3, oc: 9, tc: 3 }));
   await p.waitForTimeout(500);
@@ -207,6 +207,33 @@ async function hatch(b) {
   ok(await p.E("crHas('5.hatch')&&room==='syDock'"), "winding it open finishes the step and goes down into the dock");
   done(p, "hatch"); await p.close();
 }
+async function bagItems(b) {
+  console.log("materials are bag items with the full item card");
+  const p = await page(b, true, true);
+  await p.dev("c3_rhmkt"); await p.waitForTimeout(2500);
+  ok(await p.E("!inv.includes('crm_scrap')&&!inv.includes('crm_wire')"), "nothing in the bag before you collect");
+  await p.E("CR_R.hbMarket.props.find(q=>q.id==='hook').use()");
+  await p.waitForFunction(() => window.__evoP6.eval("inv.includes('crm_scrap')&&inv.includes('crm_wire')"), null, { timeout: 4000 }).catch(() => {});
+  ok(await p.E("inv.includes('crm_scrap')&&inv.includes('crm_wire')"), "scrap steel and copper wire are in the bag");
+  await p.waitForFunction(() => /GOT:/.test((document.querySelector("#gk")||{}).textContent||""), null, { timeout: 4000 }).catch(() => {});
+  const t = await p.textContent("#gk");
+  ok(/GOT:/.test(t) && /Scrap steel x2/.test(t), "the first scrap pops the GOT card with the quantity");
+  for (const h of ["WHAT IT IS", "THE SCIENCE", "REAL-WORLD USE", "HOW TO USE IT", "SAFETY", "DID YOU KNOW"]) ok(t.includes(h), "card has " + h);
+  await p.shot("ho_bag_got_scrap");
+  await p.click("#gkOk"); await p.waitForTimeout(300);
+  await p.click("#bagB"); await p.waitForTimeout(300);
+  ok(/Scrap steel x2/.test(await p.textContent("#bagG")) && /Copper wire x1/.test(await p.textContent("#bagG")), "the bag lists scrap x2 and wire x1");
+  await p.shot("ho_bag_list");
+  await p.click(".bagi[data-id='crm_wire']"); await p.waitForTimeout(300);
+  ok(/THE SCIENCE/.test(await p.textContent("#gk")) && /SAFETY/.test(await p.textContent("#gk")), "tapping an item in the bag opens its card");
+  await p.shot("ho_bag_card_wire");
+  await p.click("#gkOk"); await p.waitForTimeout(200); await p.click("#gkOk").catch(() => {}); await p.waitForTimeout(200);
+  await p.E("modal=0;document.querySelector('#gk').hidden=true");
+  await build(p, "hook");
+  await p.waitForFunction(() => window.__evoP6.eval("!inv.includes('crm_scrap')&&!inv.includes('crm_wire')&&inv.includes('crhook')"), null, { timeout: 4000 }).catch(() => {});
+  ok(await p.E("!inv.includes('crm_scrap')&&!inv.includes('crm_wire')&&inv.includes('crhook')"), "spent materials leave the bag when the hook is built");
+  done(p, "bagItems"); await p.close();
+}
 async function quiet(b) {
   console.log("quiet toasts: only lessons, danger and room intros");
   const p = await page(b);
@@ -248,7 +275,7 @@ async function legacy(b) {
 }
 (async () => {
   const b = await chromium.launch();
-  for (const f of [searches, hook, plank, lamp, fuse, cutters, grabber, hatch, quiet, legacyQuiet, legacy]) { try { await f(b); } catch (e) { ok(false, f.name + " threw: " + e.message); } }
+  for (const f of [searches, bagItems, hook, plank, lamp, fuse, cutters, grabber, hatch, quiet, legacyQuiet, legacy]) { try { await f(b); } catch (e) { ok(false, f.name + " threw: " + e.message); } }
   await b.close();
   console.log(fails ? fails + " FAILED" : "no errors"); process.exit(fails ? 1 : 0);
 })();

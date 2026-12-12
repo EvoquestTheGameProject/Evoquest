@@ -103,7 +103,7 @@ function fkPickStep() {
     if (Math.abs(player.x - p.x) < 7 && Math.abs(player.y - p.y) < 10 && !CR.hide) {
       S.got[p.key] = 1; S.m[p.k] = (S.m[p.k] || 0) + 1; $sx("pickup"); p6Tone(880, 0.05, "triangle", 0.03, 1320);
       FK.fx.push({ x: p.x, y: p.y - 8, t: 0, s: "+1 " + FK_MAT[p.k].n });
-      if (!S.tip[p.k]) { S.tip[p.k] = 1; toast("<b>" + FK_MAT[p.k].n + ".</b> " + FK_MAT[p.k].tip + " <span style='color:#9fe0ff'>Press C (or CRAFT) to build with it.</span>", 4600); }
+      if (!S.tip[p.k]) { S.tip[p.k] = 1; if (!window.__evoBM) toast("<b>" + FK_MAT[p.k].n + ".</b> " + FK_MAT[p.k].tip + " <span style='color:#9fe0ff'>Press C (or CRAFT) to build with it.</span>", 4600); }
       try { c2Save(room); } catch (e) {}
       fkBtns();
     }
