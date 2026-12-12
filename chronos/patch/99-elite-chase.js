@@ -31,7 +31,7 @@ function elFlash(name, x, yFeet, flip, a) { ctx.globalCompositeOperation = "ligh
 /* ---------------- normal patrols: the player's build, a black body, one red visor ---------------- */
 { const _pm = p6Mut;
   p6Mut = function (m) {
-    if (!CHX.foe || arcOff() || !m || !m.id || m.style === "lineman") return _pm.apply(this, arguments);
+    if (!CHX.foe || arcOff() || !m || !m.id || (m.style && m.style !== "zombie")) return _pm.apply(this, arguments); /* seekers, feeders and linemen keep their own look */
     const f = P6W.tg.find((t) => t.id === m.id);
     if (!f || f.kind !== "crfoe" || f.type === "heavy") return _pm.apply(this, arguments);
     if (m.x < camX - 30 || m.x > camX + 222) return;
