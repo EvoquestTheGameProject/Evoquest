@@ -44,14 +44,24 @@ function hoLoop(key, el, draw) { const L = () => { if (el.hidden || !document.bo
 
 /* ---------------- the floating card (the material-tip format, in the world) ---------------- */
 function hoWrap(s, n) { const w = String(s).split(" "), L = []; let c = ""; for (const t of w) { if ((c + " " + t).trim().length > n) { L.push(c); c = t; } else c = (c + " " + t).trim(); } if (c) L.push(c); return L; }
-function hoCard(x, y, title, text, ms) { HO.card = { room, x, y, title, lines: hoWrap(text, 38), t: 0, n: Math.round((ms || 6500) / 16.7) }; }
-function hoCardDraw() {
-  const C = HO.card; if (!C || C.room !== room) return; if (!modal) C.t++; if (C.t > C.n) { HO.card = null; return; }
-  const a = Math.min(1, C.t / 8, (C.n - C.t) / 10), w = 100, h = 9 + C.lines.length * 4.6, x = camX + 54, y = 3;
-  ctx.globalAlpha = a; fill("#000", x - 0.6, y - 0.6, w + 1.2, h + 1.2); fill("#10162c", x, y, w, h); fill("#ffd23a", x, y, w, 0.6); fill("#ffd23a", x, y + h - 0.6, w, 0.6); fill("#ffd23a", x, y, 0.6, h); fill("#ffd23a", x + w - 0.6, y, 0.6, h);
-  text(C.title, x + 3, y + 2.2, "#ffd23a", '2.6px "Press Start 2P",monospace'); C.lines.forEach((l, i) => text(l, x + 3, y + 6.6 + i * 4.6, "#e8eaf4", '2.4px "Press Start 2P",monospace'));
-  ctx.globalAlpha = 1;
+function hoCard(x, y, title, text, ms) { HO.card = { room, x, y, title, text, lines: hoWrap(text, 38), t0: 0, ms: ms || 6500 }; hoCardTick(); }
+/* the card is page text (crisp, same yellow-bordered look as the story toast), not tiny letters scaled up inside the world canvas */
+function hoCardEl() {
+  let el = document.getElementById("hoCard"); if (el) return el;
+  const gt = document.getElementById("gt"); if (!gt || !gt.parentElement) return null;
+  el = document.createElement("div"); el.id = "hoCard";
+  el.style.cssText = "position:absolute;left:57%;top:6%;transform:translateX(-50%);width:min(420px,72vw);box-sizing:border-box;background:#10162cf0;border:2px solid #ffe070;color:#e8eaf4;font:8px/1.8 'Press Start 2P',monospace;padding:8px 10px;border-radius:3px;text-align:left;z-index:4;pointer-events:none;opacity:0;transition:opacity .25s;zoom:var(--hud,1)";
+  const t = document.createElement("div"), b = document.createElement("div"); t.style.cssText = "color:#ffe070;margin-bottom:5px"; el.append(t, b); gt.parentElement.appendChild(el); return el;
 }
+function hoCardTick() {
+  const el = hoCardEl(); if (!el) return; const C = HO.card, now = performance.now();
+  if (C && C.room === room && !modal) { if (!C.t0) C.t0 = now; if (now - C.t0 > C.ms) HO.card = null; }
+  const C2 = HO.card, on = !!(C2 && C2.room === room && !modal && hoOn());
+  if (on && el._c !== C2) { el._c = C2; el.children[0].textContent = C2.title; el.children[1].textContent = C2.text; }
+  el.style.opacity = on ? "1" : "0";
+}
+setInterval(() => { try { hoCardTick(); } catch (e) {} }, 50);
+function hoCardDraw() { /* kept so the room hooks below still work; the card is drawn by hoCardTick */ }
 /* parts heaps: a prop that tops your materials up and floats a card saying what they are good for */
 function hoHeap(room0, id, x, label, show, need, title, tip, parts) {
   crAddProp(room0, { id, x, r: 14, label: () => (hoOn() && show() ? label : null), use: () => {
