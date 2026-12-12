@@ -235,6 +235,21 @@ async function bagItems(b) {
   ok(await p.E("!inv.includes('crm_scrap')&&!inv.includes('crm_wire')&&inv.includes('crhook')"), "spent materials leave the bag when the hook is built");
   done(p, "bagItems"); await p.close();
 }
+async function flood(b) {
+  console.log("the flooded underpass: a shutter holds the water, it lifts when drained");
+  const p = await page(b);
+  await p.dev("c3_rhunder"); await p.E("crGo('hbUnder',100,1)"); await p.waitForTimeout(1200);
+  await p.E("hbUpN().wl=1"); await p.waitForTimeout(1200);
+  ok(await p.E("window.__evoUP.UP_ST.c>0.95"), "flooded: the shutter is down");
+  await p.E("player.x=100;keys.r=1"); await p.waitForTimeout(2200); await p.E("keys.r=0");
+  ok(await p.E("player.x<=144"), "the player is held at the shutter while it is flooded");
+  await p.shot("ho_flood_full");
+  await p.E("hbUpN().wl=0"); await p.waitForTimeout(2500);
+  ok(await p.E("window.__evoUP.UP_ST.c<0.05"), "drained: the shutter lifts into its header");
+  await p.E("player.x=100;keys.r=1"); await p.waitForTimeout(2500); await p.E("keys.r=0");
+  ok(await p.E("player.x>160"), "and the way through is open");
+  done(p, "flood"); await p.close();
+}
 async function quiet(b) {
   console.log("quiet toasts: only lessons, danger and room intros");
   const p = await page(b);
@@ -276,7 +291,7 @@ async function legacy(b) {
 }
 (async () => {
   const b = await chromium.launch();
-  for (const f of [searches, bagItems, hook, plank, lamp, fuse, cutters, grabber, hatch, quiet, legacyQuiet, legacy]) { try { await f(b); } catch (e) { ok(false, f.name + " threw: " + e.message); } }
+  for (const f of [searches, flood, bagItems, hook, plank, lamp, fuse, cutters, grabber, hatch, quiet, legacyQuiet, legacy]) { try { await f(b); } catch (e) { ok(false, f.name + " threw: " + e.message); } }
   await b.close();
   console.log(fails ? fails + " FAILED" : "no errors"); process.exit(fails ? 1 : 0);
 })();
