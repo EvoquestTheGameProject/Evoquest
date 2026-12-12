@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rammer · Head Bop</title>
+<meta name="claude:search" content="An interactive vector animation of Rammer, the helmeted purple tank character from the IDK doodle arena game. Click, tap or press Space to bop his head, build a combo, drag to make him look around, and switch on a beat with sound and a BPM slider. Drawn as hand-inked SVG on notebook paper. Also known as a head bob or headbanger toy.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap">
+<style>
+  :root{--ink:#2A251E;--paper:#FBF8F0;--line:#D9D2BE;--red:#D4503C;--purple:#8550DA;--gold:#F2C230;--hand:'Caveat','Segoe Print','Comic Sans MS',cursive}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    background:
+      linear-gradient(90deg,transparent 0 62px,#e07a6c 62px 64px,transparent 64px),
+      repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px),var(--paper);
+    color:var(--ink);font-family:var(--hand);
+    display:flex;flex-direction:column;align-items:center;
+    min-height:100dvh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+  }
+  header{width:min(960px,100%);padding:14px 18px 0 84px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  h1{margin:0;font:700 clamp(32px,6vw,52px)/1 var(--hand);letter-spacing:.5px}
+  h1 span{color:var(--red)}
+  .stats{display:flex;gap:10px}
+  .stat{min-width:78px;text-align:center;padding:2px 10px 4px;background:var(--paper);border:2px solid var(--ink);border-radius:12px 9px 13px 8px;box-shadow:3px 3px 0 #2a251e33}
+  .stat b{display:block;font:700 30px/1 var(--hand)}
+  .stat i{display:block;font-style:normal;font-size:16px;opacity:.7;line-height:1}
+  .stat.hot b{color:var(--red)}
+  main{flex:1;width:min(960px,100%);display:flex;flex-direction:column;align-items:center;padding:0 12px}
+  #stage{width:min(620px,100%);flex:1;min-height:300px;max-height:68vh;touch-action:manipulation;cursor:pointer;outline:none;user-select:none;-webkit-user-select:none}
+  #stage:focus-visible{outline:3px dashed var(--red);outline-offset:4px;border-radius:12px}
+  .dock{width:min(760px,100%);margin:6px 0 18px;padding:12px 16px 12px 26px;background:var(--paper);border:2px solid var(--ink);border-radius:8px 14px 10px 15px;box-shadow:5px 5px 0 #2a251e33;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center}
+  button{font:700 24px/1 var(--hand);color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:14px 10px 13px 9px;padding:8px 16px;min-height:44px;cursor:pointer;box-shadow:3px 3px 0 #2a251e55;transition:transform .08s,box-shadow .08s,background .15s}
+  button:hover{background:#fff6d6}
+  button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #2a251e55}
+  button:focus-visible,input:focus-visible{outline:3px dashed var(--red);outline-offset:2px}
+  button.big{background:var(--red);color:#fff;font-size:30px;padding:8px 26px;text-shadow:0 2px 0 #2a251e66}
+  button.big:hover{background:#e0604b}
+  button[aria-pressed="true"]{background:#ffe9a8}
+  .bpm{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:700}
+  .bpm output{min-width:2.2em;text-align:right}
+  input[type=range]{width:150px;accent-color:var(--red);height:32px}
+  .beats{display:flex;gap:6px}
+  .beats i{width:14px;height:14px;border:2px solid var(--ink);border-radius:50%;background:var(--paper);transition:transform .08s,background .08s}
+  .beats i.on{background:var(--red);transform:scale(1.35)}
+  .hint{width:100%;text-align:center;font-size:20px;opacity:.75;margin:0}
+  @media (max-width:560px){body{background-position:-20px 0,0 0}header{padding-left:18px}.dock{padding-left:16px}}
+  @media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Rammer <span>Head Bop</span></h1>
+  <div class="stats" aria-live="off">
+    <div class="stat"><b id="sBops">0</b><i>bops</i></div>
+    <div class="stat" id="sComboBox"><b id="sCombo">0</b><i>combo</i></div>
+    <div class="stat"><b id="sBest">0</b><i>best</i></div>
+  </div>
+</header>
+<main>
+  <svg id="stage" viewBox="50 110 510 450" role="img" tabindex="0" aria-label="Rammer, a purple doodle with a football helmet. Click, tap or press Space to bop his head.">
+    <defs>
+      <pattern id="hatchP" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#2A251E" stroke-opacity=".13" stroke-width="2"/>
+      </pattern>
+      <pattern id="hatchP2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#2A251E" stroke-opacity=".09" stroke-width="2"/>
+      </pattern>
+      <filter id="sticker" x="-20%" y="-20%" width="150%" height="150%">
+        <feDropShadow dx="6" dy="5" stdDeviation="0" flood-color="#2A251E" flood-opacity=".2"/>
+      </filter>
+      <clipPath id="domeClip"><path id="domeClipPath" d="M172,352 C170,262 216,212 303,212 C390,212 436,262 434,352 Z"/></clipPath>
+    </defs>
+
+    <g id="world">
+      <!-- paper doodles -->
+      <g id="doodles" stroke="#2A251E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".5">
+        <path d="M48,470 l24,-24 l14,14 l-24,24 z" fill="#F4B6B0"/><path d="M72,446 l7,-7 l14,14 l-7,7"/>
+        <path d="M500,140 l30,0 M500,152 l30,0 M500,164 l22,0"/>
+        <circle cx="516" cy="480" r="18"/><circle cx="516" cy="480" r="9"/>
+      </g>
+
+      <ellipse id="shadow" cx="303" cy="536" rx="116" ry="14" fill="#2A251E" opacity=".16"/>
+
+      <g id="headRoot" filter="url(#sticker)">
+        <g id="head">
+          <!-- face -->
+          <g id="face">
+            <path id="faceShape" d="M184,300 L424,300 L424,484 Q424,512 396,512 L212,512 Q184,512 184,484 Z" fill="#8550DA" stroke="#2A251E" stroke-width="9" stroke-linejoin="round"/>
+            <path d="M184,300 L424,300 L424,484 Q424,512 396,512 L212,512 Q184,512 184,484 Z" fill="url(#hatchP)"/>
+            <path d="M184,300 L424,300 L424,484 Q424,512 396,512 L212,512 Q184,512 184,484 Z" fill="url(#hatchP2)"/>
+            <path d="M200,490 Q204,505 222,506" stroke="#fff" stroke-opacity=".22" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+            <!-- eyes -->
+            <g id="eyes">
+              <g id="eyesOpen" stroke="#2A251E" stroke-width="9" stroke-linecap="round">
+                <g id="eyeL" style="transform-origin:255px 428px"><line x1="255" y1="414" x2="255" y2="440"/></g>
+                <g id="eyeR" style="transform-origin:345px 428px"><line x1="345" y1="414" x2="345" y2="440"/></g>
+              </g>
+              <g id="eyesHappy" stroke="#2A251E" stroke-width="9" stroke-linecap="round" fill="none" display="none">
+                <path d="M238,436 Q255,412 272,436"/><path d="M328,436 Q345,412 362,436"/>
+              </g>
+              <g id="eyesOof" stroke="#2A251E" stroke-width="9" stroke-linecap="round" fill="none" display="none">
+                <path d="M240,412 L268,428 L240,442"/><path d="M360,412 L332,428 L360,442"/>
+              </g>
+            </g>
+            <!-- brows -->
+            <g id="brows" stroke="#2A251E" stroke-width="10" stroke-linecap="round">
+              <line id="browL" x1="217" y1="380" x2="282" y2="401"/>
+              <line id="browR" x1="319" y1="401" x2="384" y2="380"/>
+            </g>
+            <!-- mouth -->
+            <g id="mouth" stroke="#2A251E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+              <path id="mFrown" d="M258,474 Q300,458 346,472" fill="none"/>
+              <path id="mSmile" d="M252,462 Q300,494 350,462" fill="none" display="none"/>
+              <g id="mGrin" display="none">
+                <path d="M250,458 Q300,512 352,458 Z" fill="#2A251E"/>
+                <path d="M274,490 Q300,476 328,490 Q300,502 274,490 Z" fill="#D4503C" stroke="none"/>
+              </g>
+              <ellipse id="mOof" cx="302" cy="474" rx="17" ry="13" fill="#2A251E" display="none"/>
+            </g>
+            <!-- cheeks (shown when hyped) -->
+            <g id="blush" opacity="0" fill="#F4B6B0"><ellipse cx="222" cy="452" rx="15" ry="9"/><ellipse cx="386" cy="452" rx="15" ry="9"/></g>
+          </g>
+
+          <!-- ear guards -->
+          <g id="earL" style="transform-origin:200px 352px">
+            <rect x="160" y="346" width="48" height="90" rx="16" fill="#D4503C" stroke="#2A251E" stroke-width="9" stroke-linejoin="round"/>
+            <rect x="160" y="346" width="48" height="90" rx="16" fill="url(#hatchP)"/><rect x="160" y="346" width="48" height="90" rx="16" fill="url(#hatchP2)"/>
+          </g>
+          <g id="earR" style="transform-origin:406px 352px">
+            <rect x="400" y="346" width="48" height="90" rx="16" fill="#D4503C" stroke="#2A251E" stroke-width="9" stroke-linejoin="round"/>
+            <rect x="400" y="346" width="48" height="90" rx="16" fill="url(#hatchP)"/><rect x="400" y="346" width="48" height="90" rx="16" fill="url(#hatchP2)"/>
+          </g>
+
+          <!-- helmet (rides on the head with its own springy lag) -->
+          <g id="helmet" style="transform-origin:303px 352px">
+            <path d="M172,352 C170,262 216,212 303,212 C390,212 436,262 434,352 Z" fill="#F4F0E4" stroke="#2A251E" stroke-width="9" stroke-linejoin="round"/>
+            <g clip-path="url(#domeClip)">
+              <rect x="170" y="200" width="270" height="160" fill="url(#hatchP)"/>
+              <rect x="258" y="200" width="90" height="160" fill="#D4503C"/>
+              <rect x="258" y="200" width="90" height="160" fill="url(#hatchP)"/><rect x="258" y="200" width="90" height="160" fill="url(#hatchP2)"/>
+              <g id="shine" opacity="0"><path d="M150,230 L215,230 L170,360 L105,360 Z" fill="#fff" opacity=".7" transform="translate(0,0)"/></g>
+            </g>
+            <path d="M172,352 C170,262 216,212 303,212 C390,212 436,262 434,352 Z" fill="none" stroke="#2A251E" stroke-width="9" stroke-linejoin="round"/>
+            <line x1="258" y1="218" x2="258" y2="350" stroke="#2A251E" stroke-width="9" stroke-linecap="round"/>
+            <line x1="348" y1="218" x2="348" y2="350" stroke="#2A251E" stroke-width="9" stroke-linecap="round"/>
+            <line x1="172" y1="352" x2="434" y2="352" stroke="#2A251E" stroke-width="9" stroke-linecap="round"/>
+            <!-- the R -->
+            <path d="M293,270 L293,318 M293,272 Q326,266 324,288 Q322,303 293,301 M306,303 L326,320" stroke="#FBF8F0" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </g>
+
+      <g id="fx"></g>
+    </g>
+  </svg>
+
+  <div class="dock" role="group" aria-label="Controls">
+    <button id="bBop" class="big" type="button">BOP!</button>
+    <button id="bAuto" type="button" aria-pressed="true">Auto beat: on</button>
+    <button id="bSnd" type="button" aria-pressed="false">Sound: off</button>
+    <label class="bpm" for="rBpm">BPM <input id="rBpm" type="range" min="60" max="180" step="2" value="100"><output id="oBpm" for="rBpm">100</output></label>
+    <div class="beats" id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="hint" id="hint">Click or tap Rammer, or press Space. Hover or drag to make him look around. Chain bops to hype him up.</p>
+  </div>
+</main>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const REDUCED=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- spring physics ---------- */
+class Spring{
+  constructor(k,d,x=0){this.k=k;this.d=d;this.x=x;this.v=0;this.t=x}
+  step(dt){const a=-this.k*(this.x-this.t)-this.d*this.v;this.v+=a*dt;this.x+=this.v*dt}
+}
+const sp={
+  sq:new Spring(190,10),      // squash (+) / stretch (-)
+  dy:new Spring(170,10),      // vertical drop of the head
+  dx:new Spring(150,11),      // sideways shove
+  rot:new Spring(120,8),      // head tilt (deg)
+  hRot:new Spring(95,5.5),    // helmet lag tilt
+  hDy:new Spring(110,6),      // helmet pops up
+  eL:new Spring(130,5),       // ear guard swing
+  eR:new Spring(130,5),
+  shake:new Spring(220,9),    // stage shake x
+  shakeY:new Spring(220,9)
+};
+
+/* ---------- state ---------- */
+const st={bops:0,combo:0,best:0,lastBop:-1e9,level:0,happyT:0,oofT:0,blinkT:rnd(1.5,4),blinking:0,
+  gx:0,gy:0,gtx:0,gty:0,tiltT:0,auto:!REDUCED,bpm:100,beat:0,shine:0,hype:0,charge:0};
+let words=["BONK!","BOP!","THUD!","CLONK!","NICE!","R-R-RAM!","DONK!"];
+
+/* ---------- elements ---------- */
+const E={};
+["stage","world","headRoot","head","helmet","earL","earR","eyeL","eyeR","eyesOpen","eyesHappy","eyesOof","browL","browR","mFrown","mSmile","mGrin","mOof","blush","shine","shadow","fx",
+ "sBops","sCombo","sBest","sComboBox","bBop","bAuto","bSnd","rBpm","oBpm","beats","hint"].forEach(k=>E[k]=$(k));
+const dots=[...E.beats.children];
+
+/* ---------- audio (only after the user turns it on) ---------- */
+let ac=null,master=null,soundOn=false,noiseBuf=null;
+function initAudio(){
+  if(ac)return true;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    ac=new AC();master=ac.createGain();master.gain.value=.5;master.connect(ac.destination);
+    noiseBuf=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);
+    const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    return true;
+  }catch(e){ac=null;return false}
+}
+function tone(type,f0,f1,t,dur,vol){
+  const o=ac.createOscillator(),g=ac.createGain();o.type=type;
+  o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02);
+}
+function noise(t,dur,vol,hp){
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=noiseBuf;f.type="highpass";f.frequency.value=hp;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+dur+.02);
+}
+const BASS=[55,55,82.4,73.4,55,55,98,82.4]; // A minor pentatonic-ish, one per beat
+function playBeat(t,i){
+  if(!ac||!soundOn)return;
+  tone("sine",150,42,t,.22,.9);                       // kick on every beat
+  if(i%2===1){noise(t,.12,.35,1800);tone("triangle",220,160,t,.08,.25)} // snare
+  noise(t+60/st.bpm/2,.05,.12,7000);                 // off-beat hat
+  tone("triangle",BASS[i%8],BASS[i%8],t,.3,.35);     // bass
+  if(i%4===3)tone("square",440*Math.pow(2,[0,3,7,5][(i>>2)%4]/12),440*Math.pow(2,[0,3,7,5][(i>>2)%4]/12),t+60/st.bpm/2,.12,.06);
+}
+function playBonk(power){
+  if(!ac||!soundOn)return;
+  const t=ac.currentTime;
+  tone("sine",340+power*60,120,t,.14,.55);
+  tone("square",520,260,t,.07,.08);
+}
+
+/* ---------- effects ---------- */
+const fx=[];
+function el(name,attrs,parent){const n=document.createElementNS(NS,name);for(const k in attrs)n.setAttribute(k,attrs[k]);(parent||E.fx).appendChild(n);return n}
+function spark(x,y,col,size){
+  const g=el("g",{});
+  const s=size;el("path",{d:`M0,${-s} Q${s*.18},${-s*.18} ${s},0 Q${s*.18},${s*.18} 0,${s} Q${-s*.18},${s*.18} ${-s},0 Q${-s*.18},${-s*.18} 0,${-s} Z`,fill:col,stroke:"#2A251E","stroke-width":2.5,"stroke-linejoin":"round"},g);
+  fx.push({g,x,y,vx:rnd(-160,160),vy:rnd(-260,-60),life:rnd(.55,.95),t:0,rot:rnd(-200,200),r:rnd(0,360),grav:520,kind:"spark"});
+}
+function burst(x,y,n,scale){
+  for(let i=0;i<8;i++){
+    const a=i/8*Math.PI*2+rnd(-.15,.15),r0=26*scale,r1=r0+rnd(14,26)*scale;
+    const l=el("line",{x1:Math.cos(a)*r0,y1:Math.sin(a)*r0,x2:Math.cos(a)*r1,y2:Math.sin(a)*r1,stroke:"#2A251E","stroke-width":5,"stroke-linecap":"round"},null);
+    const g=el("g",{});g.appendChild(l);fx.push({g,x,y,vx:0,vy:0,life:.28,t:0,rot:0,r:0,grav:0,kind:"line"});
+  }
+  const cols=["#F2C230","#B895FF","#FF7A5A","#7BC043","#3DB5D6"];
+  for(let i=0;i<n;i++)spark(x+rnd(-14,14),y+rnd(-14,14),cols[i%cols.length],rnd(7,13));
+}
+function wordPop(txt,x,y,size,col,force){
+  const live=fx.filter(f=>f.kind==="word");
+  if(!force&&live.some(f=>f.t<.35))return;
+  live.forEach(f=>{f.t=Math.max(f.t,f.life*.72)});
+  const g=el("g",{});
+  const t=el("text",{x:0,y:0,"text-anchor":"middle","font-family":"Caveat,'Segoe Print','Comic Sans MS',cursive","font-weight":700,"font-size":size,fill:col||"#F2C230",stroke:"#2A251E","stroke-width":7,"paint-order":"stroke","stroke-linejoin":"round"},g);
+  t.textContent=txt;
+  fx.push({g,x,y,vx:rnd(-30,30),vy:-55,life:.9,t:0,rot:0,r:rnd(-14,14),grav:0,kind:"word"});
+}
+function stepFx(dt){
+  for(let i=fx.length-1;i>=0;i--){
+    const p=fx[i];p.t+=dt;
+    if(p.t>=p.life){p.g.remove();fx.splice(i,1);continue}
+    p.vy+=p.grav*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.rot*dt;
+    const u=p.t/p.life;let sc=1,op=1;
+    if(p.kind==="word"){sc=u<.18?.4+u/.18*.9:1.3-.3*Math.min(1,(u-.18)*3);op=u>.65?1-(u-.65)/.35:1}
+    else if(p.kind==="line"){op=1-u;sc=1+u*.6}
+    else{op=u>.6?1-(u-.6)/.4:1;sc=1-u*.3}
+    p.g.setAttribute("transform",`translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${p.r.toFixed(1)}) scale(${sc.toFixed(3)})`);
+    p.g.setAttribute("opacity",op.toFixed(2));
+  }
+}
+
+/* ---------- bopping ---------- */
+function setLevel(l){
+  st.level=l;
+  E.hint.textContent=l>=3?"RAMMER MODE! Don't stop!":l===2?"He's loving it. Keep going!":l===1?"He's warming up...":"Click or tap Rammer, or press Space. Hover or drag to make him look around. Chain bops to hype him up.";
+}
+function updateHud(){
+  E.sBops.textContent=st.bops;E.sCombo.textContent=st.combo;E.sBest.textContent=st.best;
+  E.sComboBox.classList.toggle("hot",st.combo>=5);
+}
+function nod(power,dir){
+  const m=REDUCED?.45:1;power*=m;
+  sp.sq.x=Math.max(sp.sq.x,.55*power);sp.sq.v=0;
+  sp.dy.x=Math.max(sp.dy.x,16*power);sp.dy.v=0;
+  sp.rot.v+=dir*110*power;
+  sp.hRot.v+=-dir*190*power;
+  sp.hDy.v-=150*power;
+  sp.eL.v+=-120*power*(1+dir*.5);sp.eR.v+=120*power*(1-dir*.5);
+}
+function bop(px,py,fromUser){
+  const now=performance.now()/1000;
+  const power=fromUser?1:.4;
+  const dir=clamp((px-303)/140,-1,1);
+  if(fromUser){
+    if(now-st.lastBop>1.6)st.combo=0;
+    st.combo++;st.bops++;st.lastBop=now;
+    if(st.combo>st.best)st.best=st.combo;
+    const lvl=st.combo>=20?3:st.combo>=10?2:st.combo>=4?1:0;
+    if(lvl!==st.level){setLevel(lvl);if(lvl===3)charge()}
+    st.happyT=.28;st.oofT=.12;
+    const pw=1+Math.min(.5,st.combo*.03);
+    nod(pw,dir||(Math.random()<.5?-1:1)*.4);
+    sp.dx.v+=dir*-90;
+    sp.shake.v+=rnd(-1,1)*(250+st.combo*8);sp.shakeY.v+=rnd(2,6)*70;
+    burst(px,py,3+Math.min(5,st.combo>>2),1);
+    wordPop(words[(Math.random()*words.length)|0],clamp(px+rnd(-60,60),120,490),rnd(175,225),44+Math.min(14,st.combo>>1),"#F2C230");
+    if(st.combo>0&&st.combo%5===0)wordPop("x"+st.combo+"!",303,185,58,"#FF7A5A",true);
+    playBonk(Math.min(3,st.combo/8));
+    updateHud();
+  }else nod(power,beatDir());
+}
+function charge(){
+  st.charge=1;st.shine=1;
+  sp.hRot.v+=-900;sp.hDy.v-=900;sp.shake.v+=900;
+  wordPop("RAMMER MODE!",303,175,62,"#D4503C",true);
+  burst(303,300,14,1.6);
+}
+function beatDir(){return st.beat%2?1:-1}
+
+/* ---------- pointer / keys ---------- */
+function toSvg(ev){
+  const r=E.stage.getBoundingClientRect(),vb=E.stage.viewBox.baseVal;
+  const sc=Math.min(r.width/vb.width,r.height/vb.height);
+  const ox=r.left+(r.width-vb.width*sc)/2,oy=r.top+(r.height-vb.height*sc)/2;
+  return{x:(ev.clientX-ox)/sc,y:(ev.clientY-oy)/sc};
+}
+function look(ev){
+  const p=toSvg(ev);
+  st.gtx=clamp((p.x-303)/220,-1,1);st.gty=clamp((p.y-400)/220,-1,1);
+  st.tiltT=clamp((p.x-303)/300,-1,1)*5;
+}
+E.stage.addEventListener("pointermove",look);
+E.stage.addEventListener("pointerdown",ev=>{
+  if(ev.button>0)return;
+  look(ev);const p=toSvg(ev);
+  bop(clamp(p.x,40,560),clamp(p.y,60,500),true);
+});
+E.stage.addEventListener("pointerleave",()=>{st.gtx=st.gty=st.tiltT=0});
+E.stage.addEventListener("keydown",ev=>{
+  if(ev.code==="Space"||ev.key==="Enter"){ev.preventDefault();if(!ev.repeat||true)bop(303+rnd(-70,70),rnd(240,360),true)}
+  else if(ev.key==="ArrowLeft"){ev.preventDefault();bop(220,320,true)}
+  else if(ev.key==="ArrowRight"){ev.preventDefault();bop(390,320,true)}
+});
+document.addEventListener("keydown",ev=>{
+  if(ev.code==="Space"&&document.activeElement===document.body){ev.preventDefault();bop(303+rnd(-70,70),rnd(240,360),true)}
+});
+E.bBop.addEventListener("click",ev=>{if(ev.detail===0||true)bop(303+rnd(-80,80),rnd(240,360),true)});
+
+E.bAuto.addEventListener("click",()=>{
+  st.auto=!st.auto;E.bAuto.setAttribute("aria-pressed",st.auto);E.bAuto.textContent="Auto beat: "+(st.auto?"on":"off");
+  if(st.auto)nextBeat=performance.now()+60;
+});
+E.bSnd.addEventListener("click",()=>{
+  if(!soundOn){
+    if(!initAudio()){E.bSnd.textContent="Sound: unavailable";return}
+    try{if(ac.state==="suspended")ac.resume()}catch(e){}
+    soundOn=true;
+  }else soundOn=false;
+  E.bSnd.setAttribute("aria-pressed",soundOn);E.bSnd.textContent="Sound: "+(soundOn?"on":"off");
+});
+E.rBpm.addEventListener("input",()=>{st.bpm=+E.rBpm.value;E.oBpm.textContent=st.bpm});
+
+/* ---------- beat clock ---------- */
+let nextBeat=performance.now()+400;const queue=[];let beatIdx=0;
+setInterval(()=>{
+  const now=performance.now();
+  if(nextBeat<now-600)nextBeat=now+50;
+  while(nextBeat<now+120){
+    if(st.auto){
+      if(ac&&soundOn)playBeat(ac.currentTime+Math.max(0,(nextBeat-now)/1000),beatIdx);
+      queue.push({t:nextBeat,i:beatIdx});beatIdx++;
+    }
+    nextBeat+=60000/st.bpm;
+  }
+},25);
+
+/* ---------- render loop ---------- */
+let last=performance.now();
+const T=(x,y)=>`translate(${x.toFixed(2)},${y.toFixed(2)})`;
+function frame(nowMs){
+  let dt=Math.min(.05,(nowMs-last)/1000);last=nowMs;
+  while(queue.length&&queue[0].t<=nowMs){
+    const b=queue.shift();st.beat=b.i;
+    nod(.38,beatDir());
+    dots.forEach((d,k)=>d.classList.toggle("on",k===b.i%4));
+    if(b.i%4===0)sp.shakeY.v+=60;
+  }
+  const sub=Math.ceil(dt/(1/120));const h=dt/Math.max(1,sub);
+  for(let n=0;n<sub;n++)for(const k in sp)sp[k].step(h);
+
+  const nowS=nowMs/1000;
+  if(st.combo>0&&nowS-st.lastBop>1.6){st.combo=0;setLevel(0);st.charge=0;updateHud()}
+  st.hype+=((st.level/3)-st.hype)*Math.min(1,dt*4);
+  sp.rot.t=st.tiltT*(1-.5*st.hype);
+
+  // eyes follow the pointer
+  st.gx+=(st.gtx-st.gx)*Math.min(1,dt*10);st.gy+=(st.gty-st.gy)*Math.min(1,dt*10);
+  st.happyT=Math.max(0,st.happyT-dt);st.oofT=Math.max(0,st.oofT-dt);
+  st.blinkT-=dt;if(st.blinkT<=0){st.blinking=.12;st.blinkT=rnd(2,5)}
+  st.blinking=Math.max(0,st.blinking-dt);
+
+  const oof=st.oofT>0,happy=!oof&&(st.happyT>0||st.level>=1);
+  E.eyesOpen.style.display=(oof||happy)?"none":"";E.eyesHappy.setAttribute("display",happy?"":"none");E.eyesOof.setAttribute("display",oof?"":"none");
+  E.eyesOpen.setAttribute("transform",T(st.gx*9,st.gy*5));
+  E.eyeL.style.transform=E.eyeR.style.transform=`scaleY(${st.blinking>0?.12:1})`;
+  E.eyesHappy.setAttribute("transform",T(st.gx*6,st.gy*3));
+  // mouth
+  const m=oof?"oof":st.level>=2?"grin":(st.level===1||st.happyT>0)?"smile":"frown";
+  E.mFrown.setAttribute("display",m==="frown"?"":"none");E.mSmile.setAttribute("display",m==="smile"?"":"none");
+  E.mGrin.setAttribute("display",m==="grin"?"":"none");E.mOof.setAttribute("display",m==="oof"?"":"none");
+  // brows relax as he gets hyped
+  const br=st.hype*16+(oof?10:0);
+  E.browL.setAttribute("transform",`rotate(${br} 217 380)`);E.browR.setAttribute("transform",`rotate(${-br} 384 380)`);
+  E.blush.setAttribute("opacity",(st.hype*.9).toFixed(2));
+
+  // head transform (pivot at the chin)
+  const sq=sp.sq.x,sx=1+.14*sq,sy=1-.2*sq;
+  E.head.setAttribute("transform",`${T(303+sp.dx.x,512+sp.dy.x)} rotate(${sp.rot.x.toFixed(2)}) scale(${sx.toFixed(3)},${sy.toFixed(3)}) ${T(-303,-512)}`);
+  E.helmet.style.transform=`translate(0px,${(sp.hDy.x).toFixed(2)}px) rotate(${sp.hRot.x.toFixed(2)}deg)`;
+  E.earL.style.transform=`rotate(${sp.eL.x.toFixed(2)}deg)`;E.earR.style.transform=`rotate(${sp.eR.x.toFixed(2)}deg)`;
+  // shadow reacts to height
+  const lift=clamp(-sp.dy.x,-30,40);
+  E.shadow.setAttribute("rx",(116-lift*.7).toFixed(1));E.shadow.setAttribute("opacity",(.16-lift*.002).toFixed(3));
+  // shine sweep when charged
+  if(st.shine>0){st.shine=Math.max(0,st.shine-dt*1.2);E.shine.setAttribute("opacity","1");E.shine.setAttribute("transform",`translate(${((1-st.shine)*330).toFixed(1)},0)`)}
+  else E.shine.setAttribute("opacity","0");
+  E.world.setAttribute("transform",T(sp.shake.x*.05,sp.shakeY.x*.04));
+
+  stepFx(dt);
+  requestAnimationFrame(frame);
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){last=performance.now();nextBeat=performance.now()+100;queue.length=0}});
+if(REDUCED){E.bAuto.setAttribute("aria-pressed","false");E.bAuto.textContent="Auto beat: off"}
+updateHud();
+requestAnimationFrame(frame);
+
+/* test hooks (harmless) */
+window.__rammer={bop,st,sp};
+})();
+</script>
+</body>
+</html>
