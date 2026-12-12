@@ -123,7 +123,7 @@
       <div class="beats" id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
     <div class="row chips" id="chips" role="group" aria-label="Eyebrows"><span class="lab">Brows:</span></div>
-    <p class="hint">Click or tap to bop: his eyes snap to the side you hit and his brows change. Press Space, or the arrow keys to look left or right.</p>
+    <p class="hint">Click or tap to bop: his whole head bops (helmet fixed on), his eyes snap to the side you hit and his brows change. Press Space, or the arrow keys to look left or right.</p>
   </div>
 </main>
 
@@ -152,9 +152,10 @@ class Spring{constructor(k,d,x){this.k=k;this.d=d;this.x=x||0;this.v=0;this.t=th
   step(dt){this.v+=(-this.k*(this.x-this.t)-this.d*this.v)*dt;this.x+=this.v*dt}}
 const gaze=new Spring(520,26,0);
 const brow=EX.angry.map(v=>new Spring(420,24,v));
-const nod=new Spring(170,10,0);   /* optional whole-head nod (off by default) */
+const nod=new Spring(190,11,0);   /* whole-head bop: head, helmet and ears move as ONE rigid piece */
+const tilt=new Spring(150,9,0);
 
-const S={bops:0,mode:"auto",expr:"angry",seqI:0,auto:!REDUCED,bpm:100,nodOn:false,beat:0,cycle:0,lastDir:1};
+const S={bops:0,mode:"auto",expr:"angry",seqI:0,auto:!REDUCED,bpm:100,nodOn:true,beat:0,cycle:0,lastDir:1};
 const E={};["stage","rig","eyeL","eyeR","browL","browR","sBops","sBrow","bBop","bAuto","bSnd","rBpm","oBpm","beats","chips"].forEach(k=>E[k]=$(k));
 const dots=[...E.beats.children];
 
@@ -163,9 +164,9 @@ const chipBtns={};
 function addChip(id,label){const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed",id===S.mode);
   b.addEventListener("click",()=>{setMode(id)});E.chips.appendChild(b);chipBtns[id]=b}
 addChip("auto","Auto");NAMES.forEach(n=>addChip(n,n[0].toUpperCase()+n.slice(1)));
-const nodBtn=document.createElement("button");nodBtn.type="button";nodBtn.textContent="Head nod: off";nodBtn.setAttribute("aria-pressed","false");
-nodBtn.title="Optional: bounce the whole head (helmet stays attached). Off by default.";
-nodBtn.addEventListener("click",()=>{S.nodOn=!S.nodOn;nodBtn.setAttribute("aria-pressed",S.nodOn);nodBtn.textContent="Head nod: "+(S.nodOn?"on":"off")});
+const nodBtn=document.createElement("button");nodBtn.type="button";nodBtn.textContent="Head bop: on";nodBtn.setAttribute("aria-pressed","true");
+nodBtn.title="Bounce the whole head. The helmet is fixed to his head, so it moves with it.";
+nodBtn.addEventListener("click",()=>{S.nodOn=!S.nodOn;nodBtn.setAttribute("aria-pressed",S.nodOn);nodBtn.textContent="Head bop: "+(S.nodOn?"on":"off")});
 E.chips.appendChild(nodBtn);
 function setMode(m){S.mode=m;for(const k in chipBtns)chipBtns[k].setAttribute("aria-pressed",k===m);if(m!=="auto")setExpr(m)}
 function setExpr(n){S.expr=n;E.sBrow.textContent=n;const a=EX[n];for(let i=0;i<8;i++)brow[i].t=a[i]}
@@ -189,7 +190,7 @@ function look(dir){gaze.t=clamp(dir,-1,1)*GAZE}
 function bop(dir,fromUser){
   if(fromUser){S.bops++;E.sBops.textContent=S.bops;playBonk()}
   look(dir);S.lastDir=dir||S.lastDir;
-  if(S.nodOn)nod.v+=fromUser?260:150;
+  if(S.nodOn){nod.v+=fromUser?75:45;tilt.v+=(dir||S.lastDir)*(fromUser?70:45)}
   if(fromUser&&S.mode==="auto"){S.cycle=(S.cycle+1)%NAMES.length;setExpr(NAMES[S.cycle])}
 }
 function toSvgX(ev){const r=E.stage.getBoundingClientRect(),vb=E.stage.viewBox.baseVal;const sc=Math.min(r.width/vb.width,r.height/vb.height);
@@ -226,16 +227,16 @@ function frame(now){
     const b=queue.shift();S.beat=b.i;
     look(b.i%2?1:-1);                                   /* eyes swing left, right, left, right */
     if(S.mode==="auto")setExpr(SEQ[b.i%SEQ.length]);     /* brows change expression */
-    if(S.nodOn)nod.v+=150;
+    if(S.nodOn){nod.v+=45;tilt.v+=(b.i%2?1:-1)*45}
     dots.forEach((d,k)=>d.classList.toggle("on",k===b.i%4));
   }
   const n=Math.max(1,Math.ceil(dt*120)),h=dt/n;
-  for(let k=0;k<n;k++){gaze.step(h);nod.step(h);for(const s of brow)s.step(h)}
+  for(let k=0;k<n;k++){gaze.step(h);nod.step(h);tilt.step(h);for(const s of brow)s.step(h)}
   const gx=gaze.x;
   E.eyeL.setAttribute("d",P(-9+gx,8,-9+gx,13));E.eyeR.setAttribute("d",P(9+gx,8,9+gx,13));
   E.browL.setAttribute("d",P(brow[0].x,brow[1].x,brow[2].x,brow[3].x));
   E.browR.setAttribute("d",P(brow[4].x,brow[5].x,brow[6].x,brow[7].x));
-  E.rig.setAttribute("transform",S.nodOn||Math.abs(nod.x)>.01?`translate(0,${(nod.x*.02).toFixed(3)})`:"");
+  E.rig.setAttribute("transform",`translate(0,${nod.x.toFixed(3)}) rotate(${tilt.x.toFixed(3)} 0 25)`);
   requestAnimationFrame(frame);
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){last=performance.now();nextBeat=performance.now()+100;queue.length=0}});
