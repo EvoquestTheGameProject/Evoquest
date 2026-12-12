@@ -138,9 +138,14 @@ async function quiet(b) {
   console.log("quiet toasts: only lessons, danger and room intros");
   const p = await page(b);
   const K = (t) => p.evaluate((t) => window.__evoQuiet.keep(t), t);
-  ok(!(await K("<b>F3 FITTED.</b> The lift's call button lights up.")), "a short 'it worked' line is dropped");
+  ok(!(await K("<b>F3 FITTED.</b> The lift's call button lights up.")), "a confirmation is dropped");
   ok(!(await K("<b>ONE FULL TURN.</b> The clamps are loosening. Keep going.")), "a progress line is dropped");
   ok(!(await K("You're standing on it!")), "a one-liner is dropped");
+  ok(!(await K("&#10004; Find a rope")), "the quest tick is dropped");
+  ok(!(await K("<b>THE LAMP SWINGS INTO LIFE.</b> Out along the pier.")), "a result the world already shows is dropped");
+  ok(!(await K("<b>CHECKPOINT</b><br>Health restored.")), "a plain checkpoint line is dropped");
+  ok(await K("Slot F3 is empty. That's the fuse the log says was pulled."), "a clue is kept");
+  ok(await K("<b>TOO STEEP.</b> Push needed = weight x height / length = 3"), "puzzle feedback is kept");
   ok(await K("<b>CLANG. Caught the rung.</b> The hook flew in a curve called a <b>parabola</b>: it kept moving sideways while gravity kept pulling it down."), "a lesson is kept");
   ok(await K("<b>IT SAW YOU!</b> Two of them are climbing up."), "being spotted is kept");
   ok(await K("Too high to reach. Back off to the throwing mark."), "a refusal that says what to do is kept");
