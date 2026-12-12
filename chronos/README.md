@@ -14,4 +14,4 @@
 | 30-office-drawers.js | Search the security desk's 3 drawers like the car trunk in chapter 2: drag and toss clutter to find the COMPUTER PASSWORD sheet. Tape covers the password: peel carefully, or the paper rips. A ripped sheet can still be read with a pencil rubbing on the notepad found in the middle drawer. |
 | 40-evoware-vm.js | The office computer is a small virtual machine: BIOS, an animated red DNA "EvoWare" logo, login, a desktop with windows. Find the harbor map in Files, press PrtSc, open Printer 2100, press PRINT, pick the screenshot and print it. |
 
-Dev entries: `c3_rbooth`, `c3_rdesk`, `c3_rvm`. Password: `HELIX42`.
+Dev entries: `c3_rbooth`, `c3_rdesk`, `c3_rvm`. The computer password is random each playthrough (5-letter word + 2 digits, stored in the save as `n.pw`; read it in tests with `__evoDW.pw`).

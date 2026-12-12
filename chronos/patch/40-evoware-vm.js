@@ -111,7 +111,7 @@ function vmKey(k, scr) {
   }
 }
 function vmLogin() {
-  if (VM.pw === DW_PW) { VM.st = "desk"; VM.t = 0; VM.pw = ""; $sx("success"); p6Tone(523, 0.12, "triangle", 0.04, 523); p6Tone(659, 0.12, "triangle", 0.04, 659, 0.12); p6Tone(784, 0.2, "triangle", 0.04, 784, 0.24); crS().n.vmIn = 1; if (!crS().n.pwKnown) { crS().n.pwKnown = 1; crDo("3.pw", 1); } c2Save(room); }
+  if (VM.pw === dwPw()) { VM.st = "desk"; VM.t = 0; VM.pw = ""; $sx("success"); p6Tone(523, 0.12, "triangle", 0.04, 523); p6Tone(659, 0.12, "triangle", 0.04, 659, 0.12); p6Tone(784, 0.2, "triangle", 0.04, 784, 0.24); crS().n.vmIn = 1; if (!crS().n.pwKnown) { crS().n.pwKnown = 1; crDo("3.pw", 1); } c2Save(room); }
   else { VM.err = 40; VM.pw = ""; $sx("locked"); p6Tone(160, 0.25, "square", 0.04, 120); }
 }
 /* ---------------- drawing the screen ---------------- */
@@ -375,7 +375,7 @@ function vmOpen() {
 }
 /* ---------------- dev entries and test hooks ---------------- */
 const crDevCore = (C) => { C.ch = 3; ["3.leave", "3.sign", "3.route", "3.perim", "3.fence", "3.lights", "3.psign", "3.enter", "3.safe", "3.count", "3.office", "3.log", "3.fuse", "3.lift", "3.glass", "3.plate", "3.panel", "3.il1", "3.il2", "3.il3", "3.inst", "3.shut", "3.housing", "3.crank", "3.defend", "3.core", "3.shutters"].forEach((k) => C.done[k] = 1);
-  delete C.done["3.pw"]; delete C.done["3.print"]; delete C.done["3.bay"]; Object.assign(C.n, { dopen: 1, fuse: 1, secCP: 1, gcp: 1, il: 3, il1: 1, il2: 1, il3: 1, drained: 1, wl: 0, code: 1, iso: 1, housing: 1, shutOpen: 1, pwKnown: 0, dw: null, sheet: null, vmShot: 0 });
+  delete C.done["3.pw"]; delete C.done["3.print"]; delete C.done["3.bay"]; Object.assign(C.n, { dopen: 1, fuse: 1, secCP: 1, gcp: 1, il: 3, il1: 1, il2: 1, il3: 1, drained: 1, wl: 0, code: 1, iso: 1, housing: 1, shutOpen: 1, pwKnown: 0, pw: 0, dw: null, sheet: null, vmShot: 0 });
   inv = inv.filter((k) => k !== "crpw" && k !== "crpad" && k !== "crroute"); inv.includes("crcore") || inv.push("crcore"); got.add("crcore"); VM.st = "off"; VM.wins = []; VM.shots = []; vmFolder(["Pictures", "Screenshots"]).kids = []; };
 CR_DEV.push(["c3_rbooth", "CH3: THE YARD: THE GUARD BOOTH AND THE LINEMEN", () => crDevGo("crYard", BC_X + 20, (C) => { C.ch = 3; Object.assign(C.done, { "3.leave": 1, "3.sign": 1, "3.route": 1, "3.perim": 1, "3.fence": 1, "3.lights": 1, "3.psign": 1, "3.enter": 1 }); delete C.done["3.safe"]; delete C.done["3.office"]; C.n.dopen = 1; C.n.dark = 0; C.n.outro = 0; C.n.boothCP = 0; BC.charge = BC_MAX; })]);
 CR_DEV.push(["c3_rdesk", "CH3: THE OFFICE DESK DRAWERS (AFTER THE CORE)", () => crDevGo("crSec", 96, crDevCore)]);

@@ -8,7 +8,11 @@
    * The safe way: HOLD IT UP TO THE DESK LAMP. Paper and tape are translucent; ink is not, so the letters show through.
    * If you ripped it anyway: the notepad in the middle drawer is the pad it was written on. The pen pressed through, so
      a pencil rubbed over the next sheet shows the letters as white grooves. Nothing can be lost for good. */
-const DW_PW = "HELIX42";
+/* The password is different every playthrough: a 5-letter word and two digits, rolled once and kept in the save
+   (crS().n.pw). Old saves with no password roll one the first time it is needed. Always 7 characters, so the
+   letters fit the tape strip. */
+const DW_WORDS = ["HELIX", "ORBIT", "EMBER", "DELTA", "CEDAR", "RADON", "ARGON", "TIGER", "NOVAE", "OXIDE", "QUARK", "PRISM", "LASER", "COBRA", "SOLAR", "ZEBRA", "VIPER", "AMBER", "BISON", "CRANE", "GECKO", "LEMUR", "MAPLE", "RAVEN", "YETIS"];
+function dwPw() { const n = crS().n; if (typeof n.pw !== "string" || !/^[A-Z]{5}\d\d$/.test(n.pw)) n.pw = DW_WORDS[Math.floor(Math.random() * DW_WORDS.length)] + (10 + Math.floor(Math.random() * 90)); return n.pw; }
 const DW = { raf: 0, cur: 0, junk: [], finds: [], spr: {}, drag: null, fall: [], fx: [], lx: 192, ly: 120 };
 const DW_IN = { x0: 44, x1: 340, y0: 46, y1: 194 };
 crItem("crpw", { n: "Password Sheet", where: "THE SECURITY OFFICE (bottom desk drawer)", why: "A folded sheet headed COMPUTER PASSWORD. The password is under a strip of tape.", info: "Peeling the tape would rip the paper." },
@@ -170,7 +174,7 @@ function dwCollect(f, msg) {
 const DW_TAPE = { x: 146, y: 112, w: 160, h: 26 };
 function dwLetterX(i) { return DW_TAPE.x + 18 + i * 19.5; }
 function dwSheetState() { const n = crS().n; if (!n.sheet) n.sheet = { dmg: 0, rip: 0 }; return n.sheet; }
-function dwLettersLost() { const S = dwSheetState(), cut = DW_TAPE.x + DW_TAPE.w - S.dmg * DW_TAPE.w; return DW_PW.split("").map((_, i) => S.rip || dwLetterX(i) + 4 > cut); }
+function dwLettersLost() { const S = dwSheetState(), cut = DW_TAPE.x + DW_TAPE.w - S.dmg * DW_TAPE.w; return dwPw().split("").map((_, i) => S.rip || dwLetterX(i) + 4 > cut); }
 function dwSheetDraw(g, st) {
   const S = dwSheetState(), T = performance.now() / 1000, lit = st.lamp, tp = DW_TAPE, peel = st.peel || 0, cut = tp.x + tp.w - Math.max(S.dmg, peel) * tp.w;
   /* the desk, or (held up) the lamp's glare behind the sheet */
@@ -190,7 +194,7 @@ function dwSheetDraw(g, st) {
   /* the handwriting under the tape: seen only through the light, or where the tape has torn it away */
   const lost = dwLettersLost();
   g.font = 'bold 20px "Segoe Print","Bradley Hand","Comic Sans MS",cursive';
-  DW_PW.split("").forEach((ch, i) => {
+  dwPw().split("").forEach((ch, i) => {
     const x = dwLetterX(i), y = tp.y + 21;
     if (lost[i] || x + 4 > cut) return;
     if (lit) { g.fillStyle = "rgba(20,24,60,.82)"; g.fillText(ch, x, y); g.fillStyle = "rgba(20,24,60,.25)"; g.fillText(ch, x + 1, y + 1); }
@@ -218,7 +222,7 @@ function dwSheetDraw(g, st) {
 }
 function dwLearn(how) {
   const n = crS().n; if (n.pwKnown) return; n.pwKnown = 1; crDo("3.pw");
-  crEv("3pw", "The computer password", "User NIGHTSHIFT, password " + DW_PW + ". " + (how === "rub" ? "Read from the grooves the pen left in the notepad underneath, by rubbing a pencil over them." : "Read through the tape by holding the sheet up to the desk lamp: paper and tape let light through, ink doesn't.")); c2Save(room);
+  crEv("3pw", "The computer password", "User NIGHTSHIFT, password " + dwPw() + ". " + (how === "rub" ? "Read from the grooves the pen left in the notepad underneath, by rubbing a pencil over them." : "Read through the tape by holding the sheet up to the desk lamp: paper and tape let light through, ink doesn't.")); c2Save(room);
 }
 function dwSheetOpen() {
   if (!inv.includes("crpw")) return;
@@ -227,12 +231,12 @@ function dwSheetOpen() {
     '<button class="gbtn" id="dwLamp">HOLD IT UP TO THE DESK LAMP</button><button class="gbtn" id="dwRub" hidden>RUB THE PENCIL OVER THE NOTEPAD</button><button class="gbtn" data-cr="close">PUT IT DOWN</button>', (el, close) => {
       const cv = el.querySelector("#dwShCv"), g = cv.getContext("2d"), m = (h) => el.querySelector("#dwShMsg").innerHTML = h, lampB = el.querySelector("#dwLamp"), rubB = el.querySelector("#dwRub");
       const refresh = () => { const lostAny = dwLettersLost().some((q) => q); rubB.hidden = !(lostAny || S.rip) || crS().n.pwKnown; lampB.textContent = st.lamp ? "PUT IT BACK ON THE DESK" : "HOLD IT UP TO THE DESK LAMP"; };
-      m(crS().n.pwKnown ? "User <b>NIGHTSHIFT</b>, password <b>" + DW_PW + "</b>." : S.rip ? "<b>The strip is torn out.</b> The letters went with the tape. Is there anything else they wrote on?" : "The password is under a strip of masking tape, stuck down hard. The tape's corner is lifting.");
+      m(crS().n.pwKnown ? "User <b>NIGHTSHIFT</b>, password <b>" + dwPw() + "</b>." : S.rip ? "<b>The strip is torn out.</b> The letters went with the tape. Is there anything else they wrote on?" : "The password is under a strip of masking tape, stuck down hard. The tape's corner is lifting.");
       lampB.onclick = () => {
         st.lamp ^= 1; $sx("click"); refresh(); if (!st.lamp) return;
         const lost = dwLettersLost(), ok = !lost.some((q) => q);
-        if (ok) { dwLearn("lamp"); m("<b>THE LIGHT SHINES THROUGH.</b> Paper and tape are <b>translucent</b>: they let light through and scatter it. Ink <b>absorbs</b> light, so the letters show up dark: <b>" + DW_PW + "</b>."); $sx("success"); }
-        else m("<b>The light shines through…</b> but some of the letters are gone: they came away with the tape. You can read <b>" + DW_PW.split("").map((c, i) => (lost[i] ? "_" : c)).join(" ") + "</b>. " + (inv.includes("crpad") ? "The notepad from the middle drawer: the pen pressed through onto it." : "Did they write it on anything else? Search the drawers again."));
+        if (ok) { dwLearn("lamp"); m("<b>THE LIGHT SHINES THROUGH.</b> Paper and tape are <b>translucent</b>: they let light through and scatter it. Ink <b>absorbs</b> light, so the letters show up dark: <b>" + dwPw() + "</b>."); $sx("success"); }
+        else m("<b>The light shines through…</b> but some of the letters are gone: they came away with the tape. You can read <b>" + dwPw().split("").map((c, i) => (lost[i] ? "_" : c)).join(" ") + "</b>. " + (inv.includes("crpad") ? "The notepad from the middle drawer: the pen pressed through onto it." : "Did they write it on anything else? Search the drawers again."));
       };
       rubB.onclick = () => { if (!inv.includes("crpad")) { $sx("locked"); m("You need something the password was written on. Search the desk drawers again: the <b>middle drawer</b>."); return; } close(); setTimeout(() => dwRubOpen(), 60); };
       const pos = (e) => cvPt(cv, e);
@@ -255,7 +259,7 @@ function dwRubOpen() {
     const cv = el.querySelector("#dwRbCv"), g = cv.getContext("2d"), m = (h) => el.querySelector("#dwRbMsg").innerHTML = h;
     const mk = () => { const c = document.createElement("canvas"); c.width = 384; c.height = 216; return c; };
     st.gr = mk(); st.mask = mk(); const mg = st.mask.getContext("2d"); mg.font = 'bold 40px "Segoe Print","Bradley Hand","Comic Sans MS",cursive'; mg.fillStyle = "#000"; mg.lineWidth = 2; mg.strokeStyle = "#000";
-    mg.fillText("NIGHTSHIFT", 70, 78); mg.font = 'bold 46px "Segoe Print","Bradley Hand","Comic Sans MS",cursive'; mg.fillText(DW_PW, 96, 146); mg.strokeText(DW_PW, 96, 146);
+    mg.fillText("NIGHTSHIFT", 70, 78); mg.font = 'bold 46px "Segoe Print","Bradley Hand","Comic Sans MS",cursive'; mg.fillText(dwPw(), 96, 146); mg.strokeText(dwPw(), 96, 146);
     const md = mg.getImageData(0, 0, 384, 216).data, region = []; for (let y = 104; y < 156; y += 3) for (let x = 90; x < 300; x += 3) region.push([x, y]);
     const pos = (e) => cvPt(cv, e);
     const rub = (x, y) => { const gg = st.gr.getContext("2d"); for (let k = 0; k < 16; k++) { gg.globalAlpha = 0.14; gg.fillStyle = "#3a3a44"; gg.fillRect(x - 10 + Math.random() * 20, y - 9 + Math.random() * 18, 6 + Math.random() * 8, 1 + Math.random() * 2); } gg.globalAlpha = 1; };
@@ -263,7 +267,7 @@ function dwRubOpen() {
     cv.onpointermove = (e) => { [st.x, st.y] = pos(e); if (st.down) { rub(st.x, st.y); if (Math.random() < 0.15) $sx("step"); } };
     cv.onpointerup = cv.onpointercancel = () => { st.down = 0;
       if (st.done) return; const gd = st.gr.getContext("2d").getImageData(0, 0, 384, 216).data; let cov = 0; for (const [x, y] of region) if (gd[(y * 384 + x) * 4 + 3] > 40) cov++;
-      if (cov / region.length > 0.5) { st.done = 1; dwLearn("rub"); $sx("success"); m("<b>THERE IT IS.</b> The graphite catches on the raised paper but not in the grooves the pen pressed in, so the writing shows up white: <b>" + DW_PW + "</b>."); }
+      if (cov / region.length > 0.5) { st.done = 1; dwLearn("rub"); $sx("success"); m("<b>THERE IT IS.</b> The graphite catches on the raised paper but not in the grooves the pen pressed in, so the writing shows up white: <b>" + dwPw() + "</b>."); }
       else if (cov / region.length > 0.2) m("Something is coming up… keep rubbing, gently."); };
     const loop = () => {
       if (el.hidden) { cancelAnimationFrame(st.raf); return; }
@@ -288,4 +292,4 @@ function dwRubOpen() {
   rooms.crSec.ints.push({ id: "c5_rdrawers", x: 84, r: 0, label: "" });
   const _bk = d.back; d.back = function () { const r = _bk.apply(this, arguments); try { if (LM_ON() && crHas("3.core") && !inv.includes("crpw")) crMark(84, C2_FLOOR - 30, 1); } catch (e) {} return r; };
 }
-window.__evoDW = { DW, open: dwOpen, sheet: dwSheetOpen, rub: dwRubOpen, pw: DW_PW, collect: (id) => { const f = DW.finds.find((q) => q.id === id); if (f) dwCollect(f, () => {}); }, clear: () => { const S = dwState(); for (const j of DW.junk) S.out[j.id] = 1; DW.junk = []; }, lost: dwLettersLost, learn: dwLearn };
+window.__evoDW = { DW, open: dwOpen, sheet: dwSheetOpen, rub: dwRubOpen, get pw() { return dwPw(); }, collect: (id) => { const f = DW.finds.find((q) => q.id === id); if (f) dwCollect(f, () => {}); }, clear: () => { const S = dwState(); for (const j of DW.junk) S.out[j.id] = 1; DW.junk = []; }, lost: dwLettersLost, learn: dwLearn };

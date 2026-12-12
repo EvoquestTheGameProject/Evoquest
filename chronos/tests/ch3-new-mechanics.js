@@ -24,6 +24,12 @@ async function page(b, arcade = true) {
 }
 const done = (p, name) => { ok(p.errs.length === 0, name + ": no page errors" + (p.errs.length ? "\n" + p.errs.join("\n") : "")); };
 
+async function pwVaries(b) {
+  console.log("password is random per playthrough");
+  const seen = new Set();
+  for (let i = 0; i < 6; i++) { const p = await page(b); await p.dev("c3_rdesk"); seen.add(await p.evaluate(() => window.__evoDW.pw)); done(p, "roll " + i); await p.close(); }
+  ok(seen.size >= 3, "six playthroughs rolled " + seen.size + " different passwords: " + [...seen].join(" "));
+}
 async function booth(b, lure) {
   console.log("booth console, lure " + lure);
   const p = await page(b);
@@ -107,9 +113,10 @@ async function evoware(b) {
   for (let i = 0; i < 60 && !/logo/.test(seen); i++) { await p.waitForTimeout(100); const st = await p.evaluate(() => window.__evoVM.VM.st); if (!seen.endsWith(st)) seen += " " + st; }
   ok(/bios logo/.test(seen), "power on: BIOS text, then the red DNA EvoWare logo (" + seen.trim() + ")");
   for (let i = 0; i < 40 && (await p.evaluate(() => window.__evoVM.VM.st)) !== "login"; i++) await p.waitForTimeout(200);
-  for (const c of "HELIX41") await key(c); await key("ENTER");
+  const PW = await p.evaluate(() => window.__evoDW.pw); ok(/^[A-Z]{5}\d\d$/.test(PW), "password is a rolled word + 2 digits (" + PW + ")");
+  const BAD = PW.slice(0, 6) + String((+PW[6] + 1) % 10); for (const c of BAD) await key(c); await key("ENTER");
   ok(await p.evaluate(() => window.__evoVM.VM.st) === "login", "wrong password refused (on-screen keyboard)");
-  for (const c of "HELIX42") await key(c); await key("ENTER");
+  for (const c of PW) await key(c); await key("ENTER");
   ok(await p.evaluate(() => window.__evoVM.VM.st) === "desk", "right password logs in (on-screen keyboard)");
   ok(await p.E("crHas('3.pw')"), "logging in also ticks the password step");
   await V(20, 18); await V(40, 36); await p.keyboard.type("MAP"); await p.waitForTimeout(200);
@@ -137,12 +144,13 @@ async function evoware(b) {
   /* save and resume in a fresh page */
   await p.E("c2Save(room)");
   const saved = await p.evaluate(() => { for (let i = 0; i < localStorage.length; i++) { const v = localStorage.getItem(localStorage.key(i)); if (/crroute/.test(v)) return v; } return null; });
-  ok(!!saved && /"pwKnown":1/.test(saved), "checkpoint save holds the route and the password");
+  ok(!!saved && /"pwKnown":1/.test(saved) && saved.includes('"pw":"' + PW + '"'), "checkpoint save holds the route and the password");
   done(p, "evoware"); await p.close();
   if (saved) {
     const q = await page(b);
     await q.evaluate((s) => window.__evoP6.eval("c2Resume(" + s + ")"), saved); await q.waitForTimeout(800);
     ok(await q.E("crHas('3.print')&&crS().n.pwKnown===1&&inv.includes('crroute')"), "resumed save keeps the printout and the password");
+    ok((await q.evaluate(() => window.__evoDW.pw)) === PW, "resumed save keeps the same password (" + PW + ")");
     done(q, "resume"); await q.close();
   }
 }
@@ -160,7 +168,7 @@ async function legacy(b) {
 (async () => {
   const b = await chromium.launch();
   try {
-    await booth(b, 0); await booth(b, 2);
+    await booth(b, 0); await booth(b, 2); await pwVaries(b);
     await drawers(b, "lamp"); await drawers(b, "rip");
     await evoware(b); await legacy(b);
   } catch (e) { console.log("  FAIL exception: " + e.message); fails++; }
