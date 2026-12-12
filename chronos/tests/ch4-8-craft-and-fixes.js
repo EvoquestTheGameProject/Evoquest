@@ -114,7 +114,10 @@ async function craftAndDrain(b) {
   ok(await p.E("inv.includes('crcard')&&crHas('5.card')"), "switched off at the top: the card is yours");
   await p.waitForTimeout(3000);
   const g1 = (await p.E("crGuideHtml()")).replace(/<[^>]+>/g, " ");
-  ok(/MAZE/.test(g1), "the walkway opens and the maze is next");
+  ok(/fuse/i.test(g1) && !/MAZE/.test(g1), "next: work out the control booth's fuse (it isn't handed over any more)");
+  await p.E("crGive('crfuse15',0);crDo('5.fuse')"); await p.waitForTimeout(3000);
+  const g2 = (await p.E("crGuideHtml()")).replace(/<[^>]+>/g, " ");
+  ok(/MAZE/.test(g2), "with the fuse, the walkway opens and the maze is next");
   await p.E("c2Save(room)");
   const saved = await p.evaluate(() => { for (let i = 0; i < localStorage.length; i++) { const v = localStorage.getItem(localStorage.key(i)); if (/cremag/.test(v)) return v; } return null; });
   ok(!!saved && /"fk"/.test(saved), "the save holds the materials and the tool");
