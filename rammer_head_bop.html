@@ -60,7 +60,7 @@
 </header>
 <main>
   <!-- Geometry below is Rammer's own sprite from the game (46x46 squircle face, bezier helmet, ear guards, "R" in the game's hand font, sketch() hatch + offset ghost). Units = the game's model units. -->
-  <svg id="stage" viewBox="-42 -46 84 80" role="img" tabindex="0" aria-label="Rammer, a purple doodle with a red and cream football helmet. His eyes swing side to side and his eyebrows change expression. Click, tap or press Space to bop.">
+  <svg id="stage" viewBox="-52 -62 104 98" role="img" tabindex="0" aria-label="Rammer, a purple doodle with a red and cream football helmet. His eyes swing side to side and his eyebrows change expression. Click, tap or press Space to bop.">
     <defs>
       <clipPath id="domeClip"><path d="M-25,-5C-27,-42 27,-42 25,-5Z"/></clipPath>
       <clipPath id="lowerHalf"><rect x="-70" y="-8" width="140" height="120"/></clipPath>
@@ -82,6 +82,10 @@
       </g>
     </defs>
 
+    <g id="world">
+    <g id="bg"></g>
+    <use id="echo2" href="#sprite" opacity="0"/>
+    <use id="echo1" href="#sprite" opacity="0"/>
     <g id="rig">
       <!-- the game draws a 38% ghost copy of the sprite behind it, offset (+.9, -.675) -->
       <use id="ghost" href="#sprite" transform="translate(.9,-.675)" opacity=".38"/>
@@ -112,6 +116,8 @@
         <use href="#hatch"/>
       </g>
     </g>
+    <g id="fx"></g>
+    </g>
   </svg>
 
   <div class="dock" role="group" aria-label="Controls">
@@ -119,9 +125,12 @@
       <button id="bBop" class="big" type="button">BOP!</button>
       <button id="bAuto" type="button" aria-pressed="true">Auto beat: on</button>
       <button id="bSnd" type="button" aria-pressed="false">Sound: off</button>
+      <button id="bFx" type="button" aria-pressed="true">Effects: on</button>
       <label class="bpm" for="rBpm">BPM <input id="rBpm" type="range" min="60" max="180" step="2" value="100"><output id="oBpm" for="rBpm">100</output></label>
+      <label class="bpm" for="rPow">Power <input id="rPow" type="range" min="0.5" max="2" step="0.1" value="1"><output id="oPow" for="rPow">1.0</output></label>
       <div class="beats" id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
+    <div class="row chips" id="styles" role="group" aria-label="Head bop style"><span class="lab">Bop style:</span></div>
     <div class="row chips" id="chips" role="group" aria-label="Eyebrows"><span class="lab">Brows:</span></div>
     <p class="hint">Click or tap to bop: his whole head bops (helmet fixed on), his eyes snap to the side you hit and his brows change. Press Space, or the arrow keys to look left or right.</p>
   </div>
@@ -154,10 +163,17 @@ const gaze=new Spring(520,26,0);
 const brow=EX.angry.map(v=>new Spring(420,24,v));
 const nod=new Spring(190,11,0);   /* whole-head bop: head, helmet and ears move as ONE rigid piece */
 const tilt=new Spring(150,9,0);
+const sway=new Spring(170,9,0), sq=new Spring(230,12,0), shX=new Spring(260,12,0), shY=new Spring(260,12,0);
 
-const S={bops:0,mode:"auto",expr:"angry",seqI:0,auto:!REDUCED,bpm:100,nodOn:true,beat:0,cycle:0,lastDir:1};
-const E={};["stage","rig","eyeL","eyeR","browL","browR","sBops","sBrow","bBop","bAuto","bSnd","rBpm","oBpm","beats","chips"].forEach(k=>E[k]=$(k));
+const S={fx:true,power:1,style:"nod",combo:0,best:0,lastBop:-1e9,bops:0,mode:"auto",expr:"angry",seqI:0,auto:!REDUCED,bpm:100,nodOn:true,beat:0,cycle:0,lastDir:1};
+const E={};["stage","rig","world","bg","fx","echo1","echo2","styles","bFx","rPow","oPow","eyeL","eyeR","browL","browR","sBops","sBrow","bBop","bAuto","bSnd","rBpm","oBpm","beats","chips"].forEach(k=>E[k]=$(k));
 const dots=[...E.beats.children];
+const STYLES={nod:"Nod",sway:"Sway",headbang:"Headbang",bounce:"Bounce"};
+const styleBtns={};
+for(const k in STYLES){const b=document.createElement("button");b.type="button";b.textContent=STYLES[k];b.setAttribute("aria-pressed",k===S.style);
+  b.addEventListener("click",()=>{S.style=k;for(const j in styleBtns)styleBtns[j].setAttribute("aria-pressed",j===k);kick(1,S.lastDir||1)});E.styles.appendChild(b);styleBtns[k]=b}
+E.bFx.addEventListener("click",()=>{S.fx=!S.fx;E.bFx.setAttribute("aria-pressed",S.fx);E.bFx.textContent="Effects: "+(S.fx?"on":"off");if(!S.fx){clearFx()}});
+E.rPow.addEventListener("input",()=>{S.power=+E.rPow.value;E.oPow.textContent=S.power.toFixed(1)});
 
 /* ---------- chips ---------- */
 const chipBtns={};
@@ -185,12 +201,77 @@ function playBeat(t,i){if(!ac||!soundOn)return;tone("sine",150,42,t,.22,.9);if(i
   noise(t+60/S.bpm/2,.05,.12,7000);tone("triangle",BASS[i%8],BASS[i%8],t,.3,.35)}
 function playBonk(){if(!ac||!soundOn)return;const t=ac.currentTime;tone("sine",340,120,t,.14,.55);tone("square",520,260,t,.07,.08)}
 
+/* ---------- better head bop: the whole head (helmet + ears fixed on) moves as one rigid piece ---------- */
+function kick(p,dir){
+  p*=S.power;const d=dir||S.lastDir||1;
+  switch(S.style){
+    case"sway":   sway.v+=d*95*p;tilt.v+=d*95*p;nod.v+=28*p;sq.v+=.8*p;break;
+    case"headbang":
+      nod.v-=55*p;sq.v-=1.2*p;                                  /* wind up */
+      setTimeout(()=>{nod.v+=210*p;sq.v+=4.2*p;tilt.v+=d*55*p;if(S.fx&&p>.8)shY.v+=60*p},62);break;
+    case"bounce": nod.v-=150*p;sq.v-=2.4*p;tilt.v+=d*30*p;       /* hop up... */
+      setTimeout(()=>{nod.v+=95*p;sq.v+=3.4*p},190);break;       /* ...and land */
+    default:      nod.v+=88*p;sq.v+=2.6*p;tilt.v+=d*32*p;         /* nod */
+  }
+}
+
+/* ---------- effects (all in model units, drawn around the head) ---------- */
+const NS="http://www.w3.org/2000/svg",INK="#2A251E",fx=[];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function mk(name,attrs,parent){const n=document.createElementNS(NS,name);for(const k in attrs)n.setAttribute(k,attrs[k]);parent.appendChild(n);return n}
+function clearFx(){while(fx.length)fx.pop().g.remove()}
+function addFx(o){if(fx.length>140){fx.shift().g.remove()}fx.push(o)}
+function ring(r0,r1,col,life,w,layer){const g=mk("g",{},layer||E.bg);mk("circle",{cx:0,cy:4,r:r0,fill:"none",stroke:col,"stroke-width":w||1,"stroke-linecap":"round"},g);
+  addFx({g,k:"ring",t:0,life,r0,r1,x:0,y:0,vx:0,vy:0,grav:0,rot:0,vr:0})}
+function spark(x,y,col,size,vx,vy){const g=mk("g",{},E.fx),s=size;
+  mk("path",{d:`M0,${-s} Q${s*.18},${-s*.18} ${s},0 Q${s*.18},${s*.18} 0,${s} Q${-s*.18},${s*.18} ${-s},0 Q${-s*.18},${-s*.18} 0,${-s} Z`,fill:col,stroke:INK,"stroke-width":.7,"stroke-linejoin":"round"},g);
+  addFx({g,k:"spark",t:0,life:rnd(.6,1),x,y,vx,vy,grav:70,rot:rnd(0,360),vr:rnd(-240,240)})}
+function confetti(x,y,col){const g=mk("g",{},E.fx);mk("rect",{x:-1,y:-.5,width:2,height:1,fill:col,stroke:INK,"stroke-width":.35},g);
+  addFx({g,k:"conf",t:0,life:rnd(.9,1.5),x,y,vx:rnd(-45,45),vy:rnd(-75,-20),grav:85,rot:rnd(0,360),vr:rnd(-500,500)})}
+function lines(cx,cy,n,r0,len){for(let i=0;i<n;i++){const a=i/n*Math.PI*2+rnd(-.12,.12),g=mk("g",{},E.fx);
+  mk("line",{x1:Math.cos(a)*r0,y1:Math.sin(a)*r0,x2:Math.cos(a)*(r0+len),y2:Math.sin(a)*(r0+len),stroke:INK,"stroke-width":1.3,"stroke-linecap":"round"},g);
+  addFx({g,k:"line",t:0,life:.3,x:cx,y:cy,vx:0,vy:0,grav:0,rot:0,vr:0})}}
+const WORDS=["BONK!","BOP!","THUD!","CLONK!","NICE!","R-R-RAM!","DONK!"];
+function word(txt,x,y,size,col,force){
+  if(!force&&fx.some(f=>f.k==="word"&&f.t<.38))return;
+  fx.forEach(f=>{if(f.k==="word")f.t=Math.max(f.t,f.life*.72)});
+  const g=mk("g",{},E.fx),tx=mk("text",{x:0,y:0,"text-anchor":"middle","font-family":"'IDK Title','Bradley Hand',cursive","font-weight":700,"font-size":size,fill:col,stroke:INK,"stroke-width":size*.19,"paint-order":"stroke","stroke-linejoin":"round"},g);
+  tx.textContent=txt;addFx({g,k:"word",t:0,life:.9,x,y,vx:rnd(-4,4),vy:-9,grav:0,rot:rnd(-12,12),vr:0})}
+function stepFx(dt){
+  for(let i=fx.length-1;i>=0;i--){const p=fx[i];p.t+=dt;
+    if(p.t>=p.life){p.g.remove();fx.splice(i,1);continue}
+    const u=p.t/p.life;let sc=1,op=1;
+    p.vy+=p.grav*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+    if(p.k==="ring"){const r=p.r0+(p.r1-p.r0)*(1-Math.pow(1-u,2.2));p.g.firstChild.setAttribute("r",r.toFixed(2));op=(1-u)*.75;p.g.firstChild.setAttribute("stroke-width",(1.6*(1-u)+.2).toFixed(2))}
+    else if(p.k==="word"){sc=u<.18?.4+u/.18*.9:1.3-.3*Math.min(1,(u-.18)*3);op=u>.65?1-(u-.65)/.35:1}
+    else if(p.k==="line"){op=1-u;sc=1+u*.5}
+    else{op=u>.6?1-(u-.6)/.4:1;sc=1-u*.3}
+    p.g.setAttribute("transform",`translate(${p.x.toFixed(2)},${p.y.toFixed(2)}) rotate(${p.rot.toFixed(1)}) scale(${sc.toFixed(3)})`);
+    p.g.setAttribute("opacity",op.toFixed(2));
+  }
+}
+const COLS=["#F2C230","#B895FF","#FF7A5A","#7BC043","#3DB5D6"];
+function beatFx(i){if(!S.fx)return;ring(23,38,i%4===0?"#D4503C":INK,.55,i%4===0?1.4:.9)}
+function hitFx(dir){
+  if(!S.fx)return;const c=S.combo,pw=S.power;
+  ring(22,44,"#D4503C",.5,1.6);
+  lines(0,4,8,28,5+Math.min(5,c*.4));
+  const n=3+Math.min(7,c>>1);
+  for(let i=0;i<n;i++){const a=rnd(-Math.PI*.95,-Math.PI*.05);spark(rnd(-18,18),rnd(-38,-30),COLS[i%COLS.length],rnd(1.5,3),Math.cos(a)*rnd(20,50)+dir*10,Math.sin(a)*rnd(25,55))}
+  word(WORDS[(Math.random()*WORDS.length)|0],rnd(-18,18)+dir*6,-44,8.5+Math.min(3,c*.15),"#F2C230",false);
+  shX.v+=rnd(-1,1)*120*pw;shY.v+=rnd(2,6)*45*pw;
+  if(c>0&&c%5===0){word("x"+c+"!",0,-50,10,"#FF7A5A",true);for(let i=0;i<14;i++)confetti(rnd(-20,20),-34,COLS[i%COLS.length])}
+  if(c===15){word("RAMMER MODE!",0,-46,8.5,"#D4503C",true);ring(20,60,"#F2C230",.8,2);shX.v+=300;shY.v+=200;for(let i=0;i<30;i++)confetti(rnd(-26,26),-34,COLS[i%COLS.length])}
+}
+
 /* ---------- actions ---------- */
 function look(dir){gaze.t=clamp(dir,-1,1)*GAZE}
 function bop(dir,fromUser){
   if(fromUser){S.bops++;E.sBops.textContent=S.bops;playBonk()}
   look(dir);S.lastDir=dir||S.lastDir;
-  if(S.nodOn){nod.v+=fromUser?75:45;tilt.v+=(dir||S.lastDir)*(fromUser?70:45)}
+  if(fromUser){const n=performance.now()/1000;if(n-S.lastBop>1.5)S.combo=0;S.combo++;S.lastBop=n;if(S.combo>S.best)S.best=S.combo}
+  if(S.nodOn)kick(fromUser?1:.55,dir||S.lastDir);
+  if(fromUser)hitFx(dir||S.lastDir);
   if(fromUser&&S.mode==="auto"){S.cycle=(S.cycle+1)%NAMES.length;setExpr(NAMES[S.cycle])}
 }
 function toSvgX(ev){const r=E.stage.getBoundingClientRect(),vb=E.stage.viewBox.baseVal;const sc=Math.min(r.width/vb.width,r.height/vb.height);
@@ -220,23 +301,35 @@ setInterval(()=>{const now=performance.now();if(nextBeat<now-600)nextBeat=now+50
 
 /* ---------- render ---------- */
 const P=(a,b,c,d)=>`M${a.toFixed(3)},${b.toFixed(3)} L${c.toFixed(3)},${d.toFixed(3)}`;
-let last=performance.now();
+let last=performance.now();const hist=[];
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
   while(queue.length&&queue[0].t<=now){
     const b=queue.shift();S.beat=b.i;
     look(b.i%2?1:-1);                                   /* eyes swing left, right, left, right */
     if(S.mode==="auto")setExpr(SEQ[b.i%SEQ.length]);     /* brows change expression */
-    if(S.nodOn){nod.v+=45;tilt.v+=(b.i%2?1:-1)*45}
+    if(S.nodOn)kick(.55,b.i%2?1:-1);
+    beatFx(b.i);
     dots.forEach((d,k)=>d.classList.toggle("on",k===b.i%4));
   }
   const n=Math.max(1,Math.ceil(dt*120)),h=dt/n;
-  for(let k=0;k<n;k++){gaze.step(h);nod.step(h);tilt.step(h);for(const s of brow)s.step(h)}
+  for(let k=0;k<n;k++){gaze.step(h);nod.step(h);tilt.step(h);sway.step(h);sq.step(h);shX.step(h);shY.step(h);for(const s of brow)s.step(h)}
   const gx=gaze.x;
   E.eyeL.setAttribute("d",P(-9+gx,8,-9+gx,13));E.eyeR.setAttribute("d",P(9+gx,8,9+gx,13));
   E.browL.setAttribute("d",P(brow[0].x,brow[1].x,brow[2].x,brow[3].x));
   E.browR.setAttribute("d",P(brow[4].x,brow[5].x,brow[6].x,brow[7].x));
-  E.rig.setAttribute("transform",`translate(0,${nod.x.toFixed(3)}) rotate(${tilt.x.toFixed(3)} 0 25)`);
+  const sx=1+.5*sq.x,sy=1-.7*sq.x;               /* tiny rigid squash/stretch about the chin */
+  const rt=`translate(${sway.x.toFixed(3)},${nod.x.toFixed(3)}) rotate(${tilt.x.toFixed(3)} 0 25) translate(0,25) scale(${sx.toFixed(4)},${sy.toFixed(4)}) translate(0,-25)`;
+  E.rig.setAttribute("transform",rt);
+  /* afterimage trails follow the head a moment late */
+  hist.push({t:now,rt});while(hist.length&&hist[0].t<now-260)hist.shift();
+  const spd=Math.min(1,(Math.abs(nod.v)+Math.abs(sway.v)+Math.abs(tilt.v)*.6)/260);
+  const at=ms=>{for(let i=hist.length-1;i>=0;i--)if(hist[i].t<=now-ms)return hist[i].rt;return hist.length?hist[0].rt:""};
+  E.echo1.setAttribute("transform",at(55));E.echo2.setAttribute("transform",at(115));
+  E.echo1.setAttribute("opacity",S.fx?(spd*.32).toFixed(3):0);E.echo2.setAttribute("opacity",S.fx?(spd*.16).toFixed(3):0);
+  E.world.setAttribute("transform",`translate(${(shX.x*.012).toFixed(3)},${(shY.x*.012).toFixed(3)})`);
+  if(S.combo>0&&now/1000-S.lastBop>1.5)S.combo=0;
+  stepFx(dt);
   requestAnimationFrame(frame);
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){last=performance.now();nextBeat=performance.now()+100;queue.length=0}});
