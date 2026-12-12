@@ -19692,7 +19692,7 @@ function fkOpen(pick) {
   FKB.asm = null; FKB.parts = []; FKB.doneR = null;
   const mats = FK_KINDS.map((k) => '<span><canvas data-ic="' + k + '" width="10" height="8"></canvas>' + FK_MAT[k].n.split(" ").pop() + ' <b id="fkm_' + k + '">0</b></span>').join("");
   const recs = Object.keys(FK_REC).map((k) => '<button class="gbtn alt" data-r="' + k + '"><canvas data-ic="' + k + '" width="10" height="8"></canvas>' + FK_REC[k].n + "</button>").join("");
-  crPanel("fkPanel", "FIELD WORKBENCH", '<div class="fkmats">' + mats + '</div><div class="fkrec">' + recs + '</div><canvas id="fkCv" class="p6cv" width="384" height="168" style="max-height:34vh;touch-action:none"></canvas><div class="p6msg" id="fkMsg" style="font-size:7px;line-height:1.7;min-height:3.4em"></div>',
+  crPanel("fkPanel", "FIELD WORKBENCH", '<div class="fkmats">' + mats + '</div><div class="fkrec">' + recs + '</div><canvas id="fkCv" class="p6cv" width="384" height="168" style="max-height:none;width:100%;max-width:384px;height:auto;aspect-ratio:384/168;object-fit:fill;margin:0 auto;display:block;touch-action:none"></canvas><div class="p6msg" id="fkMsg" style="font-size:7px;line-height:1.7;min-height:3.4em"></div>',
     '<button class="gbtn" id="fkBuild">BUILD IT</button><button class="gbtn alt" id="fkEquip" hidden>CARRY THIS ONE</button><button class="gbtn alt" data-cr="close">CLOSE</button>', (el, close) => {
       el.querySelectorAll("canvas[data-ic]").forEach((c) => { const q = c.getContext("2d"); q.imageSmoothingEnabled = false; q.clearRect(0, 0, 10, 8); q.drawImage(fkSpr(c.dataset.ic), 1, 1, 10, 8, 0, 0, 10, 8); });
       const cv = el.querySelector("#fkCv"), g = cv.getContext("2d"), msg = el.querySelector("#fkMsg"), bB = el.querySelector("#fkBuild"), bE = el.querySelector("#fkEquip");
@@ -19720,6 +19720,7 @@ function fkOpen(pick) {
         if (A.i >= R.steps.length) setTimeout(() => {
           const m = fkS().m; for (const q in R.need) m[q] = Math.max(0, (m[q] || 0) - R.need[q]);
           if (R.tool) { crGive(R.tool, 0); } else { fkS().g[FKB.r] = (fkS().g[FKB.r] || 0) + 1; if (!fkS().sel) fkS().sel = FKB.r; }
+          if (R.onMake) { try { R.onMake(); } catch (e) {} }
           fkS().made[FKB.r] = (fkS().made[FKB.r] || 0) + 1; A.done = 1; FKB.doneR = FKB.r; $sx("success");
           FKB.asm = null; try { c2Save(room); } catch (e) {} sync(); fkBtns(); msg.innerHTML = R.done + "<br><span class='hint'>" + R.use + "</span>";
           FKB.flash = 30;
@@ -19790,7 +19791,7 @@ function fdObjs() {
 function fdOpen() {
   const has = inv.includes("cremag");
   FD.obj = fdObjs(); FD.mx = FD.tx = 192; FD.my = FD.ty = 30; FD.on = 0; FD.told = {};
-  crPanel("fdPanel", "THE STORM DRAIN", '<canvas id="fdCv" class="p6cv" width="384" height="216" style="max-height:46vh;touch-action:none;cursor:crosshair"></canvas><div class="p6msg" id="fdMsg" style="font-size:7px;line-height:1.7;min-height:3.4em"></div>',
+  crPanel("fdPanel", "THE STORM DRAIN", '<canvas id="fdCv" class="p6cv" width="384" height="216" style="max-height:none;width:100%;max-width:384px;height:auto;aspect-ratio:384/216;object-fit:fill;margin:0 auto;display:block;touch-action:none;cursor:crosshair"></canvas><div class="p6msg" id="fdMsg" style="font-size:7px;line-height:1.7;min-height:3.4em"></div>',
     (has ? '<button class="gbtn" id="fdOn">MAGNET: OFF</button>' : '<button class="gbtn" id="fdCraft">OPEN THE WORKBENCH</button>') + '<button class="gbtn alt" data-cr="close">CLOSE</button>', (el, close) => {
       const cv = el.querySelector("#fdCv"), g = cv.getContext("2d"), msg = el.querySelector("#fdMsg"); g.imageSmoothingEnabled = false; FD.msg = msg; FD.close = close;
       msg.innerHTML = has ? "Drag on the picture to lower and steer the magnet on its cord. Switch it <b>ON</b> to pull, and raise what it catches to the top. Switch it <b>OFF</b> up there to let go into your hand." :
@@ -20319,101 +20320,205 @@ window.__evoEVX = { EVX };
 
 /* ---- chronos/patch/85-ch4-5-hands-on.js ---- */
 /* ======================= CHAPTERS 4 AND 5: HANDS-ON, NOT "WALK THERE, PRESS THE BUTTON" =======================
-   The played game (arcade) had trimmed chapters 4 and 5 down to walking about and holding a button while a bar filled:
-   the rope, the hook, the plank, the fuse, the battery and the crane remote were simply put in your bag. Now:
-   * THE SEARCHES ARE BACK: search the fish stall and the porter's trolley, choose a sound plank, rewire the fuse cabinet,
-     test the batteries, find the crane remote and fit its cells the right way round. Things you find, you carry.
-   * THE PLANK BRIDGE (rooftops): slide the plank across the gap yourself. A plank that bends under you rocks and creeps
-     in from its ends, so each end needs a good BITE on the roof (builders call it "bearing"). Step on it and find out.
-   * THE SIGNAL LAMP (pier): wire battery, fuse, switch and lamp with real wires, terminal to terminal. A gap means no
-     current; a loop without the lamp is a SHORT CIRCUIT and the fuse blows (that is its job). Ohm's law says why it holds.
-   * THE SPARES TIN (shipyard office): which fuse does the control booth need? Add up the watts on the booth's load plate,
-     work out the current (I = P / V) and pick the right envelope: too small blows, too big lets the cable overheat.
-   * THE HATCH WHEEL (dock rim): it's rusted solid. Your hardest push on the wheel's rim can't shift it. TORQUE is force x
-     distance from the centre, so build a LEVER BAR at the workbench (scrap pipe + wire) and slide it over a spoke.
+   The played game (arcade) had trimmed chapters 4 and 5 down to walking about and holding a button while a bar filled.
+   Now you find things, build things and work things out:
+   * THE PLANK IS IN THE WORLD, NOT A TASK. The pile in the market has three boards lying in it. LOOK at each (a card floats
+     over it, the same card format as the material tips), then TAKE one; take the wet or cracked one and it tells you why not.
+     On the roofs you slide it across the gap and WALK over it: it bows in the middle under you and creaks.
+   * THE WORKBENCH (CRAFT / C) builds more tools, each with its science: GRAPPLING HOOK (the market's trolley is a heap of
+     scrap, nothing is handed over), LEVER BAR (the rusted hatch), BOLT CUTTERS (a compound lever) and a GRABBER (reach).
+     Cards float over every parts heap so you always know what it is good for.
+   * THE SIGNAL LAMP (pier): wire battery, fuse, switch and lamp terminal to terminal. A gap means no current; a loop without
+     the lamp is a SHORT CIRCUIT and the fuse blows. Ohm's law says why it holds.
+   * THE SPARES TIN (shipyard office): switch the booth's loads on one at a time and watch the ammeter, then fit a fuse and
+     TEST it twice: everything on (must hold) and a fault (must blow before the cable cooks).
+   * THE HATCH WHEEL (dock rim): rusted solid. Your push on the rim gives too little torque; build the lever bar.
+   All panels are drawn at a whole-number pixel scale, so the pixel art stays crisp on any screen.
    Tests without arcade mode keep the old chapter (leanOn() is false there). */
-const HO = { pb: null, lc: null, ft: null, hw: null };
+const HO = { lc: null, ft: null, hw: null, plk: null, pl: { i: 0, seen: {} }, card: null, dust: [] };
 const hoOn = () => typeof leanOn === "function" && leanOn() && typeof crIs === "function" && crIs();
-function hoT(g, s, x, y, c, sz) { g.font = (sz || 6) + 'px "Press Start 2P",monospace'; g.textBaseline = "top"; g.fillStyle = "rgba(0,0,0,.6)"; g.fillText(s, x + 1, y + 1); g.fillStyle = c || "#e8e0c8"; g.fillText(s, x, y); }
-function hoLoop(key, el, draw) { const L = () => { if (el.hidden || !document.body.contains(el)) { HO[key + "Raf"] = 0; const s = HO[key]; if (s && s.cleanup) try { s.cleanup(); } catch (e) {} return; } try { draw(); } catch (e) { console.error("ho " + key, e); } HO[key + "Raf"] = requestAnimationFrame(L); }; cancelAnimationFrame(HO[key + "Raf"] || 0); HO[key + "Raf"] = requestAnimationFrame(L); }
 
-/* ---------------- 1. the searches are back ---------------- */
-const HO_BACK = ["4.rope", "4.hook", "4.plank", "4.fuse", "4.batt", "5.fuse", "5.remote", "5.cells"];
+/* ---------------- pixel drawing helpers (integer coordinates, crisp at any whole scale) ---------------- */
+function hoCv(cv, LW, LH) { /* a canvas LWxLH logical px, drawn at the biggest whole-number scale that fits the panel */
+  const dpr = window.devicePixelRatio || 1, host = cv.parentElement, avail = Math.max(200, (host && host.clientWidth) || 480);
+  const k = Math.max(1, Math.min(6, Math.floor((avail * dpr) / LW)));
+  cv.width = LW * k; cv.height = LH * k; cv._k = k; cv._lw = LW; cv._lh = LH;
+  cv.style.cssText = "width:" + (LW * k) / dpr + "px;height:" + (LH * k) / dpr + "px;max-height:none;max-width:100%;object-fit:fill;image-rendering:pixelated;display:block;margin:6px auto;touch-action:none";
+  const g = cv.getContext("2d"); g.setTransform(k, 0, 0, k, 0, 0); g.imageSmoothingEnabled = false; return g;
+}
+const hoPt = (cv, e) => { const p = cvPt(cv, e), k = cv._k || 1; return [p[0] / k, p[1] / k]; };
+const hoPx = (g, x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x | 0, y | 0, w | 0, h | 0); };
+function hoBox(g, x, y, w, h, c, hi, lo, ol) { x |= 0; y |= 0; w |= 0; h |= 0; if (ol) hoPx(g, x - 1, y - 1, w + 2, h + 2, ol); hoPx(g, x, y, w, h, c); if (hi) { hoPx(g, x, y, w, 1, hi); hoPx(g, x, y, 1, h, hi); } if (lo) { hoPx(g, x, y + h - 1, w, 1, lo); hoPx(g, x + w - 1, y, 1, h, lo); } }
+function hoDisc(g, cx, cy, r, c) { cx |= 0; cy |= 0; for (let y = -r; y <= r; y++) { const w = Math.round(Math.sqrt(r * r + 0.5 - y * y)); hoPx(g, cx - w, cy + y, 2 * w + 1, 1, c); } }
+function hoRing(g, cx, cy, r, th, c) { cx |= 0; cy |= 0; for (let y = -r; y <= r; y++) { const w = Math.round(Math.sqrt(r * r + 0.5 - y * y)), wi = r - th >= Math.abs(y) ? Math.round(Math.sqrt(Math.max(0, (r - th) * (r - th) + 0.5 - y * y))) : -1;
+  if (wi < 0) hoPx(g, cx - w, cy + y, 2 * w + 1, 1, c); else { hoPx(g, cx - w, cy + y, w - wi, 1, c); hoPx(g, cx + wi + 1, cy + y, w - wi, 1, c); } } }
+function hoLine(g, x0, y0, x1, y1, c, th) { x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1); th = th || 1; const dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1; let e = dx - dy;
+  for (let n = 0; n < 900; n++) { hoPx(g, x0, y0, th, th, c); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 > -dy) { e -= dy; x0 += sx; } if (e2 < dx) { e += dx; y0 += sy; } } }
+function hoCurvePt(A, B, sag, u) { return [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u + Math.sin(u * Math.PI) * sag]; }
+function hoCurve(g, A, B, sag, c, th, shade) { const N = 28; let P = A;
+  if (shade) { for (let i = 1; i <= N; i++) { const Q = hoCurvePt(A, B, sag, i / N); hoLine(g, P[0] + 1, P[1] + 2, Q[0] + 1, Q[1] + 2, shade, th); P = Q; } P = A; }
+  for (let i = 1; i <= N; i++) { const Q = hoCurvePt(A, B, sag, i / N); hoLine(g, P[0], P[1], Q[0], Q[1], c, th); P = Q; } }
+function hoTxt(g, s, x, y, c, al, sz) { g.font = (sz || 8) + 'px "Press Start 2P",monospace'; g.textBaseline = "top"; g.textAlign = al || "left"; g.fillStyle = "#000"; g.fillText(s, x + 1, y + 1); g.fillStyle = c || "#e8e0c8"; g.fillText(s, x, y); g.textAlign = "left"; }
+function hoDither(g, x, y, w, h, c, a) { g.fillStyle = c; for (let j = 0; j < h; j++) for (let i = (j + a) & 1; i < w; i += 2) g.fillRect(x + i, y + j, 1, 1); }
+function hoLoop(key, el, draw) { const L = () => { if (el.hidden || !document.body.contains(el)) { HO[key + "Raf"] = 0; const s = HO[key]; if (s && s.cleanup) try { s.cleanup(); } catch (e) {} return; }
+  try { draw(); } catch (e) { console.error("ho " + key, e); } HO[key + "Raf"] = requestAnimationFrame(L); }; cancelAnimationFrame(HO[key + "Raf"] || 0); HO[key + "Raf"] = requestAnimationFrame(L); }
+
+/* ---------------- the floating card (the material-tip format, in the world) ---------------- */
+function hoWrap(s, n) { const w = String(s).split(" "), L = []; let c = ""; for (const t of w) { if ((c + " " + t).trim().length > n) { L.push(c); c = t; } else c = (c + " " + t).trim(); } if (c) L.push(c); return L; }
+function hoCard(x, y, title, text, ms) { HO.card = { room, x, y, title, lines: hoWrap(text, 38), t: 0, n: Math.round((ms || 6500) / 16.7) }; }
+function hoCardDraw() {
+  const C = HO.card; if (!C || C.room !== room) return; if (!modal) C.t++; if (C.t > C.n) { HO.card = null; return; }
+  const a = Math.min(1, C.t / 8, (C.n - C.t) / 10), w = 100, h = 9 + C.lines.length * 4.6, x = camX + 54, y = 3;
+  ctx.globalAlpha = a; fill("#000", x - 0.6, y - 0.6, w + 1.2, h + 1.2); fill("#10162c", x, y, w, h); fill("#ffd23a", x, y, w, 0.6); fill("#ffd23a", x, y + h - 0.6, w, 0.6); fill("#ffd23a", x, y, 0.6, h); fill("#ffd23a", x + w - 0.6, y, 0.6, h);
+  text(C.title, x + 3, y + 2.2, "#ffd23a", '2.6px "Press Start 2P",monospace'); C.lines.forEach((l, i) => text(l, x + 3, y + 6.6 + i * 4.6, "#e8eaf4", '2.4px "Press Start 2P",monospace'));
+  ctx.globalAlpha = 1;
+}
+/* parts heaps: a prop that tops your materials up and floats a card saying what they are good for */
+function hoHeap(room0, id, x, label, show, need, title, tip, parts) {
+  crAddProp(room0, { id, x, r: 14, label: () => (hoOn() && show() ? label : null), use: () => {
+    const S = fkS(); let gave = [];
+    for (const q in need) if ((S.m[q] || 0) < need[q]) { gave.push((need[q] - (S.m[q] || 0)) + " " + FK_MAT[q].n.toLowerCase()); S.m[q] = need[q]; }
+    $sx(gave.length ? "pickup" : "click"); hoCard(x, C2_FLOOR - 26, title, tip, 7500);
+    if (gave.length) toast("<b>" + title + ".</b> You take " + gave.join(", ") + ". " + parts + " Press <b>C</b> (or CRAFT) to build it.", 4200);
+    try { c2Save(room); } catch (e) {} try { fkBtns(); } catch (e) {} } });
+  const d = CR_R[room0], _bk = d.back;
+  d.back = function () { const r = _bk ? _bk.apply(this, arguments) : undefined; if (hoOn() && show()) { try { const g = C2_FLOOR;
+    fill("#14181e", x - 9, g - 3, 18, 3); fill("#5a646e", x - 8, g - 5, 9, 1.4); fill("#7a848e", x - 2, g - 6.4, 10, 1.4); fill("#a8521e", x + 3, g - 4, 4, 1); fill("#4a525c", x - 6, g - 2.4, 12, 1); fill("#c8d0d8", x - 6, g - 5.4, 2, 0.5);
+    if ((CR.t + x) % 80 < 5) fill("#fff", x + 1 + (CR.t % 5), g - 6, 0.6, 0.6); } catch (e) {} } return r; };
+}
+for (const rid of ["hbMarket", "hbRoof", "hbUnder", "syWinch", "syRim"]) { const d = CR_R[rid]; if (!d) continue; const _f = d.front; d.front = function () { const r = _f ? _f.apply(this, arguments) : undefined; if (hoOn()) { try { hoCardDraw(); } catch (e) {} } return r; }; }
+
+/* ---------------- 1. the searches are back, and the steps that were just buttons are hidden or real ---------------- */
+const HO_BACK = ["4.rope", "4.hook", "4.plank", "4.fuse", "4.batt", "5.fuse", "5.remote", "5.cells", "4.intake"];
 for (const id of HO_BACK) delete LEAN[id];
-for (const ch of [4, 5]) for (const st of (CR_Q[ch] || [])) for (const s of st.subs) if (HO_BACK.includes(s[0])) s[2] = undefined;
-{ const q = CR_Q[4] && CR_Q[4][8]; if (q) Object.defineProperty(q, "hint", { get: () => leanOn() ? "The signal lamp on the pier is dead. Rewire the maintenance room's fuse cabinet to free the 10 A fuse, test the batteries on the charger and take a full one, then wire the lamp: battery, fuse, switch and lamp in one loop." : "The harbor signal lamp on the pier needs a fuse and a charged battery. Test the batteries before you carry one out.", configurable: true }); }
-{ const q = CR_Q[5] && CR_Q[5][3]; if (q) { const h0 = q.hint; Object.defineProperty(q, "hint", { get: () => leanOn() ? "Use the map's key to find the crane controls, the chain winch, the flood gate and the coil store. The control booth's fuse blew: work out which spare it needs from the tin in the office. Then open the walkway gate with the card." : h0, configurable: true }); } }
-{ const q = CR_Q[5] && CR_Q[5][10]; if (q) { const h0 = q.hint; Object.defineProperty(q, "hint", { get: () => leanOn() ? "The hatch under the platform is rusted shut. A longer handle turns harder: build a LEVER BAR at the workbench (CRAFT) and slide it over a spoke. Then look at the magnetic assembly and read the warning plate." : h0, configurable: true }); } }
+for (const ch of [4, 5]) for (const st of (CR_Q[ch] || [])) for (const s of st.subs) {
+  if (HO_BACK.includes(s[0])) s[2] = undefined;
+  if (s[0] === "4.plank" || s[0] === "4.gap") s[2] = () => !leanOn(); /* in the world, not on the list */
+  if (s[0] === "4.hook") { const t0 = s[1]; Object.defineProperty(s, 1, { get: () => (leanOn() ? "Build a grappling hook at the workbench" : t0), configurable: true }); }
+  if (s[0] === "4.intake") { const t0 = s[1]; Object.defineProperty(s, 1, { get: () => (leanOn() ? "Build a grabber and clear the pump intake" : t0), configurable: true }); }
+}
+const hoHint = (ch, i, t) => { const q = CR_Q[ch] && CR_Q[ch][i]; if (!q) return; const d0 = Object.getOwnPropertyDescriptor(q, "hint"), h0 = d0 && d0.get ? d0.get : () => d0.value; Object.defineProperty(q, "hint", { get: () => (leanOn() ? t : h0()), configurable: true }); };
+hoHint(4, 2, "The way out is a fire-escape ladder, pulled up on a balcony. You need a rope and a hook to throw. The porter's trolley is a heap of scrap: build the hook at the workbench (CRAFT). Look through the plank pile and take a sound board for the rooftops.");
+hoHint(4, 4, "Evolved walk in the rooms under the skylights. Don't stand on a skylight while one is underneath: wait behind a chimney until it moves on. Slide your plank across the gap, then find the radio by the aerial.");
+hoHint(4, 6, "The hand pump can empty the underpass, but its intake is choked with rubbish jammed down the pipe. Build a grabber to reach it, then pump steadily. Don't stop on the cracked grates, and jump the drums the current carries.");
+hoHint(4, 8, "The signal lamp on the pier is dead. Rewire the maintenance room's fuse cabinet to free the 10 A fuse, test the batteries on the charger and take a full one, then wire the lamp: battery, fuse, switch and lamp in one loop.");
+hoHint(5, 3, "Use the map's key to find the crane controls, the chain winch, the flood gate and the coil store. The control booth's fuse blew: work out which spare it needs at the tin in the office. Then open the walkway gate with the card.");
+hoHint(5, 10, "The hatch under the platform is rusted shut. A longer handle turns harder: build a LEVER BAR at the workbench (CRAFT) and slide it over a spoke. Then look at the magnetic assembly and read the warning plate.");
 
-/* ---------------- 2. the plank bridge (rooftops) ---------------- */
-const PB = { S: 40, E0: 140, E1: 236, LEN: 144, MIN: 0.5 };
-function pbBite(p) { return { L: (PB.E0 - p) / PB.S, R: (p + PB.LEN - PB.E1) / PB.S }; }
-/* what happens when you step on it: "reach" (doesn't reach), "slip" (an end slides off), "ok" */
-function pbJudge(p) { const b = pbBite(p); if (b.L <= 0 || b.R <= 0) return { r: "reach", side: b.L <= 0 ? "L" : "R", b }; if (b.L < PB.MIN || b.R < PB.MIN) return { r: "slip", side: b.L < b.R ? "L" : "R", b }; return { r: "ok", b }; }
-function pbOpen() {
-  const st = HO.pb = { p: 60, drag: null, walk: null, t: 0, fall: 0, tries: 0 };
-  crPanel("hoPlank", "BRIDGE THE GAP", '<canvas id="pbCv" class="p6cv" width="384" height="168" style="max-height:34vh;touch-action:none"></canvas><div class="p6msg" id="pbMsg" style="font-size:7px;line-height:1.7;min-height:30px">Drag the plank (or use &#9664; &#9654;) so it rests on <b>both</b> roofs, then step on it.</div>',
-    '<button class="gbtn alt" id="pbL">&#9664;</button><button class="gbtn alt" id="pbR">&#9654;</button><button class="gbtn" id="pbGo">STEP ON IT</button><button class="gbtn alt" data-cr="close">CLOSE</button>', (el, close) => {
-      const cv = el.querySelector("#pbCv"), g = cv.getContext("2d"), msg = el.querySelector("#pbMsg"), go = el.querySelector("#pbGo"); g.imageSmoothingEnabled = false;
-      const nudge = (d) => { if (st.walk) return; st.p = c3Clamp(st.p + d, 20, 200); $sx("click"); };
-      el.querySelector("#pbL").onclick = () => nudge(-2); el.querySelector("#pbR").onclick = () => nudge(2);
-      cv.onpointerdown = (e) => { if (st.walk) return; const [x, y] = cvPt(cv, e); if (y > 40 && y < 120) { st.drag = x - st.p; cv.setPointerCapture && cv.setPointerCapture(e.pointerId); } };
-      cv.onpointermove = (e) => { if (st.drag == null || st.walk) return; const [x] = cvPt(cv, e); st.p = c3Clamp(Math.round(x - st.drag), 20, 200); };
-      cv.onpointerup = cv.onpointercancel = () => { st.drag = null; };
-      go.onclick = () => { if (st.walk) return; st.walk = { x: 100, t: 0, j: pbJudge(st.p) }; st.fall = 0; st.tries++; go.disabled = true; $sx("step"); };
-      st.done = (ok, j) => {
-        go.disabled = false;
-        if (ok) { const n = hbN(); n.plank = 1; crTake("crplank"); $sx("clank"); crDo("4.gap");
-          msg.innerHTML = '<span class="ok">IT HOLDS.</span> A plank across a gap is a <b>beam</b>. Your weight bends it, and a bending plank rocks and creeps in at its ends, so each end needs a good <b>bite</b> on its support. Builders call it <b>bearing</b>.';
-          setTimeout(() => { close(); toast("<b>THE PLANK HOLDS.</b> " + j.b.L.toFixed(2) + " m on this roof, " + j.b.R.toFixed(2) + " m on that one. Steady steps.", 3000); }, 2200); return; }
-        $sx("locked");
-        if (j.r === "reach") msg.innerHTML = '<span class="no">It doesn\'t reach.</span> One end is hanging in the air over the gap. Slide it so it rests on <b>both</b> roofs.';
-        else msg.innerHTML = '<span class="no">IT SLIPPED!</span> Only <b>' + Math.max(0, Math.min(j.b.L, j.b.R)).toFixed(2) + ' m</b> rested on the ' + (j.side === "L" ? "near" : "far") + ' roof. As the plank bent under you, that end crept in and slid off. You jumped back just in time. Give <b>both</b> ends at least <b>' + PB.MIN.toFixed(1) + ' m</b>.';
-      };
-      hoLoop("pb", el, () => pbDraw(g));
-    });
-}
-function pbDraw(g) {
-  const st = HO.pb, T = performance.now() / 16 | 0;
-  /* dusk sky, the street far below, the two roofs */
-  const sk = g.createLinearGradient(0, 0, 0, 168); sk.addColorStop(0, "#2a2a4a"); sk.addColorStop(0.6, "#a8604a"); sk.addColorStop(1, "#40283a"); g.fillStyle = sk; g.fillRect(0, 0, 384, 168);
-  for (let i = 0; i < 9; i++) { g.fillStyle = "#24203a"; const x = i * 46 - 10, h = 40 + (i * 37) % 30; g.fillRect(x, 168 - h - 10, 34, h + 10); g.fillStyle = "rgba(255,210,120,.5)"; for (let k = 0; k < 4; k++) if ((i + k * 3) % 4) g.fillRect(x + 5 + (k % 2) * 14, 168 - h + 4 + (k >> 1) * 10, 4, 4); }
-  g.fillStyle = "#1a1626"; g.fillRect(PB.E0, 120, PB.E1 - PB.E0, 48);
-  for (const [x0, x1] of [[0, PB.E0], [PB.E1, 384]]) { g.fillStyle = "#4a3a3a"; g.fillRect(x0, 96, x1 - x0, 72); g.fillStyle = "#6a5048"; g.fillRect(x0, 96, x1 - x0, 3); for (let x = x0; x < x1; x += 12) { g.fillStyle = "#3a2c2c"; g.fillRect(x, 100, 1, 68); } }
-  g.fillStyle = "#8a6a58"; g.fillRect(PB.E0 - 3, 94, 3, 4); g.fillRect(PB.E1, 94, 3, 4);
-  /* metre ticks across the gap */
-  for (let m = 0; m <= 2.4 + 1e-6; m += 0.6) { const x = PB.E0 + m * PB.S; g.fillStyle = "rgba(255,255,255,.35)"; g.fillRect(x, 132, 1, 4); }
-  hoT(g, "GAP 2.4 m", PB.E0 + 18, 140, "#cfd8e8", 6); hoT(g, "PLANK 3.6 m", 8, 8, "#ffe8b0", 6);
-  /* the plank (and the walker) */
-  const j = st.walk ? st.walk.j : pbJudge(st.p); let px = st.p, sag = 0, tilt = 0, drop = 0;
-  if (st.walk) { const W = st.walk; W.t++; if (W.j.r === "ok" || W.x < 188) W.x += 0.9; const u = c3Clamp((W.x - PB.E0) / (PB.E1 - PB.E0), 0, 1); sag = Math.sin(u * Math.PI) * 5;
-    if (W.j.r !== "ok") { /* creeping in, then off */ const creep = Math.min(1, W.t / 120); px += (W.j.side === "L" ? 1 : -1) * creep * 10 * (W.j.r === "reach" ? 0 : 1);
-      if (W.j.r === "reach" || W.x >= 160) { st.fall += 1; tilt = Math.min(0.9, st.fall / 30) * (W.j.side === "L" ? -1 : 1); drop = st.fall * st.fall * 0.04; } }
-    if (W.j.r === "ok" && W.x > PB.E1 + 30 && !W.end) { W.end = 1; st.done(true, W.j); }
-    if (W.j.r !== "ok" && st.fall > 50 && !W.end) { W.end = 1; st.walk = null; st.done(false, W.j); } }
-  g.save(); const cx = px + PB.LEN / 2; g.translate(cx, 93 + drop); g.rotate(tilt);
-  g.fillStyle = "#2a1a10"; g.beginPath(); g.moveTo(-PB.LEN / 2, -4); g.quadraticCurveTo(0, sag * 2 - 4, PB.LEN / 2, -4); g.lineTo(PB.LEN / 2, 3); g.quadraticCurveTo(0, 3 + sag * 2, -PB.LEN / 2, 3); g.fill();
-  g.fillStyle = "#c8985a"; g.beginPath(); g.moveTo(-PB.LEN / 2 + 1, -3); g.quadraticCurveTo(0, sag * 2 - 3, PB.LEN / 2 - 1, -3); g.lineTo(PB.LEN / 2 - 1, 2); g.quadraticCurveTo(0, 2 + sag * 2, -PB.LEN / 2 + 1, 2); g.fill();
-  g.fillStyle = "#e8c088"; g.beginPath(); g.moveTo(-PB.LEN / 2 + 1, -3); g.quadraticCurveTo(0, sag * 2 - 3, PB.LEN / 2 - 1, -3); g.lineTo(PB.LEN / 2 - 1, -2); g.quadraticCurveTo(0, sag * 2 - 2, -PB.LEN / 2 + 1, -2); g.fill();
-  g.fillStyle = "rgba(90,60,30,.6)"; for (let k = -60; k < 60; k += 17) g.fillRect(k, -0.5 + sag * 2 * (1 - (k / 72) * (k / 72)), 7, 0.8);
-  if (!st.walk) { hoT(g, "< DRAG >", -24, -16, "rgba(255,240,200,.85)", 6); }
-  g.restore();
-  if (st.walk || (st.fall && st.fall < 50)) { const W = st.walk || { x: 160 }; const back = st.fall > 0, wx = back ? Math.max(100, W.x - st.fall * 2) : W.x, u = c3Clamp((wx - PB.E0) / (PB.E1 - PB.E0), 0, 1), wy = 93 + (wx > PB.E0 && wx < PB.E1 ? Math.sin(u * Math.PI) * 5 * 2 : 0) - 26, bob = Math.abs(Math.sin(T / 4)) * 1.5;
-    g.fillStyle = "#1a1a24"; g.fillRect(wx - 3, wy + 4 - bob, 6, 12); g.fillStyle = "#c08a60"; g.fillRect(wx - 2.5, wy - 2 - bob, 5, 6); g.fillStyle = "#3a5a8a"; g.fillRect(wx - 3, wy + 16 - bob, 2, 6 + bob); g.fillRect(wx + 1, wy + 16 - bob, 2, 6 - bob); }
-  /* the bites */
-  if (!st.walk) { const b = j.b; for (const [k, v, x] of [["NEAR ROOF", b.L, 10], ["FAR ROOF", b.R, 262]]) { const c = v <= 0 ? "#ff6a4a" : v < PB.MIN ? "#ffb04a" : "#7aff8a"; hoT(g, k, x, 104, "#e8e0c8", 6); hoT(g, v <= 0 ? "NOT TOUCHING" : "BITE " + v.toFixed(2) + " m", x, 114, c, 6); }
-    if (j.b.L > 0 && j.b.L < 3) { g.fillStyle = "rgba(122,255,138,.35)"; g.fillRect(Math.max(st.p, 0), 99, PB.E0 - Math.max(st.p, 0), 2); }
-    if (j.b.R > 0) { g.fillStyle = "rgba(122,255,138,.35)"; g.fillRect(PB.E1, 99, st.p + PB.LEN - PB.E1, 2); } }
-}
+/* ---------------- 2. more recipes for the workbench (same blueprint format, own science) ---------------- */
+FK_REC.hook = { n: "GRAPPLING HOOK", need: { scrap: 2, wire: 1 }, tool: "crhook", onMake: () => crDo("4.hook"),
+  steps: [["scrap", "A stout <b>steel bar</b>. You will bend it into a J: the curve is what makes a hook a hook."],
+    ["scrap", "Bend the tip back on itself into a <b>barb</b>. A rung slides in easily and can't slip back out the way it came."],
+    ["wire", "Twist an <b>eye</b> in the top with <b>wire</b> and tie the rope through it. Pull on the rope and the load goes straight down the hook's curve, where it is strongest."]],
+  done: "<b>CLINK.</b> It hangs well. A hook doesn't grip: it <b>holds by its shape</b>, so as long as the pull stays on the curve, it can't come off.",
+  use: "At the market's balcony, walk to the throwing mark and aim the throw." };
+FK_ART.hook = ["....aa....", "....ab....", "....ab....", "...abb....", "..abb.....", ".abbbbbba.", "..abbbba..", "....aa...."];
+FK_REC.cut = { n: "BOLT CUTTERS", need: { scrap: 3 }, tool: "crcutters",
+  steps: [["scrap", "Two <b>hardened jaws</b>: steel that is harder than the bolt, or it just dents."],
+    ["scrap", "Two long <b>handles</b>, each one riveted to a jaw and crossing like scissors. The rivet is the pivot."],
+    ["scrap", "Put the pivot <b>close to the jaws</b>: the jaws are short, the handles are long. That is a lever twice over."]],
+  done: "<b>SNIP-TEST.</b> The jaws move a little while your hands move a lot, so they squeeze <b>many times harder than you can</b>: a long arm trades distance for force.",
+  use: "Use them on the bent bracket's bolts at the winch." };
+FK_ART.cut = ["..........", ".ab....ba.", "..ab..ba..", "...abba...", "....yy....", "...abba...", "..ab..ba..", ".ab....ba."];
+FK_REC.grab = { n: "GRABBER", need: { scrap: 2, wire: 1 }, tool: "crgrab",
+  steps: [["scrap", "A long <b>steel rod</b>: you hold one end and the other end reaches a metre down a pipe."],
+    ["wire", "Twist <b>wire</b> into three springy fingers. They open when you let go and close when you pull the cord."],
+    ["scrap", "Bend the <b>fingertips</b> inward. Closed fingers make a cage the rubbish can't slip out of."]],
+  done: "<b>CLACK.</b> Tongs are levers with a long reach: <b>you stay out of the hole while the fingers do the work</b>.",
+  use: "Use it on the pump's choked intake in the flooded underpass." };
+FK_ART.grab = ["..........", "..aa......", "...bb.....", "....bb....", ".....bb...", "......bba.", ".....y..y.", "....y....y"];
+FK_REC.bar = { n: "LEVER BAR", need: { scrap: 2, wire: 1 }, tool: "crbar",
+  steps: [["scrap", "A length of <b>steel pipe</b>. Steel is stiff: it won't bend much when you lean on it."],
+    ["scrap", "Sleeve a second pipe over the end: now the bar is <b>twice as long</b>, and so is your lever arm."],
+    ["wire", "Bind the joint tight with <b>wire</b> so the two pipes can't slip apart under load."]],
+  done: "<b>CLANK.</b> A metre of steel. Slide it over a spoke or a stuck handle and your push acts a long way from the centre: <b>the same push, much more turning.</b>",
+  use: "It's a tool: use it on the rusted hatch at the dock rim (or anything else that's stuck)." };
+FK_ART.bar = ["..........", "........ab", "......abba", "....abba..", "..abbayy..", "abba......", "ba........", ".........."];
+{ const ART = { crbar: [FK_ART.bar, "Lever Bar", "YOUR FIELD WORKBENCH", "Two lengths of steel pipe sleeved together and bound with wire.", "Slide it over a spoke or handle for more turning force.", "About a metre of steel pipe, two pieces sleeved together and bound tight with copper wire.", "Turning force is called torque: force times the distance from the centre. A bar four times longer than your hand's grip turns four times as hard for the same push.", "Mechanics call a pipe over a spanner a 'cheater bar'. Door handles sit far from the hinge for the same reason."],
+    crgrab: [FK_ART.grab, "Grabber", "YOUR FIELD WORKBENCH", "A long steel rod with three springy wire fingers on a cord.", "Reaches into pipes and holes you can't get your arm into.", "A rod about a metre long, with bent wire fingers that close when you pull the cord.", "A long tool lets you work somewhere your hand can't go. The fingers close because pulling the cord is a force that bends the springy wire inward.", "Litter pickers, surgeons' forceps and kitchen tongs all work this way."] };
+  for (const k in ART) { const A = ART[k]; crItem(k, { n: A[1], where: A[2], why: A[3], info: A[4] }, { what: A[5], sci: A[6], real: A[7] }); }
+  const _ic = crIcon; crIcon = function (k) { if (!ART[k]) return _ic.apply(this, arguments);
+    return p6Sprite("ic_" + k, 24, 24, (t) => { p6Box(t, 1, 1, 22, 22, [[8, 12, 22], [8, 12, 22]], { bev: 0, nz: 0 }); ART[k][0].forEach((row, y) => { for (let x = 0; x < 10; x++) { const ch = row[x]; if (ch !== "." && FK_PAL[ch]) { const c = ewHex(FK_PAL[ch]); for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) t.px(2 + x * 2 + dx, 4 + y * 2 + dy, c); } } }); }); }; }
+
+/* ---------------- 3. the market: the plank pile is in the world; the trolley is a heap of scrap ---------------- */
+const HK_TR_X = 420, PL_X = 636;
 {
-  const p = CR_R.hbRoof && CR_R.hbRoof.props.find((q) => q.id === "gap");
-  if (p) { const _u = p.use, _l = p.label;
-    p.label = () => (hoOn() && !hbN().plank && inv.includes("crplank") ? "BRIDGE THE GAP WITH THE PLANK" : typeof _l === "function" ? _l() : _l);
-    p.use = function () { if (!hoOn() || hbN().plank || !inv.includes("crplank")) return _u.apply(this, arguments); pbOpen(); }; }
+  const d = CR_R.hbMarket, pile = d.props.find((q) => q.id === "plank"), tr = d.props.find((q) => q.id === "hook");
+  { const _l = tr.label, _u = tr.use;
+    tr.label = () => (hoOn() ? (inv.includes("crhook") || crHas("4.hook") ? null : "RUMMAGE IN THE PORTER'S TROLLEY") : typeof _l === "function" ? _l() : _l);
+    tr.use = function () { if (!hoOn()) return _u.apply(this, arguments); const S = fkS(), need = FK_REC.hook.need, gave = [];
+      for (const q in need) if ((S.m[q] || 0) < need[q]) { gave.push((need[q] - (S.m[q] || 0)) + " " + FK_MAT[q].n.toLowerCase()); S.m[q] = need[q]; }
+      $sx(gave.length ? "pickup" : "click"); hoCard(HK_TR_X, C2_FLOOR - 30, "PORTER'S TROLLEY", "Steel bars, a coil of wire and an old chain. Hooks hold by their shape: bend a bar into a J and a rung slides in but can't slip out.", 8000);
+      if (gave.length) toast("<b>SCRAP.</b> You take " + gave.join(", ") + ". Enough for a <b>grappling hook</b>: press <b>C</b> (or CRAFT).", 4200);
+      try { c2Save(room); } catch (e) {} try { fkBtns(); } catch (e) {} }; }
+  /* the plank pile: LOOK at a board (card), then TAKE it */
+  const P = HB_PLANKS, cur = () => P[HO.pl.i % P.length];
+  { const _l = pile.label, _u = pile.use;
+    pile.label = () => (hoOn() ? (crHas("4.plank") ? null : "LOOK AT THE NEXT PLANK") : typeof _l === "function" ? _l() : _l);
+    pile.use = function () { if (!hoOn()) return _u.apply(this, arguments); if (HO.pl.seen[HO.pl.i] != null) HO.pl.i = (HO.pl.i + 1) % P.length; const p = cur(); HO.pl.seen[HO.pl.i] = 1; $sx("click"); hoCard(PL_X + 32, C2_FLOOR - 24, p[0], p[1], 9000); }; }
+  crAddProp("hbMarket", { id: "pltake", x: PL_X + 60, r: 10, label: () => (hoOn() && !crHas("4.plank") && HO.pl.seen[HO.pl.i] ? "TAKE THIS PLANK" : null), use: () => {
+    const p = cur(); if (p[2] !== "ok") { $sx("locked"); shake = Math.max(shake, 1); toast("<b>" + p[0] + ".</b> " + p[3] + " Put it back and look at the others.", 4800); return; }
+    crGive("crplank", 0); crDo("4.plank"); $sx("success"); HO.card = null; toast("<b>" + p[0] + ".</b> " + p[3], 4800); } });
+  const _bk = d.back;
+  d.back = function () { const r = _bk ? _bk.apply(this, arguments) : undefined;
+    if (hoOn() && !crHas("4.plank") && PL_X > camX - 70 && PL_X < camX + 200) { try { const g = C2_FLOOR, k = HO.pl.i % 3, T = CR.t;
+      fill("#ffe070", PL_X - 1, g - k * 3.2 - 0.4, 66, 0.5); fill("#ffe070", PL_X - 1, g - k * 3.2 + 2.2, 66, 0.5);
+      if (k === 1) for (const q of [8, 19, 30]) fill("#1a0e06", PL_X + q + (q & 1), g - k * 3.2 + 0.6, 0.6, 1.6); if (k === 0) for (let q = 0; q < 6; q++) fill("rgba(40,70,90,.5)", PL_X + 4 + q * 10, g - k * 3.2 + 1, 5, 1);
+      const bob = Math.sin(T / 12) * 0.8; fill("#ffe070", PL_X + 31, g - 22 + bob, 2, 1); fill("#ffe070", PL_X + 31.5, g - 21 + bob, 1, 1); } catch (e) {} }
+    return r; };
 }
 
-/* ---------------- 3. the signal lamp: wire it yourself (pier) ---------------- */
-const LC_T = { "B+": [104, 70], "B-": [104, 132], F1: [148, 34], F2: [212, 34], S1: [252, 34], S2: [312, 34], L1: [338, 84], L2: [338, 140] };
+/* ---------------- 4. the rooftops: slide the plank out and walk on it (it bows under you) ---------------- */
+{
+  const d = CR_R.hbRoof, p = d.props.find((q) => q.id === "gap"), G0 = HB_RF_GAP[0], G1 = HB_RF_GAP[1];
+  const _u = p.use, _l = p.label;
+  p.label = () => (hoOn() && !hbN().plank && !HO.plk && inv.includes("crplank") ? "SLIDE THE PLANK ACROSS THE GAP" : hoOn() && HO.plk ? null : typeof _l === "function" ? _l() : _l);
+  p.use = function () { if (!hoOn() || hbN().plank || !inv.includes("crplank")) return _u.apply(this, arguments); if (HO.plk) return; HO.plk = { t: 0 }; $sx("step"); };
+  const _bk = d.back;
+  d.back = function () {
+    const g = C2_FLOOR, n = hbN(), K = HO.plk;
+    const r = _bk ? _bk.apply(this, arguments) : undefined;
+    try {
+      if (hoOn() && K && !modal) K.t++;
+      if (hoOn() && K) { const u = Math.min(1, K.t / 40), e = 1 - Math.pow(1 - u, 3), x = G0 - 6 - 62 + 62 * e, y = g + 1 - Math.sin(u * Math.PI) * 2.5;
+        p6Draw(crK("plankW"), x, y); if (K.t % 7 === 3) { HO.dust.push({ x: x + 4, y: g + 1.5, v: -0.2, t: 0 }); $sx("step"); }
+        if (K.t >= 40) { HO.plk = null; n.plank = 1; crTake("crplank"); $sx("clank"); shake = Math.max(shake, 2); crDo("4.gap"); for (let i = 0; i < 10; i++) HO.dust.push({ x: G0 - 4 + i * 5, y: g + 1.5, v: (i - 5) * 0.04, t: 0 });
+          toast("<b>THE PLANK HOLDS.</b> A plank across a gap is a <b>beam</b>: your weight bends it, so each end needs a good bite on its roof. 3.6 m of board on a 2.4 m gap leaves 0.6 m at each end. Cross steadily.", 5200); } }
+      /* the bow: a plank bends most in the middle, and it creaks as you go over */
+      if (hoOn() && n.plank && player.y >= C2_FLOOR - 2 && player.x > G0 - 4 && player.x < G1 + 4) { const u = (player.x - (G0 - 4)) / (G1 - G0 + 8), sag = Math.sin(u * Math.PI) * 2.2;
+        for (let x = G0 - 4; x < G1 + 4; x += 1) { const k2 = Math.sin(((x - (G0 - 4)) / (G1 - G0 + 8)) * Math.PI) * sag; fill("#4a2c14", x, g + 2 + k2, 1, 1.4); fill("#9a6a38", x, g + 1.2 + k2, 1, 0.8); }
+        if (!HO.creak || CR.t - HO.creak > 55) { HO.creak = CR.t; $sx("creak"); } }
+      HO.dust = HO.dust.filter((d2) => { d2.t++; d2.y -= 0.05; d2.x += d2.v; if (d2.t < 40) fill("rgba(200,190,170," + (0.5 * (1 - d2.t / 40)).toFixed(2) + ")", d2.x, d2.y, 1.2, 0.8); return d2.t < 40; });
+    } catch (e) { console.error("roof plank", e); }
+    return r;
+  };
+}
+
+/* ---------------- 5. the flooded underpass: a grabber reaches the jammed rubbish ---------------- */
+{
+  const d = CR_R.hbUnder, p = d.props.find((q) => q.id === "intake"), _u = p.use, _l = p.label;
+  p.label = () => (hoOn() && !crHas("4.intake") ? (inv.includes("crgrab") ? "REACH INTO THE PUMP INTAKE" : "THE PUMP INTAKE (JAMMED)") : typeof _l === "function" ? _l() : _l);
+  p.use = function () { if (!hoOn() || crHas("4.intake")) return _u.apply(this, arguments);
+    if (!inv.includes("crgrab")) { $sx("locked"); hoCard(HB_UP_INTAKE, C2_FLOOR - 24, "THE PUMP INTAKE", "Rubbish is jammed a metre down the pipe: too deep for your arm. You need something long that grips.", 7000); toast("A metre of rubbish is jammed down the pipe. Your arm won't reach: <b>build a grabber</b> at the workbench (CRAFT). The toolbox on the landing has parts.", 4200); return; }
+    crAct(50, "REACHING DOWN THE PIPE", () => { hbUpN().intake = 3; $sx("crate"); crDo("4.intake"); toast("<b>INTAKE CLEAR.</b> The grabber's long reach pulled the whole clump out at once. Water swirls into the grate now.", 3200); }, "swing"); };
+  hoHeap("hbUnder", "toolbox", HB_UP_LAND + 30, "OPEN THE FLOATING TOOLBOX", () => !inv.includes("crgrab") && !crHas("4.intake"), FK_REC.grab.need, "FLOATING TOOLBOX", "A long rod, twisted wire, a spring. Tongs are levers with a long reach: you stay out of the hole and the fingers do the work.", "Enough for a grabber.");
+}
+
+/* ---------------- 6. the winch house: bolt cutters are built, not taken ---------------- */
+{
+  const d = CR_R.syWinch, p = d.props.find((q) => q.id === "rack"), _u = p.use, _l = p.label;
+  p.label = () => (hoOn() ? (inv.includes("crcutters") || syN().cutUsed || crHas("5.free") ? null : "SEARCH THE TOOL RACK (CUTTER PARTS)") : typeof _l === "function" ? _l() : _l);
+  p.use = function () { if (!hoOn()) return _u.apply(this, arguments); const S = fkS(), need = FK_REC.cut.need, gave = [];
+    for (const q in need) if ((S.m[q] || 0) < need[q]) { gave.push((need[q] - (S.m[q] || 0)) + " " + FK_MAT[q].n.toLowerCase()); S.m[q] = need[q]; }
+    $sx(gave.length ? "pickup" : "click"); hoCard(SY_WN_RACK, C2_FLOOR - 32, "THE TOOL RACK", "Hardened jaws and long handles, but the cutters that hung here are gone. Two levers back to back make a cutter.", 8000);
+    if (gave.length) toast("<b>THE TOOL RACK.</b> You take " + gave.join(", ") + ". Enough for <b>bolt cutters</b> (optional): press <b>C</b> (or CRAFT).", 4200);
+    try { c2Save(room); } catch (e) {} try { fkBtns(); } catch (e) {} };
+  /* the rack no longer shows cutters hanging on it until you have built a pair */
+  const _bk = d.back; d.back = function () { const hide = hoOn() && !inv.includes("crcutters") && !syN().cutUsed; if (hide) inv.push("__cuthide"); let r; try { r = _bk ? _bk.apply(this, arguments) : undefined; } finally { if (hide) { const i = inv.lastIndexOf("__cuthide"); if (i >= 0) inv.splice(i, 1); } } return r; };
+}
+
+/* ---------------- 7. the signal lamp: wire it yourself (pier), drawn as a pixel bench ---------------- */
+const LC_T = { "B+": [50, 42], "B-": [50, 90], F1: [92, 20], F2: [128, 20], S1: [152, 20], S2: [190, 20], L1: [214, 46], L2: [214, 90] };
 const LC_C = { B: ["B+", "B-"], F: ["F1", "F2"], S: ["S1", "S2"], L: ["L1", "L2"] };
 const LC_N = { B: "battery", F: "fuse", S: "switch", L: "lamp" };
 const lcComp = (t) => t[0] === "B" ? "B" : t[0];
@@ -20435,13 +20540,13 @@ function lcTrace(W, blown) {
   return { r: "ok", seq, fuseFirst: seq[0] === "F" };
 }
 function lcOpen() {
-  const st = HO.lc = { W: [], sel: null, on: 0, res: null, blown: 0, spark: 0, glow: 0, fx: [] };
-  crPanel("hoLamp", "WIRE THE SIGNAL LAMP", '<canvas id="lcCv" class="p6cv" width="384" height="168" style="max-height:34vh;touch-action:none"></canvas><div class="p6msg" id="lcMsg" style="font-size:7px;line-height:1.7;min-height:30px">Tap a <b>terminal</b>, then another, to run a wire between them. Electricity needs <b>one complete loop</b> from the battery\'s + back to its &minus;.</div>',
+  const st = HO.lc = { W: [], sel: null, on: 0, res: null, blown: 0, spark: 0, glow: 0 };
+  crPanel("hoLamp", "WIRE THE SIGNAL LAMP", '<canvas id="lcCv" class="p6cv"></canvas><div class="p6msg" id="lcMsg" style="font-size:7px;line-height:1.7;min-height:30px">Tap a <b>terminal</b>, then another, to run a wire between them. Electricity needs <b>one complete loop</b> from the battery\'s + back to its &minus;.</div>',
     '<button class="gbtn" id="lcOn">SWITCH ON</button><button class="gbtn alt" id="lcClr">PULL ALL WIRES</button><button class="gbtn alt" data-cr="close">CLOSE</button>', (el, close) => {
-      const cv = el.querySelector("#lcCv"), g = cv.getContext("2d"), msg = el.querySelector("#lcMsg"), bOn = el.querySelector("#lcOn"); g.imageSmoothingEnabled = false;
+      const cv = el.querySelector("#lcCv"), g = hoCv(cv, 256, 112), msg = el.querySelector("#lcMsg"), bOn = el.querySelector("#lcOn");
       el.querySelector("#lcClr").onclick = () => { if (st.won) return; st.W = []; st.sel = null; st.on = 0; st.res = null; $sx("click"); };
       cv.onpointerdown = (e) => {
-        if (st.won) return; const [x, y] = cvPt(cv, e); const t = Object.keys(LC_T).find((k) => Math.hypot(LC_T[k][0] - x, LC_T[k][1] - y) < 13); if (!t) { st.sel = null; return; }
+        if (st.won) return; const [x, y] = hoPt(cv, e); const t = Object.keys(LC_T).find((k) => Math.hypot(LC_T[k][0] - x, LC_T[k][1] - y) < 9); if (!t) { st.sel = null; return; }
         st.on = 0; st.res = null;
         const has = st.W.findIndex((w) => w[0] === t || w[1] === t);
         if (st.sel == null) { if (has >= 0) { st.W.splice(has, 1); $sx("click"); msg.innerHTML = "Wire pulled off."; return; } st.sel = t; $sx("click"); return; }
@@ -20459,38 +20564,38 @@ function lcOpen() {
         if (R.r === "noswitch") { $sx("locked"); msg.innerHTML = '<span class="no">It lights, but you can\'t turn it off.</span> The switch isn\'t in the loop. A switch works by <b>opening a gap</b> in the circuit, so it has to be part of it.'; return; }
         st.won = 1; st.glow = 1; $sx("success"); p6Tone(330, 0.4, "square", 0.05, 660);
         msg.innerHTML = '<span class="ok">THE LAMP SHINES.</span> One loop, every part in a row: a <b>series circuit</b>. The bulb\'s filament has a resistance of 2.4 &Omega;, so by <b>Ohm\'s law</b> the current is 12 V &divide; 2.4 &Omega; = <b>5 A</b>: under the fuse\'s 10 A, so it holds.' + (R.fuseFirst ? "" : " <span class='hint'>Tip: electricians put the fuse right after the battery's +, so a short anywhere along the wire still goes through it.</span>");
-        setTimeout(() => { close(); const n = hbN(); n.lamp = 1; crTake("crfuse10"); crTake("crbatt"); crDo("4.lamp"); crCP(HB_PR_LAMP + 20); toast("<b>THE LAMP SWINGS INTO LIFE.</b> Out along the pier, little markers flash back at it.", 3400); }, 3200);
+        setTimeout(() => { close(); const n = hbN(); n.lamp = 1; crTake("crfuse10"); crTake("crbatt"); crDo("4.lamp"); crCP(HB_PR_LAMP + 20); }, 3200);
       };
       hoLoop("lc", el, () => lcDraw(g));
     });
 }
 function lcDraw(g) {
   const st = HO.lc, T = performance.now() / 16 | 0, lit = st.won || (st.on && st.res && (st.res.r === "nofuse" || st.res.r === "noswitch"));
-  g.fillStyle = "#1c2230"; g.fillRect(0, 0, 384, 168); for (let y = 0; y < 168; y += 8) { g.fillStyle = "rgba(255,255,255,.03)"; g.fillRect(0, y, 384, 1); }
-  g.fillStyle = "#283044"; g.fillRect(6, 6, 372, 156); g.strokeStyle = "#3c4660"; g.strokeRect(6.5, 6.5, 371, 155);
-  /* battery */
-  g.fillStyle = "#1a1a1a"; g.fillRect(30, 66, 64, 72); g.fillStyle = "#3a3a3a"; g.fillRect(32, 68, 60, 8); g.fillStyle = "#c83a2a"; g.fillRect(84, 60, 10, 8); g.fillStyle = "#2a3a6a"; g.fillRect(84, 136, 10, 6);
-  hoT(g, "12 V", 44, 96, "#ffe070", 7); hoT(g, "+", 98, 56, "#ff8a6a", 7); hoT(g, "-", 98, 140, "#8ab0ff", 7);
-  /* fuse */
-  g.fillStyle = "#2a2a2a"; g.fillRect(154, 26, 52, 16); g.fillStyle = st.blown ? "#3a2a2a" : "#d8d0b0"; g.fillRect(162, 29, 36, 10); g.fillStyle = st.blown ? "#1a1a1a" : "#b0a070"; g.fillRect(166, 33, 28, 2); if (st.blown) { g.fillStyle = "#ff6a3a"; g.fillRect(178, 31, 4, 5); }
-  hoT(g, "FUSE 10 A", 150, 46, "#e8e0c8", 6);
-  /* switch */
-  g.fillStyle = "#3a3a44"; g.fillRect(258, 28, 48, 12); g.strokeStyle = "#d8d8e0"; g.lineWidth = 2; g.beginPath(); g.moveTo(262, 34); const sw = st.on ? 0 : -0.5; g.lineTo(262 + Math.cos(sw) * 38, 34 + Math.sin(sw) * 38 * 0.4); g.stroke(); g.lineWidth = 1;
-  hoT(g, "SWITCH", 258, 46, "#e8e0c8", 6);
-  /* lamp */
-  g.fillStyle = "#4a4a50"; g.fillRect(330, 96, 16, 30); g.fillStyle = lit ? "#fff6c0" : "#5a5a48"; g.beginPath(); g.arc(338, 104, 13, 0, 7); g.fill();
-  if (lit) { const gr = g.createRadialGradient(338, 104, 4, 338, 104, 60); gr.addColorStop(0, "rgba(255,240,170,.55)"); gr.addColorStop(1, "rgba(255,240,170,0)"); g.fillStyle = gr; g.fillRect(270, 40, 114, 128); }
-  hoT(g, "LAMP", 322, 150, "#e8e0c8", 6);
-  /* wires */
-  const flow = st.won;
-  for (const [a, b] of st.W) { const A = LC_T[a], B = LC_T[b], mx = (A[0] + B[0]) / 2, my = Math.max(A[1], B[1]) + 14;
-    g.strokeStyle = "#5a2a10"; g.lineWidth = 3.4; g.beginPath(); g.moveTo(A[0], A[1]); g.quadraticCurveTo(mx, my, B[0], B[1]); g.stroke();
-    g.strokeStyle = "#e0782a"; g.lineWidth = 1.8; g.beginPath(); g.moveTo(A[0], A[1]); g.quadraticCurveTo(mx, my, B[0], B[1]); g.stroke(); g.lineWidth = 1;
-    if (flow) for (let k = 0; k < 4; k++) { const u = ((T / 40 + k / 4) % 1), x = (1 - u) * (1 - u) * A[0] + 2 * (1 - u) * u * mx + u * u * B[0], y = (1 - u) * (1 - u) * A[1] + 2 * (1 - u) * u * my + u * u * B[1]; g.fillStyle = "#fff6a0"; g.fillRect(x - 1, y - 1, 2, 2); } }
-  /* terminals */
-  for (const k in LC_T) { const [x, y] = LC_T[k], used = st.W.some((w) => w.includes(k)), sel = st.sel === k;
-    g.fillStyle = sel ? "#ffe070" : used ? "#c8a050" : "#9aa4b0"; g.beginPath(); g.arc(x, y, sel ? 6 + Math.sin(T / 4) : 5, 0, 7); g.fill(); g.fillStyle = "#1a1e26"; g.beginPath(); g.arc(x, y, 2, 0, 7); g.fill(); }
-  if (st.spark > 0) { st.spark--; for (let i = 0; i < 10; i++) { g.fillStyle = i % 2 ? "#fff" : "#ffb03a"; g.fillRect(180 + (Math.random() - 0.5) * 40, 34 + (Math.random() - 0.5) * 24, 2, 2); } g.fillStyle = "rgba(255,240,200," + st.spark / 80 + ")"; g.fillRect(0, 0, 384, 168); }
+  hoPx(g, 0, 0, 256, 112, "#12151c"); for (let y = 0; y < 112; y += 4) hoPx(g, 0, y, 256, 1, "#171b24");
+  hoBox(g, 4, 4, 248, 104, "#2c3446", "#4a5672", "#1c2230", "#0a0c12");
+  for (const [x, y] of [[8, 8], [244, 8], [8, 100], [244, 100]]) { hoDisc(g, x, y, 2, "#8a94a8"); hoPx(g, x - 1, y, 3, 1, "#3a4258"); hoPx(g, x, y - 1, 1, 1, "#d8dce8"); }
+  /* battery: label, ridges, red and blue terminals */
+  hoBox(g, 20, 36, 48, 58, "#1a1a20", "#3a3a48", "#0a0a0e", "#000"); hoPx(g, 22, 52, 44, 24, "#c8a030"); hoPx(g, 22, 52, 44, 2, "#e8c85a"); hoPx(g, 22, 74, 44, 2, "#8a6a1a"); hoTxt(g, "12V", 44, 60, "#1a1204", "center", 8);
+  for (let y = 40; y < 50; y += 3) hoPx(g, 24, y, 40, 1, "#2e2e3a"); hoBox(g, 44, 30, 12, 6, "#d84a3a", "#f08a7a", "#8a2418", "#000"); hoBox(g, 44, 94, 12, 4, "#3a5ad8", "#7a9af0", "#1a2a88", "#000");
+  hoTxt(g, "+", 30, 30, "#ff8a6a"); hoTxt(g, "-", 30, 94, "#8ab0ff");
+  /* fuse: a glass tube with a filament */
+  hoBox(g, 96, 14, 28, 12, st.blown ? "#3a3030" : "#d8e8ec", st.blown ? "#5a4a4a" : "#fff", "#8aa0a8", "#000"); hoPx(g, 99, 19, 22, 2, st.blown ? "#1a1010" : "#e8b84a");
+  if (st.blown) { hoPx(g, 107, 16, 6, 8, "#14100c"); hoPx(g, 109, 18, 2, 4, "#ff6a3a"); } hoBox(g, 92, 16, 6, 8, "#b8864a", "#e8b878", "#6a4a22", "#000"); hoBox(g, 122, 16, 6, 8, "#b8864a", "#e8b878", "#6a4a22", "#000"); hoTxt(g, "FUSE 10A", 110, 6, "#e8e0c8", "center", 6);
+  /* switch: base, two posts, a blade that closes the gap */
+  hoBox(g, 152, 14, 38, 12, "#444a5a", "#6a7490", "#262a36", "#000"); hoBox(g, 148, 16, 8, 8, "#b8864a", "#e8b878", "#6a4a22", "#000"); hoBox(g, 186, 16, 8, 8, "#b8864a", "#e8b878", "#6a4a22", "#000");
+  if (st.on) hoLine(g, 153, 20, 189, 20, "#e8eaf0", 2); else hoLine(g, 153, 20, 175, 8, "#e8eaf0", 2); hoDisc(g, 153, 20, 2, "#9aa4b8"); hoTxt(g, "SWITCH", 171, 6, "#e8e0c8", "center", 6);
+  /* lamp: base, glass bulb, filament, glow */
+  hoBox(g, 206, 58, 16, 26, "#5a606e", "#8a92a6", "#2a2e38", "#000"); for (let y = 62; y < 82; y += 4) hoPx(g, 206, y, 16, 1, "#3a3e4a");
+  hoDisc(g, 214, 52, 10, "#0a0a0e"); hoDisc(g, 214, 52, 9, lit ? "#fff6c0" : "#4a4a40"); if (lit) { hoDisc(g, 214, 52, 6, "#fffbe0"); for (const a of [[-3, -2], [3, -2], [-1, 2], [1, 2]]) hoPx(g, 214 + a[0], 52 + a[1], 1, 1, "#ff9a2a"); } else hoLine(g, 211, 54, 217, 54, "#8a8a7a", 1);
+  hoPx(g, 209, 46, 3, 3, lit ? "#ffffff" : "#8a8a80");
+  if (lit) { const gr = g.createRadialGradient(214, 52, 4, 214, 52, 56); gr.addColorStop(0, "rgba(255,240,170,.5)"); gr.addColorStop(1, "rgba(255,240,170,0)"); g.fillStyle = gr; g.fillRect(150, 0, 106, 112); hoDither(g, 160, 8, 90, 90, "rgba(255,240,170,.12)", 0); }
+  hoTxt(g, "LAMP", 214, 94, "#e8e0c8", "center", 6);
+  /* the wires: a dark shadow under a copper core, flowing dots when it works */
+  for (const [a, b] of st.W) { const A = LC_T[a], B = LC_T[b]; hoCurve(g, A, B, 10, "#e0782a", 2, "#1a0e06"); hoCurve(g, A, B, 10, "#f8b060", 1, null);
+    if (st.won) for (let k = 0; k < 5; k++) { const u = (T / 45 + k / 5) % 1, P = hoCurvePt(A, B, 10, u); hoPx(g, P[0] - 1, P[1] - 1, 3, 3, "#fff6a0"); } }
+  for (const k in LC_T) { const [x, y] = LC_T[k], used = st.W.some((w) => w.includes(k)), sel = st.sel === k, r = sel ? 5 + (T >> 3 & 1) : 4;
+    hoDisc(g, x, y, r, "#000"); hoDisc(g, x, y, r - 1, sel ? "#ffe070" : used ? "#d8b060" : "#a8b0c0"); hoPx(g, x - 1, y - 1, 2, 2, "#1a1e26"); hoPx(g, x - 2, y - 2, 1, 1, "#fff"); }
+  if (st.spark > 0) { st.spark--; for (let i = 0; i < 14; i++) hoPx(g, 110 + ((i * 53 + st.spark * 17) % 24), 12 + ((i * 29 + st.spark * 11) % 18), 2, 2, i % 2 ? "#fff" : "#ffb03a"); if (st.spark > 20) hoPx(g, 0, 0, 256, 112, "rgba(255,240,200,.25)"); }
 }
 {
   const p = CR_R.hbPier && CR_R.hbPier.props.find((q) => q.id === "lamp");
@@ -20499,31 +20604,75 @@ function lcDraw(g) {
     p.use = function () { if (!hoOn() || hbN().lamp || !(inv.includes("crfuse10") && inv.includes("crbatt"))) return _u.apply(this, arguments); lcOpen(); }; }
 }
 
-/* ---------------- 4. the spares tin: which fuse? (shipyard office) ---------------- */
-const FT_LOAD = [["4 MONITORS", 240], ["CRANE COMPUTER", 450], ["HEATER", 2000], ["LIGHTS", 300]];
-const FT_V = 230, FT_CABLE = 16, FT_OPTS = [5, 10, 15, 30];
-const ftAmps = () => FT_LOAD.reduce((a, q) => a + q[1], 0) / FT_V;
+/* ---------------- 8. the spares tin: a live ammeter, then TEST the fuse twice ---------------- */
+const FT_LOAD = [["MONITORS", 240], ["COMPUTER", 450], ["HEATER", 2000], ["LIGHTS", 300]];
+const FT_V = 230, FT_CABLE = 16, FT_OPTS = [5, 10, 15, 30], FT_FAULT = 24;
+const ftAmps = (on) => FT_LOAD.reduce((a, q, i) => a + (on == null || on[i] ? q[1] : 0), 0) / FT_V;
+/* "low" blows with everything on, "high" would let a fault cook the 16 A cable, "ok" passes both tests */
 function ftJudge(a) { const I = ftAmps(); if (a < I) return "low"; if (a > FT_CABLE) return "high"; return "ok"; }
 function ftOpen() {
-  const st = HO.ft = { add: [], calc: 0 };
+  const st = HO.ft = { on: [0, 0, 0, 0], fuse: 0, blown: 0, heat: 0, test: null, passed: {}, t: 0, spark: 0, I: 0 };
   const rows = FT_LOAD.map((q, i) => '<button class="gbtn alt" data-ld="' + i + '" style="min-width:0;padding:5px 7px;font-size:6px">' + q[0] + " " + q[1] + " W</button>").join("");
   const envs = FT_OPTS.map((a) => '<button class="gbtn" data-ft="' + a + '" style="min-width:0;padding:6px 9px">' + a + " A</button>").join("");
-  crPanel("hoFuse", "THE SPARES TIN", '<div class="p6msg" style="font-size:7px;line-height:1.8;text-align:left">The control booth\'s fuse blew in the surge. The tin has envelopes of <b>5, 10, 15 and 30 A</b> fuses. Screwed beside the tin, the booth\'s <b>LOAD PLATE</b>:<br><span style="color:#ffe070">SUPPLY 230 V &middot; CABLE RATED 16 A MAX</span><br>Tap each load to add it up:</div><div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:4px 0">' + rows + '</div><div class="p6msg" id="ftSum" style="font-size:7px;min-height:14px">TOTAL: 0 W</div><div style="display:flex;gap:4px;justify-content:center;margin:4px 0"><button class="gbtn alt" id="ftCalc">WORK OUT THE CURRENT</button></div><div style="display:flex;gap:4px;justify-content:center;margin:4px 0">' + envs + '</div><div class="p6msg" id="ftMsg" style="font-size:7px;line-height:1.7;min-height:30px">A fuse must be <b>bigger</b> than the current the booth draws, or it blows the moment everything is on, but <b>no bigger than the cable</b> can carry.</div>',
+  crPanel("hoFuse", "THE SPARES TIN", '<canvas id="ftCv" class="p6cv"></canvas><div class="p6msg" style="font-size:7px;line-height:1.7;text-align:left">The booth\'s fuse blew. Load plate: <span style="color:#ffe070">230 V &middot; CABLE RATED 16 A MAX</span>. Switch each load on and read the ammeter, then fit a fuse from the tin:</div><div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:4px 0">' + rows + '</div><div style="display:flex;gap:4px;justify-content:center;margin:4px 0">' + envs + '</div><div style="display:flex;gap:4px;justify-content:center;margin:4px 0"><button class="gbtn alt" id="ftAll">TEST: EVERYTHING ON</button><button class="gbtn alt" id="ftFlt">TEST: A FAULT</button></div><div class="p6msg" id="ftMsg" style="font-size:7px;line-height:1.7;min-height:30px">A fuse must carry what the booth normally draws, but blow before the cable can overheat.</div>',
     '<button class="gbtn alt" data-cr="close">CLOSE</button>', (el, close) => {
-      const sum = el.querySelector("#ftSum"), msg = el.querySelector("#ftMsg");
-      const show = () => { const W = st.add.reduce((a, i) => a + FT_LOAD[i][1], 0); sum.innerHTML = "TOTAL: <b>" + W + " W</b>" + (st.calc ? " &nbsp; I = P &divide; V = " + W + " &divide; " + FT_V + " = <b style='color:#7aff8a'>" + (W / FT_V).toFixed(1) + " A</b>" : ""); };
-      el.querySelectorAll("[data-ld]").forEach((b) => b.onclick = () => { const i = +b.dataset.ld; if (st.add.includes(i)) return; st.add.push(i); b.disabled = true; $sx("click"); show(); });
-      el.querySelector("#ftCalc").onclick = () => { if (st.add.length < FT_LOAD.length) { $sx("locked"); msg.innerHTML = "Add up <b>every</b> load first: they all run at once."; return; } st.calc = 1; $sx("success"); show(); msg.innerHTML = "Power is voltage times current (<b>P = V &times; I</b>), so the current is the power divided by the voltage. Now pick the envelope."; };
-      el.querySelectorAll("[data-ft]").forEach((b) => b.onclick = () => {
-        if (!st.calc) { $sx("locked"); msg.innerHTML = "Guessing? Work out the current first: add the loads, then divide by the voltage."; return; }
-        const a = +b.dataset.ft, j = ftJudge(a), I = ftAmps().toFixed(1);
-        if (j === "low") { $sx("locked"); msg.innerHTML = '<span class="no">' + a + " A is too small.</span> The booth draws " + I + " A with everything on: a " + a + " A fuse would melt the moment the heater kicked in."; return; }
-        if (j === "high") { $sx("locked"); msg.innerHTML = '<span class="no">30 A would never blow...</span> and that is the problem. The cable is only rated for 16 A. On a fault it would get hot enough to melt its insulation long before a 30 A fuse gave up. <b>The fuse protects the cable.</b>'; return; }
-        $sx("success"); msg.innerHTML = '<span class="ok">15 A.</span> Above the ' + I + ' A the booth draws, below the cable\'s 16 A. It will hold for normal use and blow on a fault.';
-        setTimeout(() => { close(); crGive("crfuse15", 1); crDo("5.fuse"); }, 2000);
-      });
-      show();
+      const cv = el.querySelector("#ftCv"), g = hoCv(cv, 256, 112), msg = el.querySelector("#ftMsg");
+      const say = (h) => { msg.innerHTML = h; };
+      el.querySelectorAll("[data-ld]").forEach((b) => b.onclick = () => { if (st.test) return; const i = +b.dataset.ld; st.on[i] = st.on[i] ? 0 : 1; b.classList.toggle("on", !!st.on[i]); $sx("click");
+        say("Ammeter: <b>" + ftAmps(st.on).toFixed(1) + " A</b>. Power is voltage times current (<b>P = V &times; I</b>), so <b>I = P &divide; V</b>: " + st.on.reduce((a, o, k) => a + (o ? FT_LOAD[k][1] : 0), 0) + " W &divide; 230 V."); });
+      el.querySelectorAll("[data-ft]").forEach((b) => b.onclick = () => { if (st.test) return; st.fuse = +b.dataset.ft; st.blown = 0; st.heat = 0; st.passed = {}; $sx("clank"); say("A <b>" + st.fuse + " A</b> fuse is clipped in. Now test it."); });
+      const run = (k) => { if (st.test) return; if (!st.fuse) { $sx("locked"); say("Fit a fuse first: pick an envelope from the tin."); return; } if (st.blown) { st.blown = 0; st.heat = 0; }
+        if (k === "all") { st.on = [1, 1, 1, 1]; el.querySelectorAll("[data-ld]").forEach((b) => b.classList.add("on")); }
+        st.test = { k, t: 0 }; st.heat = 0; $sx("click"); };
+      el.querySelector("#ftAll").onclick = () => run("all"); el.querySelector("#ftFlt").onclick = () => run("fault");
+      st.say = say; st.close = close;
+      hoLoop("ft", el, () => { ftStep(); ftDraw(g); });
     });
+}
+function ftOff() { const st = HO.ft; st.on = [0, 0, 0, 0]; document.querySelectorAll("#hoFuse [data-ld]").forEach((b) => b.classList.remove("on")); }
+function ftStep() {
+  const st = HO.ft; st.t++; const T = st.test;
+  let I = st.blown ? 0 : ftAmps(st.on);
+  if (T && !st.blown) { T.t++; if (T.k === "fault") I = FT_FAULT; }
+  st.I += (I - st.I) * 0.15;
+  /* the cable heats when it carries more than it is rated for */
+  if (!st.blown && st.I > FT_CABLE) st.heat = Math.min(100, st.heat + (st.I - FT_CABLE) * 0.5); else st.heat = Math.max(0, st.heat - 1.2);
+  if (T && st.test && !st.blown && st.fuse && st.I > st.fuse + 0.5 && T.t > 24) { st.blown = 1; st.spark = 30; $sx("snap"); shake = Math.max(shake, 2); ftOff();
+    if (T.k === "all") { st.say('<span class="no">POP! A ' + st.fuse + ' A fuse is too small.</span> With everything on the booth draws <b>' + ftAmps().toFixed(1) + ' A</b>, more than the fuse can carry, so its thin wire melted on a perfectly normal day.'); st.test = null; }
+    else { st.passed.fault = 1; st.say('<span class="ok">POP! The fuse blew before the cable got hot.</span> A fault pushed ' + FT_FAULT + ' A through the line: more than the fuse\'s ' + st.fuse + ' A, so it melted and cut the power. <b>The fuse protects the cable.</b>'); st.test = null; ftCheck(); } }
+  if (T && st.test && !st.blown && T.k === "all" && T.t > 110) { st.passed.all = 1; st.say('<span class="ok">It holds.</span> ' + ftAmps().toFixed(1) + ' A is well inside the ' + st.fuse + ' A fuse. Now see what it does in a <b>fault</b>.'); st.test = null; ftCheck(); }
+  if (T && st.test && !st.blown && T.k === "fault" && st.heat >= 100) { st.blown = 1; st.spark = 40; $sx("snap"); shake = Math.max(shake, 3); ftOff(); st.say('<span class="no">THE CABLE MELTED!</span> A ' + st.fuse + ' A fuse let ' + FT_FAULT + ' A run down a cable rated for only ' + FT_CABLE + ' A. The wire got hotter and hotter until its insulation cooked. <b>A fuse bigger than the cable lets the cable burn instead.</b>'); st.test = null; st.heat = 100; }
+  if (T && st.test && T.k === "fault" && !st.blown && st.fuse > FT_FAULT && T.t === 60) st.say("<b>" + st.fuse + " A</b> and the fault is only " + FT_FAULT + " A, so it isn't blowing. Watch the cable...");
+}
+function ftCheck() { const st = HO.ft; if (st.passed.all && st.passed.fault && ftJudge(st.fuse) === "ok") { st.say('<span class="ok">' + st.fuse + ' A: RIGHT.</span> It carries the ' + ftAmps().toFixed(1) + ' A the booth normally draws and still blows before the cable\'s ' + FT_CABLE + ' A limit. You take the spare.'); setTimeout(() => { if (st.close) st.close(); crGive("crfuse15", 1); crDo("5.fuse"); }, 2600); } }
+function ftDraw(g) {
+  const st = HO.ft, T = performance.now() / 16 | 0, hot = st.heat / 100;
+  hoPx(g, 0, 0, 256, 112, "#10141a"); for (let y = 0; y < 112; y += 4) hoPx(g, 0, y, 256, 1, "#151a22");
+  const X = [12, 62, 112, 162], names = ["SCREENS", "PC", "HEATER", "LIGHTS"];
+  for (let i = 0; i < 4; i++) { const x = X[i], on = st.on[i] && !st.blown;
+    hoBox(g, x, 56, 44, 40, "#262c3a", "#3e4860", "#141822", "#000");
+    if (i === 0) { for (let k = 0; k < 2; k++) { hoBox(g, x + 4 + k * 20, 62, 16, 12, on ? "#58e0f0" : "#10242a", "#fff", "#0a1418", "#000"); if (on) hoDither(g, x + 5 + k * 20, 63, 14, 10, "#2ab0c8", T >> 3); hoPx(g, x + 11 + k * 20, 74, 2, 3, "#5a6270"); }
+      for (let k = 0; k < 2; k++) hoBox(g, x + 4 + k * 20, 80, 16, 10, on ? "#48d0e0" : "#10242a", "#d8ffff", "#0a1418", "#000"); }
+    if (i === 1) { hoBox(g, x + 6, 62, 32, 22, on ? "#2a3a50" : "#14181e", "#4a5a78", "#0a0e14", "#000"); if (on) for (let k = 0; k < 5; k++) hoPx(g, x + 9, 65 + k * 4, 6 + ((T + k * 7) % 14), 1, "#7af08a"); hoBox(g, x + 12, 88, 20, 4, "#4a5260", "#7a8498", "#2a303a", "#000"); }
+    if (i === 2) { hoBox(g, x + 6, 62, 32, 28, "#3a3036", "#5a4a52", "#1a1418", "#000"); for (let k = 0; k < 4; k++) hoPx(g, x + 10, 66 + k * 6, 24, 2, on ? ((T + k * 5) % 14 < 9 ? "#ff6a2a" : "#ff9a4a") : "#4a3a3a"); if (on) hoDither(g, x + 4, 52, 36, 10, "rgba(255,120,40,.35)", T >> 2); }
+    if (i === 3) { for (let k = 0; k < 3; k++) { hoLine(g, x + 10 + k * 12, 60, x + 10 + k * 12, 70, "#5a606e", 1); hoDisc(g, x + 10 + k * 12, 76, 5, on ? "#fff2a0" : "#3a3a30"); if (on) hoDisc(g, x + 10 + k * 12, 76, 2, "#fff"); } if (on) hoDither(g, x + 2, 68, 40, 26, "rgba(255,240,160,.22)", T >> 3); }
+    hoTxt(g, names[i], x + 22, 100, on ? "#e8e0c8" : "#7a8090", "center", 6); }
+  /* the ammeter dial */
+  const cx = 224, cy = 40; hoDisc(g, cx, cy, 24, "#000"); hoDisc(g, cx, cy, 23, "#d8d4c0"); hoPx(g, cx - 23, cy + 1, 47, 24, "#10141a");
+  for (let a = 0; a <= 10; a++) { const ang = Math.PI * (1 - a / 10); hoLine(g, cx + Math.cos(ang) * 19, cy - Math.sin(ang) * 19, cx + Math.cos(ang) * 22, cy - Math.sin(ang) * 22, a >= 6 ? "#c83a2a" : "#1a1a1a", 1); }
+  const val = Math.min(30, st.I), ang = Math.PI * (1 - val / 30); hoLine(g, cx, cy, cx + Math.cos(ang) * 17, cy - Math.sin(ang) * 17, "#e83a2a", 1); hoDisc(g, cx, cy, 2, "#222");
+  hoTxt(g, st.I.toFixed(1) + " A", cx, cy + 13, "#ffe070", "center", 6);
+  /* the fuse holder and the cable run (it glows as it overheats) */
+  hoBox(g, 168, 8, 44, 14, "#2a2e3a", "#464e62", "#141822", "#000");
+  hoBox(g, 174, 11, 32, 8, st.blown ? "#3a3030" : "#d8e8ec", st.blown ? "#5a4a4a" : "#fff", "#8aa0a8", "#000"); hoPx(g, 177, 14, 26, 2, st.blown ? "#14100c" : "#e8b84a");
+  if (st.blown) hoPx(g, 188, 12, 5, 6, "#14100c"); hoTxt(g, st.fuse ? st.fuse + " A" : "NO FUSE", 190, 24, st.fuse ? "#e8e0c8" : "#ff8a6a", "center", 6);
+  const cable = hot < 0.3 ? "#5a6270" : hot < 0.6 ? "#c89040" : hot < 0.9 ? "#e85a2a" : "#ff2a2a";
+  hoLine(g, 34, 56, 34, 48, cable, 2); hoLine(g, 34, 48, 214, 48, cable, 2); hoLine(g, 214, 48, 214, 22, cable, 2); for (const x of X) hoLine(g, x + 22, 56, x + 22, 48, cable, 2);
+  hoLine(g, 168, 15, 120, 15, cable, 2); hoLine(g, 120, 15, 120, 48, cable, 2);
+  hoTxt(g, "CABLE 16 A", 40, 36, hot > 0.3 ? "#ffb04a" : "#9aa4b8", "left", 6);
+  if (hot > 0.4) for (let i = 0; i < 6; i++) { const u = ((T * 0.7 + i * 17) % 60) / 60; hoPx(g, 60 + i * 26, 46 - u * 24, 2, 2, "rgba(190,190,200," + (0.5 * (1 - u)).toFixed(2) + ")"); }
+  if (st.spark > 0) { st.spark--; for (let i = 0; i < 12; i++) hoPx(g, 176 + ((i * 53 + st.spark * 13) % 30), 8 + ((i * 29 + st.spark * 7) % 16), 2, 2, i % 2 ? "#fff" : "#ffb03a"); if (st.spark > 20) hoPx(g, 0, 0, 256, 112, "rgba(255,240,200,.2)"); }
+  if (st.test) { hoPx(g, 8, 6, 100, 8, "#000"); hoPx(g, 9, 7, Math.min(98, st.test.k === "all" ? st.test.t * 98 / 110 : st.heat * 0.98), 6, st.test.k === "all" ? "#7aff8a" : "#ff8a3a"); hoTxt(g, st.test.k === "all" ? "TEST: ALL ON" : "TEST: FAULT", 8, 16, "#e8e0c8", "left", 6); }
 }
 {
   const p = CR_R.syOffice && CR_R.syOffice.props.find((q) => q.id === "fuse");
@@ -20532,25 +20681,13 @@ function ftOpen() {
     p.use = function () { if (!hoOn() || crHas("5.fuse")) return _u.apply(this, arguments); ftOpen(); }; }
 }
 
-/* ---------------- 5. the hatch wheel: torque, and a lever bar you build (dock rim) ---------------- */
-FK_REC.bar = { n: "LEVER BAR", need: { scrap: 2, wire: 1 }, tool: "crbar",
-  steps: [["scrap", "A length of <b>steel pipe</b>. Steel is stiff: it won't bend much when you lean on it."],
-    ["scrap", "Sleeve a second pipe over the end: now the bar is <b>twice as long</b>, and so is your lever arm."],
-    ["wire", "Bind the joint tight with <b>wire</b> so the two pipes can't slip apart under load."]],
-  done: "<b>CLANK.</b> A metre of steel. Slide it over a spoke or a stuck handle and your push acts a long way from the centre: <b>the same push, much more turning.</b>",
-  use: "It's a tool: use it on the rusted hatch at the dock rim (or anything else that's stuck)." };
-FK_ART.bar = ["..........", "........ab", "......abba", "....abba..", "..abbayy..", "abba......", "ba........", ".........."];
-crItem("crbar", { n: "Lever Bar", where: "YOUR FIELD WORKBENCH", why: "Two lengths of steel pipe sleeved together and bound with wire.", info: "Slide it over a spoke or handle for more turning force." },
-  { what: "About a metre of steel pipe, two pieces sleeved together and bound tight with copper wire.", sci: "Turning force is called torque: force times the distance from the centre. A bar four times longer than your hand's grip turns four times as hard for the same push.", real: "Mechanics call a pipe over a spanner a 'cheater bar'. Door handles sit far from the hinge for the same reason." });
-{ const _ic = crIcon; crIcon = function (k) { if (k !== "crbar") return _ic.apply(this, arguments);
-  return p6Sprite("ic_crbar", 24, 24, (t) => { p6Box(t, 1, 1, 22, 22, [[8, 12, 22], [8, 12, 22]], { bev: 0, nz: 0 }); const A = FK_ART.bar;
-    A.forEach((row, y) => { for (let x = 0; x < 10; x++) { const ch = row[x]; if (ch !== "." && FK_PAL[ch]) { const c = ewHex(FK_PAL[ch]); for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) t.px(2 + x * 2 + dx, 4 + y * 2 + dy, c); } } }); }); }; }
+/* ---------------- 9. the hatch wheel: torque, and the lever bar you build (dock rim) ---------------- */
 const HW = { NEED: 160, F: 250, R0: 0.25, R1: 1.0, TURNS: 3 };
 function hwOpen() {
-  const st = HO.hw = { bar: 0, push: 0, f: 0, ang: 0, free: 0, turned: 0, best: 0, crack: 0, won: 0 };
-  crPanel("hoHatch", "THE HATCH WHEEL", '<canvas id="hwCv" class="p6cv" width="384" height="168" style="max-height:34vh;touch-action:none"></canvas><div class="p6msg" id="hwMsg" style="font-size:7px;line-height:1.7;min-height:30px">Rust has glued the hatch\'s seal. <b>Hold PUSH</b> to heave on the wheel\'s rim with everything you\'ve got.</div>',
+  const st = HO.hw = { bar: 0, push: 0, f: 0, ang: 0, free: 0, turned: 0, best: 0, crack: 0, won: 0, rust: [] };
+  crPanel("hoHatch", "THE HATCH WHEEL", '<canvas id="hwCv" class="p6cv"></canvas><div class="p6msg" id="hwMsg" style="font-size:7px;line-height:1.7;min-height:30px">Rust has glued the hatch\'s seal. <b>Hold PUSH</b> to heave on the wheel\'s rim with everything you\'ve got.</div>',
     '<button class="gbtn" id="hwPush" style="touch-action:none">PUSH (HOLD)</button><button class="gbtn alt" id="hwBar">SLIDE THE BAR ON</button><button class="gbtn alt" data-cr="close">CLOSE</button>', (el, close) => {
-      const cv = el.querySelector("#hwCv"), g = cv.getContext("2d"), msg = el.querySelector("#hwMsg"), bP = el.querySelector("#hwPush"), bB = el.querySelector("#hwBar"); g.imageSmoothingEnabled = false;
+      const cv = el.querySelector("#hwCv"), g = hoCv(cv, 256, 112), msg = el.querySelector("#hwMsg"), bP = el.querySelector("#hwPush"), bB = el.querySelector("#hwBar");
       const sync = () => { bB.hidden = !inv.includes("crbar") || st.bar; };
       bB.onclick = () => { if (!inv.includes("crbar")) return; st.bar = 1; $sx("clank"); sync(); msg.innerHTML = "The bar slides over a spoke. Your hands are now <b>" + HW.R1.toFixed(1) + " m</b> from the centre instead of " + HW.R0.toFixed(2) + " m. <b>Hold PUSH.</b>"; };
       const down = (e) => { e && e.preventDefault(); if (st.won) return; st.push = 1; }, up = () => { if (!st.push) return; st.push = 0; st.release && st.release(); };
@@ -20571,61 +20708,53 @@ function hwStep() {
   const st = HO.hw; if (!st || st.won) return; const r = st.bar ? HW.R1 : HW.R0;
   if (st.push) { st.f = Math.min(HW.F, st.f + HW.F / 70); } else st.f = Math.max(0, st.f - HW.F / 20);
   const tq = st.f * r; st.best = Math.max(st.best, tq);
-  if (!st.free && tq >= HW.NEED) { st.free = 1; st.crack = 30; $sx("snap"); shake = Math.max(shake, 2); st.msg('<span class="ok">CRACK!</span> The rust seal breaks: ' + HW.F + ' N &times; ' + r.toFixed(1) + ' m = <b>' + Math.round(HW.F * r) + ' N&middot;m</b>, well over the ' + HW.NEED + ' it needed. <b>Keep pushing</b> to wind it open.'); }
+  if (!st.free && tq >= HW.NEED) { st.free = 1; st.crack = 30; $sx("snap"); shake = Math.max(shake, 2); for (let i = 0; i < 18; i++) st.rust.push({ x: 84 + (Math.random() - 0.5) * 70, y: 58 + (Math.random() - 0.5) * 56, vx: (Math.random() - 0.5) * 1.4, vy: Math.random() * 0.4, t: 0 }); st.msg('<span class="ok">CRACK!</span> The rust seal breaks: ' + HW.F + ' N &times; ' + r.toFixed(1) + ' m = <b>' + Math.round(HW.F * r) + ' N&middot;m</b>, well over the ' + HW.NEED + ' it needed. <b>Keep pushing</b> to wind it open.'); }
   if (st.free && st.push) { st.ang += 0.07; st.turned += 0.07; if (((st.turned / (Math.PI * 2)) | 0) !== (((st.turned - 0.07) / (Math.PI * 2)) | 0)) $sx("clank"); }
   else if (!st.free && st.push) st.ang = Math.sin(performance.now() / 30) * 0.02 * (tq / HW.NEED);
   if (st.free && st.turned >= HW.TURNS * Math.PI * 2) { st.won = 1; $sx("door"); st.msg('<span class="ok">THE HATCH SWINGS UP.</span> A long lever doesn\'t make you stronger: it lets the <b>same push turn harder</b>, because it acts further from the pivot. Spanners, door handles and bottle openers all use it.'); setTimeout(() => st.finish(), 2200); }
 }
 function hwDraw(g) {
-  const st = HO.hw, cx = 150, cy = 92, R = 34, T = performance.now() / 16 | 0;
-  g.fillStyle = "#1a2026"; g.fillRect(0, 0, 384, 168); for (let i = 0; i < 30; i++) { g.fillStyle = "rgba(120,140,150,.06)"; g.fillRect((i * 71) % 384, (i * 43) % 168, 18, 2); }
-  g.fillStyle = "#2c343a"; g.beginPath(); g.ellipse(cx, cy + 6, 66, 58, 0, 0, 7); g.fill(); g.fillStyle = "#3a444a"; g.beginPath(); g.ellipse(cx, cy, 62, 54, 0, 0, 7); g.fill();
-  for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; g.fillStyle = "#6a4a2a"; g.fillRect(cx + Math.cos(a) * 56 - 1, cy + Math.sin(a) * 48 - 1, 3, 3); }
-  /* rust streaks while it's stuck */
-  if (!st.free) for (let i = 0; i < 18; i++) { const a = i * 0.9; g.fillStyle = "rgba(160,80,30,.45)"; g.fillRect(cx + Math.cos(a) * (40 + i % 5) - 1, cy + Math.sin(a) * (36 + i % 4), 4, 2); }
-  g.save(); g.translate(cx, cy); g.rotate(st.ang);
-  g.strokeStyle = "#8a8070"; g.lineWidth = 5; g.beginPath(); g.arc(0, 0, R, 0, 7); g.stroke(); g.strokeStyle = "#b8b0a0"; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, R, 3.6, 5.2); g.stroke();
-  for (let k = 0; k < 4; k++) { g.rotate(Math.PI / 2); g.fillStyle = "#8a8070"; g.fillRect(0, -2, R, 4); }
-  g.fillStyle = "#5a5448"; g.beginPath(); g.arc(0, 0, 7, 0, 7); g.fill();
-  if (st.bar) { g.fillStyle = "#3a4048"; g.fillRect(R - 6, -4, 108, 8); g.fillStyle = "#9aa4b0"; g.fillRect(R - 6, -3, 108, 3); g.fillStyle = "#c86a2a"; g.fillRect(R + 46, -4, 4, 8); }
-  g.restore();
-  /* the push arrow, at your hands */
-  const r = st.bar ? HW.R1 : HW.R0, hx = cx + Math.cos(st.ang) * (st.bar ? R + 96 : R), hy = cy + Math.sin(st.ang) * (st.bar ? R + 96 : R);
-  if (st.f > 1) { const L = 6 + st.f / HW.F * 20; g.fillStyle = "#ffd23a"; g.fillRect(hx - 1.5, hy - L - 4, 3, L); g.beginPath(); g.moveTo(hx - 5, hy - 5); g.lineTo(hx + 5, hy - 5); g.lineTo(hx, hy + 1); g.fill(); }
-  /* the meter */
-  const tq = st.f * r, mx = 300, my = 20, mh = 120, sc = mh / 280;
-  g.fillStyle = "#101418"; g.fillRect(mx, my, 22, mh); g.fillStyle = tq >= HW.NEED ? "#7aff8a" : "#ffb04a"; g.fillRect(mx + 2, my + mh - tq * sc, 18, tq * sc);
-  g.fillStyle = "#ff6a4a"; g.fillRect(mx - 4, my + mh - HW.NEED * sc, 30, 2); hoT(g, "RUST", mx - 28, my + mh - HW.NEED * sc - 4, "#ff8a6a", 6);
-  hoT(g, "TORQUE", mx - 10, my + mh + 6, "#e8e0c8", 6); hoT(g, Math.round(tq) + " N.m", mx - 10, my + mh + 16, "#ffe070", 6);
-  hoT(g, "PUSH " + Math.round(st.f) + " N", 12, 10, "#e8e0c8", 6); hoT(g, "ARM " + r.toFixed(2) + " m", 12, 22, st.bar ? "#7aff8a" : "#e8e0c8", 6);
-  if (st.free) hoT(g, "TURNS " + Math.min(HW.TURNS, st.turned / 6.283).toFixed(1) + " / " + HW.TURNS, 12, 150, "#7aff8a", 6);
-  if (st.crack > 0) { st.crack--; for (let i = 0; i < 12; i++) { g.fillStyle = "rgba(200,110,50,.8)"; g.fillRect(cx + (Math.random() - 0.5) * 120, cy + (Math.random() - 0.5) * 100, 2, 2); } }
+  const st = HO.hw, cx = 84, cy = 58, tq = st.f * (st.bar ? HW.R1 : HW.R0);
+  hoPx(g, 0, 0, 256, 112, "#12171c"); for (let y = 0; y < 112; y += 4) hoPx(g, 0, y, 256, 1, "#161c22");
+  for (let i = 0; i < 30; i++) hoPx(g, (i * 71) % 256, (i * 43) % 112, 12, 1, "rgba(120,140,150,.07)");
+  /* the hatch: a steel ring with bolts, rust streaks while it's stuck, the wheel with four spokes that turns */
+  hoDisc(g, cx, cy, 46, "#0a0e12"); hoDisc(g, cx, cy, 44, "#3a444c"); hoDisc(g, cx, cy, 40, "#2c353c"); hoRing(g, cx, cy, 44, 2, "#56626c");
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, bx = cx + Math.round(Math.cos(a) * 42), by = cy + Math.round(Math.sin(a) * 42); hoDisc(g, bx, by, 2, "#7a5a32"); hoPx(g, bx - 1, by - 1, 1, 1, "#c8a060"); }
+  if (!st.free) for (let i = 0; i < 28; i++) { const a = i * 0.9, rr = 22 + (i * 7 % 17); hoPx(g, cx + Math.round(Math.cos(a) * rr), cy + Math.round(Math.sin(a) * rr), 3, 2, i % 3 ? "rgba(168,84,30,.7)" : "rgba(120,56,20,.7)"); }
+  const sp = (a, r0, r1, c, th) => hoLine(g, cx + Math.cos(a) * r0, cy + Math.sin(a) * r0, cx + Math.cos(a) * r1, cy + Math.sin(a) * r1, c, th);
+  for (let k = 0; k < 4; k++) { const a = st.ang + k * Math.PI / 2; sp(a, 4, 28, "#1a1812", 4); sp(a, 4, 28, "#8a8272", 2); sp(a - 0.05, 4, 28, "#c8c0b0", 1); }
+  for (let q = 0; q < 28; q++) { const a = st.ang + q / 28 * Math.PI * 2, x = cx + Math.round(Math.cos(a) * 28), y = cy + Math.round(Math.sin(a) * 28); hoPx(g, x - 1, y - 1, 3, 3, "#1a1812"); hoPx(g, x, y, 1, 1, q < 14 ? "#b8b0a0" : "#8a8272"); }
+  hoDisc(g, cx, cy, 6, "#1a1812"); hoDisc(g, cx, cy, 5, "#6a6458"); hoPx(g, cx - 2, cy - 2, 2, 2, "#c8c0b0");
+  if (st.bar) { const a = st.ang; sp(a, 22, 92, "#262c34", 5); sp(a, 22, 92, "#9aa4b0", 2); sp(a, 60, 62, "#c86a2a", 5); sp(a, 34, 36, "#c86a2a", 5); }
+  /* the push arrow at your hands */
+  const hr = st.bar ? 88 : 28, hx = Math.round(cx + Math.cos(st.ang) * hr), hy = Math.round(cy + Math.sin(st.ang) * hr);
+  if (st.f > 1) { const L = 6 + Math.round(st.f / HW.F * 18); hoPx(g, hx - 1, hy - L - 4, 3, L, "#ffd23a"); for (let i = 0; i < 4; i++) hoPx(g, hx - 3 + i, hy - 4 + i, 7 - i * 2, 1, "#ffd23a"); }
+  /* the torque meter with the RUST line */
+  const mx = 200, my = 8, mh = 66, sc = mh / 280; hoBox(g, mx, my, 16, mh, "#0a0e12", "#2a323c", "#000", "#000");
+  const bh = Math.round(tq * sc); hoPx(g, mx + 2, my + mh - bh - 1, 12, bh, tq >= HW.NEED ? "#7aff8a" : "#ffb04a"); if (bh > 1) hoPx(g, mx + 2, my + mh - bh - 1, 12, 1, "#fff");
+  hoPx(g, mx - 3, my + mh - Math.round(HW.NEED * sc) - 1, 22, 2, "#ff6a4a"); hoTxt(g, "RUST", mx - 5, my + mh - Math.round(HW.NEED * sc) - 9, "#ff8a6a", "right", 6);
+  hoTxt(g, "TORQUE", mx + 8, my + mh + 5, "#e8e0c8", "center", 6); hoTxt(g, Math.round(tq) + " N.m", mx + 8, my + mh + 15, "#ffe070", "center", 6);
+  hoTxt(g, "PUSH " + Math.round(st.f) + " N", 6, 5, "#e8e0c8", "left", 6); hoTxt(g, "ARM " + (st.bar ? HW.R1 : HW.R0).toFixed(2) + " m", 6, 14, st.bar ? "#7aff8a" : "#e8e0c8", "left", 6);
+  if (st.free) hoTxt(g, "TURNS " + Math.min(HW.TURNS, st.turned / 6.283).toFixed(1) + " / " + HW.TURNS, 6, 102, "#7aff8a", "left", 6);
+  st.rust = st.rust.filter((r) => { r.t++; r.x += r.vx; r.y += r.vy; r.vy += 0.08; hoPx(g, r.x, r.y, 2, 2, r.t & 2 ? "#a8541e" : "#7a3a14"); return r.t < 40; });
 }
 {
   const p = CR_R.syRim && CR_R.syRim.props.find((q) => q.id === "hatch");
   if (p) { const _u = p.use, _l = p.label;
     p.label = () => (hoOn() && !crHas("5.hatch") ? (inv.includes("crbar") ? "LEVER THE RUSTED HATCH OPEN" : "THE HATCH (RUSTED SHUT)") : typeof _l === "function" ? _l() : _l);
     p.use = function () { if (!hoOn() || crHas("5.hatch")) return _u.apply(this, arguments); hwOpen(); }; }
-  /* a heap of offcuts near the entrance tops up what a lever bar needs, so nobody is ever stuck */
-  crAddProp("syRim", { id: "offcut", x: 70, r: 12, label: () => (hoOn() && !crHas("5.hatch") && !inv.includes("crbar") ? "SEARCH THE HEAP OF OFFCUTS" : null), use: () => {
-    const S = fkS(), need = FK_REC.bar.need; let gave = [];
-    for (const q in need) if ((S.m[q] || 0) < need[q]) { gave.push((need[q] - (S.m[q] || 0)) + " " + FK_MAT[q].n.toLowerCase()); S.m[q] = need[q]; }
-    $sx(gave.length ? "pickup" : "click");
-    toast(gave.length ? "<b>OFFCUTS.</b> You pull out " + gave.join(", ") + ". Enough for a <b>lever bar</b>: press C (or CRAFT)." : "<b>OFFCUTS.</b> Pipe ends and wire. You already have what a lever bar needs.", 3400);
-    try { c2Save(room); } catch (e) {} try { fkBtns(); } catch (e) {} } });
+  hoHeap("syRim", "offcut", 70, "SEARCH THE HEAP OF OFFCUTS", () => !crHas("5.hatch") && !inv.includes("crbar"), FK_REC.bar.need, "HEAP OF OFFCUTS", "Pipe ends and wire. A longer handle gives more turning force for the same push: try a lever bar.", "Enough for a lever bar.");
   const d = CR_R.syRim, _bk = d.back;
-  d.back = function () { const r = _bk ? _bk.apply(this, arguments) : undefined;
-    if (hoOn() && !crHas("5.hatch")) { try { const g = C2_FLOOR, x = 70; fill("#2a2e34", x - 9, g - 4, 18, 4); fill("#5a646e", x - 8, g - 6, 9, 1.4); fill("#7a848e", x - 2, g - 7.4, 10, 1.4); fill("#a8521e", x + 3, g - 5, 4, 1); fill("#4a525c", x - 6, g - 3.4, 12, 1);
-      if (syN().plat) { const hx = SY_RM_HATCH; fill("rgba(150,70,25,.75)", hx - 6, g + 4.4, 3, 1); fill("rgba(150,70,25,.75)", hx + 2, g + 5, 4, 1); } } catch (e) {} }
-    return r; };
+  d.back = function () { const r = _bk ? _bk.apply(this, arguments) : undefined; if (hoOn() && !crHas("5.hatch") && syN().plat) { try { const g = C2_FLOOR, hx = SY_RM_HATCH; fill("rgba(150,70,25,.75)", hx - 6, g + 4.4, 3, 1); fill("rgba(150,70,25,.75)", hx + 2, g + 5, 4, 1); } catch (e) {} } return r; };
 }
 
 /* ---------------- dev jumps ---------------- */
-CR_DEV.push(["c3_rhgap", "CH4: THE PLANK BRIDGE (HANDS-ON)", () => crDevGo("hbRoof", HB_RF_GAP[0] - 24, (C) => { hbDevDone(C, "4.gap"); hbN().ladder = 1; inv.includes("crplank") || inv.push("crplank"); })]);
+CR_DEV.push(["c3_rhgap", "CH4: THE ROOFTOP GAP (PLANK IN BAG)", () => crDevGo("hbRoof", HB_RF_GAP[0] - 24, (C) => { hbDevDone(C, "4.gap"); delete C.done["4.gap"]; hbN().ladder = 1; hbN().plank = 0; inv.includes("crplank") || inv.push("crplank"); })]);
 CR_DEV.push(["c3_rhlamp", "CH4: WIRE THE SIGNAL LAMP", () => crDevGo("hbPier", HB_PR_LAMP - 6, (C) => { hbDevDone(C, "4.lamp"); Object.assign(hbN(), { ladder: 1, plank: 1, wl: 0, intake: 3, kbOpen: 1, mopen: 1 }); for (const k of ["crekey", "crfuse10", "crbatt"]) inv.includes(k) || inv.push(k); })]);
 CR_DEV.push(["c3_rsfuse", "CH5: THE SPARES TIN (WHICH FUSE?)", () => crDevGo("syOffice", SY_OF_FUSE - 14, (C) => { syDevDone(C, "5.fuse"); })]);
 CR_DEV.push(["c3_rshatch", "CH5: THE RUSTED HATCH (LEVER BAR)", () => crDevGo("syRim", SY_RM_HATCH - 20, (C) => { syDevDone(C, "5.hatch"); C.n.fk = { m: { scrap: 2, wire: 1 }, g: {}, got: {}, tip: {}, made: {}, sel: "" }; })]);
-window.__evoHO = { HO, pbBite, pbJudge, pbOpen, lcTrace, lcOpen, ftAmps, ftJudge, ftOpen, hwOpen, HW, PB, back: HO_BACK };
+CR_DEV.push(["c3_rhpile", "CH4: THE PLANK PILE (IN THE WORLD)", () => crDevGo("hbMarket", PL_X + 20, (C) => { hbDevDone(C, "4.rope"); })]);
+window.__evoHO = { HO, lcTrace, lcOpen, ftAmps, ftJudge, ftOpen, hwOpen, HW, planks: HB_PLANKS, PL_X, HK_TR_X };
 
 
 /* ---- chronos/patch/90-ch6-8-art.js ---- */

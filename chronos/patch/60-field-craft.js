@@ -263,7 +263,7 @@ function fkOpen(pick) {
   FKB.asm = null; FKB.parts = []; FKB.doneR = null;
   const mats = FK_KINDS.map((k) => '<span><canvas data-ic="' + k + '" width="10" height="8"></canvas>' + FK_MAT[k].n.split(" ").pop() + ' <b id="fkm_' + k + '">0</b></span>').join("");
   const recs = Object.keys(FK_REC).map((k) => '<button class="gbtn alt" data-r="' + k + '"><canvas data-ic="' + k + '" width="10" height="8"></canvas>' + FK_REC[k].n + "</button>").join("");
-  crPanel("fkPanel", "FIELD WORKBENCH", '<div class="fkmats">' + mats + '</div><div class="fkrec">' + recs + '</div><canvas id="fkCv" class="p6cv" width="384" height="168" style="max-height:34vh;touch-action:none"></canvas><div class="p6msg" id="fkMsg" style="font-size:7px;line-height:1.7;min-height:3.4em"></div>',
+  crPanel("fkPanel", "FIELD WORKBENCH", '<div class="fkmats">' + mats + '</div><div class="fkrec">' + recs + '</div><canvas id="fkCv" class="p6cv" width="384" height="168" style="max-height:none;width:100%;max-width:384px;height:auto;aspect-ratio:384/168;object-fit:fill;margin:0 auto;display:block;touch-action:none"></canvas><div class="p6msg" id="fkMsg" style="font-size:7px;line-height:1.7;min-height:3.4em"></div>',
     '<button class="gbtn" id="fkBuild">BUILD IT</button><button class="gbtn alt" id="fkEquip" hidden>CARRY THIS ONE</button><button class="gbtn alt" data-cr="close">CLOSE</button>', (el, close) => {
       el.querySelectorAll("canvas[data-ic]").forEach((c) => { const q = c.getContext("2d"); q.imageSmoothingEnabled = false; q.clearRect(0, 0, 10, 8); q.drawImage(fkSpr(c.dataset.ic), 1, 1, 10, 8, 0, 0, 10, 8); });
       const cv = el.querySelector("#fkCv"), g = cv.getContext("2d"), msg = el.querySelector("#fkMsg"), bB = el.querySelector("#fkBuild"), bE = el.querySelector("#fkEquip");
@@ -291,6 +291,7 @@ function fkOpen(pick) {
         if (A.i >= R.steps.length) setTimeout(() => {
           const m = fkS().m; for (const q in R.need) m[q] = Math.max(0, (m[q] || 0) - R.need[q]);
           if (R.tool) { crGive(R.tool, 0); } else { fkS().g[FKB.r] = (fkS().g[FKB.r] || 0) + 1; if (!fkS().sel) fkS().sel = FKB.r; }
+          if (R.onMake) { try { R.onMake(); } catch (e) {} }
           fkS().made[FKB.r] = (fkS().made[FKB.r] || 0) + 1; A.done = 1; FKB.doneR = FKB.r; $sx("success");
           FKB.asm = null; try { c2Save(room); } catch (e) {} sync(); fkBtns(); msg.innerHTML = R.done + "<br><span class='hint'>" + R.use + "</span>";
           FKB.flash = 30;
@@ -361,7 +362,7 @@ function fdObjs() {
 function fdOpen() {
   const has = inv.includes("cremag");
   FD.obj = fdObjs(); FD.mx = FD.tx = 192; FD.my = FD.ty = 30; FD.on = 0; FD.told = {};
-  crPanel("fdPanel", "THE STORM DRAIN", '<canvas id="fdCv" class="p6cv" width="384" height="216" style="max-height:46vh;touch-action:none;cursor:crosshair"></canvas><div class="p6msg" id="fdMsg" style="font-size:7px;line-height:1.7;min-height:3.4em"></div>',
+  crPanel("fdPanel", "THE STORM DRAIN", '<canvas id="fdCv" class="p6cv" width="384" height="216" style="max-height:none;width:100%;max-width:384px;height:auto;aspect-ratio:384/216;object-fit:fill;margin:0 auto;display:block;touch-action:none;cursor:crosshair"></canvas><div class="p6msg" id="fdMsg" style="font-size:7px;line-height:1.7;min-height:3.4em"></div>',
     (has ? '<button class="gbtn" id="fdOn">MAGNET: OFF</button>' : '<button class="gbtn" id="fdCraft">OPEN THE WORKBENCH</button>') + '<button class="gbtn alt" data-cr="close">CLOSE</button>', (el, close) => {
       const cv = el.querySelector("#fdCv"), g = cv.getContext("2d"), msg = el.querySelector("#fdMsg"); g.imageSmoothingEnabled = false; FD.msg = msg; FD.close = close;
       msg.innerHTML = has ? "Drag on the picture to lower and steer the magnet on its cord. Switch it <b>ON</b> to pull, and raise what it catches to the top. Switch it <b>OFF</b> up there to let go into your hand." :

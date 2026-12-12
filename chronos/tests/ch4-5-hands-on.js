@@ -30,7 +30,8 @@ async function searches(b) {
   console.log("the searches are back: nothing is put in your bag for you");
   const p = await page(b);
   const v4 = await vis(p, 4), v5 = await vis(p, 5);
-  for (const id of ["4.rope", "4.hook", "4.plank", "4.fuse", "4.batt"]) ok(v4.includes(id), id + " is a visible step again");
+  for (const id of ["4.rope", "4.hook", "4.fuse", "4.batt", "4.intake"]) ok(v4.includes(id), id + " is a visible step again");
+  for (const id of ["4.plank", "4.gap"]) ok(!v4.includes(id), id + " is in the world, not on the list");
   for (const id of ["5.fuse", "5.remote", "5.cells"]) ok(v5.includes(id), id + " is a visible step again");
   await p.dev("c3_rhmkt"); await p.waitForTimeout(2500);
   ok(await p.E("!inv.includes('crrope')&&!inv.includes('crhook')&&!crHas('4.rope')"), "standing in the market does not hand over the rope or the hook");
@@ -38,23 +39,51 @@ async function searches(b) {
   ok(await p.E("inv.includes('crrope')&&crHas('4.rope')"), "searching the fish stall finds the rope");
   done(p, "searches"); await p.close();
 }
-async function plank(b) {
-  console.log("the plank bridge: bite on both roofs");
+async function build(p, key) {
+  await p.E("window.__evoFK.open('" + key + "')"); await p.waitForTimeout(300);
+  await p.click("#fkBuild"); await p.waitForTimeout(200);
+  const n = await p.E("FK_REC." + key + ".steps.length");
+  for (let k = 0; k < n; k++) { const want = await p.E("FK_REC." + key + ".steps[FKB.asm.i][0]"); const pt = await p.E("(()=>{const q=FKB.parts.find(x=>!x.used&&x.k==='" + want + "');return [q.x+20,q.y+16]})()"); await p.tap("#fkCv", pt[0], pt[1]); await p.waitForTimeout(250); }
+  await p.waitForTimeout(900);
+  await p.E("document.querySelector('#fkPanel [data-cr=close]').click()"); await p.waitForTimeout(200);
+}
+async function hook(b) {
+  console.log("the trolley is a heap of scrap: the hook is built at the workbench");
   const p = await page(b);
-  ok(await p.E("JSON.stringify(window.__evoHO.pbJudge(60).r)") === '"reach"', "a plank that doesn't reach the far roof is refused");
-  ok(await p.E("window.__evoHO.pbJudge(128).r") === "slip", "too little bite on one roof slips");
-  ok(await p.E("window.__evoHO.pbJudge(116).r") === "ok", "a centred plank holds");
+  await p.dev("c3_rhmkt"); await p.waitForTimeout(2500);
+  const tr = "CR_R.hbMarket.props.find(q=>q.id==='hook')";
+  ok(await p.E(tr + ".label()") === "RUMMAGE IN THE PORTER'S TROLLEY", "the trolley offers a rummage");
+  await p.E(tr + ".use()"); await p.waitForTimeout(300);
+  ok(await p.E("!inv.includes('crhook')&&!crHas('4.hook')&&fkS().m.scrap>=2&&fkS().m.wire>=1"), "rummaging gives parts, not a hook");
+  ok(await p.E("!!window.__evoHO.HO.card&&/Hooks hold/.test(window.__evoHO.HO.card.lines.join(' '))"), "a tool-tip card floats over the trolley");
+  await p.shot("ho_trolley_card");
+  await build(p, "hook");
+  ok(await p.E("inv.includes('crhook')&&crHas('4.hook')"), "building the hook at the bench completes the step");
+  done(p, "hook"); await p.close();
+}
+async function plank(b) {
+  console.log("the plank: picked from the pile in the world, laid on the roof by hand");
+  const p = await page(b);
+  await p.dev("c3_rhpile");
+  const pl = "CR_R.hbMarket.props.find(q=>q.id==='plank')", tk = "CR_R.hbMarket.props.find(q=>q.id==='pltake')";
+  ok(await p.E(pl + ".label()") === "LOOK AT THE NEXT PLANK", "the pile offers a look");
+  ok(await p.E(tk + ".label()") === null, "nothing to take before you've looked");
+  const seenOak = async () => { for (let i = 0; i < 3; i++) { await p.E(pl + ".use()"); const ok1 = await p.E("window.__evoHO.planks[window.__evoHO.HO.pl.i%3][2]"); if (ok1 === "ok") return true; await p.E(tk + ".use()"); await p.waitForTimeout(100); ok(await p.E("!inv.includes('crplank')&&!crHas('4.plank')"), "a bad plank is refused: " + (await p.E("window.__evoHO.planks[window.__evoHO.HO.pl.i%3][0]"))); } return false; };
+  ok(await seenOak(), "looking through the pile finds the oak board");
+  ok(await p.E("!!window.__evoHO.HO.card"), "the card names the board and its fault");
+  await p.shot("ho_plank_pile");
+  ok(await p.E(tk + ".label()") === "TAKE THIS PLANK", "you can take the one you looked at");
+  await p.E(tk + ".use()");
+  ok(await p.E("inv.includes('crplank')&&crHas('4.plank')"), "the oak plank goes in the bag");
   await p.dev("c3_rhgap");
-  ok(await p.E("CR_R.hbRoof.props.find(q=>q.id==='gap').label()") === "BRIDGE THE GAP WITH THE PLANK", "the gap offers the bridge puzzle");
-  await p.E("CR_R.hbRoof.props.find(q=>q.id==='gap').use()"); await p.waitForTimeout(400);
-  ok(await p.E("!!document.querySelector('#pbCv')&&!crHas('4.gap')"), "the puzzle opens, and nothing is done yet");
-  await p.shot("ho_plank_start");
-  await p.click("#pbGo"); await p.waitForFunction(() => !window.__evoHO.HO.pb.walk && /reach/.test(document.querySelector("#pbMsg").textContent), null, { timeout: 15000 }).catch(() => {});
-  ok(await p.E("!crHas('4.gap')&&inv.includes('crplank')"), "stepping on a plank that doesn't reach fails; you keep the plank");
-  ok(/doesn't reach/i.test(await p.textContent("#pbMsg")), "the message says why");
-  await p.E("window.__evoHO.HO.pb.p=116"); await p.shot("ho_plank_set");
-  await p.click("#pbGo"); await p.waitForFunction(() => window.__evoP6.eval("crHas('4.gap')"), null, { timeout: 15000 }).catch(() => {});
-  ok(await p.E("crHas('4.gap')&&hbN().plank===1&&!inv.includes('crplank')"), "a well-placed plank holds and the step is done");
+  const gp = "CR_R.hbRoof.props.find(q=>q.id==='gap')";
+  ok(await p.E(gp + ".label()") === "SLIDE THE PLANK ACROSS THE GAP", "the gap offers the slide");
+  await p.E(gp + ".use()"); await p.waitForTimeout(300);
+  ok(!(await p.E("!!document.querySelector('#pbCv')")), "there is no plank panel: it happens in the world");
+  await p.waitForTimeout(500); await p.shot("ho_plank_slide");
+  await p.waitForFunction(() => window.__evoP6.eval("crHas('4.gap')"), null, { timeout: 8000 }).catch(() => {});
+  ok(await p.E("crHas('4.gap')&&hbN().plank===1&&!inv.includes('crplank')"), "the plank is laid and the gap step is done");
+  await p.E("player.x=(HB_RF_GAP[0]+HB_RF_GAP[1])/2"); await p.waitForTimeout(400); await p.shot("ho_plank_bow");
   done(p, "plank"); await p.close();
 }
 async function lamp(b) {
@@ -71,8 +100,10 @@ async function lamp(b) {
   await p.dev("c3_rhlamp");
   ok(await p.E("CR_R.hbPier.props.find(q=>q.id==='lamp').label()") === "WIRE UP THE SIGNAL LAMP", "the lamp offers the wiring");
   await p.E("CR_R.hbPier.props.find(q=>q.id==='lamp').use()"); await p.waitForTimeout(400);
-  const TP = { "B+": [104, 70], "B-": [104, 132], F1: [148, 34], F2: [212, 34], S1: [252, 34], S2: [312, 34], L1: [338, 84], L2: [338, 140] };
-  const wire = async (a, c) => { await p.tap("#lcCv", TP[a][0], TP[a][1]); await p.tap("#lcCv", TP[c][0], TP[c][1]); };
+  const K = await p.E("document.querySelector('#lcCv')._k");
+  ok(K >= 1 && await p.E("document.querySelector('#lcCv').width") === 256 * K, "the canvas is a whole-number scale (x" + K + ")");
+  const TP = { "B+": [50, 42], "B-": [50, 90], F1: [92, 20], F2: [128, 20], S1: [152, 20], S2: [190, 20], L1: [214, 46], L2: [214, 90] };
+  const wire = async (a, c) => { await p.tap("#lcCv", TP[a][0] * K, TP[a][1] * K); await p.tap("#lcCv", TP[c][0] * K, TP[c][1] * K); };
   await wire("B+", "F1"); await wire("F2", "B-"); await p.click("#lcOn"); await p.waitForTimeout(300);
   ok(/SHORT CIRCUIT/.test(await p.textContent("#lcMsg")) && !(await p.E("crHas('4.lamp')")), "tapping out a short circuit blows the fuse, not the step");
   await p.shot("ho_lamp_short");
@@ -86,24 +117,68 @@ async function lamp(b) {
   done(p, "lamp"); await p.close();
 }
 async function fuse(b) {
-  console.log("the spares tin: work out the fuse");
+  console.log("the spares tin: live loads, then test the fuse twice");
   const p = await page(b);
-  ok(Math.abs(await p.E("window.__evoHO.ftAmps()") - 13) < 0.05, "the booth draws 13 A (2990 W / 230 V)");
+  ok(Math.abs(await p.E("window.__evoHO.ftAmps()") - 13) < 0.05, "the booth draws 13 A with everything on (2990 W / 230 V)");
   ok(await p.E("[5,10,15,30].map(a=>window.__evoHO.ftJudge(a)).join()") === "low,low,ok,high", "5 and 10 A blow, 30 A is too big for the cable, 15 A is right");
   await p.dev("c3_rsfuse");
   ok(await p.E("CR_R.syOffice.props.find(q=>q.id==='fuse').label()") === "THE SPARES TIN: WHICH FUSE?", "the tin asks the question");
   await p.E("CR_R.syOffice.props.find(q=>q.id==='fuse').use()"); await p.waitForTimeout(300);
-  await p.click("[data-ft='15']"); await p.waitForTimeout(200);
-  ok(/Work out the current/i.test(await p.textContent("#ftMsg")) && !(await p.E("crHas('5.fuse')")), "no guessing: picking before the sum is refused");
-  for (let i = 0; i < 4; i++) await p.click("[data-ld='" + i + "']");
-  await p.click("#ftCalc"); await p.waitForTimeout(200);
-  ok(/13\.0 A/.test(await p.textContent("#ftSum")), "the panel shows I = P / V = 13.0 A");
-  await p.click("[data-ft='30']"); await p.waitForTimeout(200);
-  ok(/cable/i.test(await p.textContent("#ftMsg")), "30 A is refused because of the cable");
+  await p.click("[data-ld='2']"); await p.waitForTimeout(150);
+  ok(/8\.7 A/.test(await p.textContent("#ftMsg")), "the heater alone reads 8.7 A on the ammeter (2000 W / 230 V)");
+  await p.click("[data-ld='2']");
+  await p.click("#ftAll"); await p.waitForTimeout(200);
+  ok(/Fit a fuse first/.test(await p.textContent("#ftMsg")), "no fuse, no test");
+  await p.click("[data-ft='10']"); await p.click("#ftAll");
+  await p.waitForFunction(() => /too small/.test(document.querySelector("#ftMsg").textContent), null, { timeout: 8000 }).catch(() => {});
+  ok(/too small/.test(await p.textContent("#ftMsg")) && !(await p.E("crHas('5.fuse')")), "a 10 A fuse blows with everything on");
+  await p.shot("ho_fuse_blown");
+  await p.click("[data-ft='30']"); await p.click("#ftAll");
+  await p.waitForFunction(() => /It holds/.test(document.querySelector("#ftMsg").textContent), null, { timeout: 8000 }).catch(() => {});
+  await p.click("#ftFlt");
+  await p.waitForFunction(() => /CABLE MELTED/.test(document.querySelector("#ftMsg").textContent), null, { timeout: 15000 }).catch(() => {});
+  ok(/CABLE MELTED/.test(await p.textContent("#ftMsg")) && !(await p.E("crHas('5.fuse')")), "a 30 A fuse lets the cable cook in a fault");
+  await p.shot("ho_fuse_melt");
+  await p.click("[data-ft='15']"); await p.click("#ftAll");
+  await p.waitForFunction(() => /It holds/.test(document.querySelector("#ftMsg").textContent), null, { timeout: 8000 }).catch(() => {});
   await p.shot("ho_fuse");
-  await p.click("[data-ft='15']"); await p.waitForTimeout(2400);
-  ok(await p.E("crHas('5.fuse')&&inv.includes('crfuse15')"), "15 A goes in your bag and the step is done");
+  await p.click("#ftFlt");
+  await p.waitForFunction(() => window.__evoP6.eval("crHas('5.fuse')"), null, { timeout: 15000 }).catch(() => {});
+  ok(await p.E("crHas('5.fuse')&&inv.includes('crfuse15')"), "15 A passes both tests: it goes in your bag and the step is done");
   done(p, "fuse"); await p.close();
+}
+async function cutters(b) {
+  console.log("the tool rack: bolt cutters are built from the heap");
+  const p = await page(b);
+  await p.dev("c3_rswinch").catch(() => {});
+  const ok0 = await p.E("!!CR_R.syWinch");
+  ok(ok0, "the winch house exists");
+  await p.E("crGo('syWinch', 60, 1)"); await p.waitForTimeout(1500);
+  const rk = "CR_R.syWinch.props.find(q=>q.id==='rack')";
+  ok(/SEARCH THE TOOL RACK/.test(await p.E(rk + ".label()")), "the rack offers a search");
+  await p.E(rk + ".use()"); await p.waitForTimeout(200);
+  ok(await p.E("fkS().m.scrap>=3&&!inv.includes('crcutters')"), "searching gives scrap, not cutters");
+  await build(p, "cut");
+  ok(await p.E("inv.includes('crcutters')"), "the cutters are built at the bench");
+  done(p, "cutters"); await p.close();
+}
+async function grabber(b) {
+  console.log("the flooded underpass: a grabber reaches the pump intake");
+  const p = await page(b);
+  await p.E("window.__evoP6.dev('c3_rhunder')").catch(() => {});
+  await p.waitForTimeout(800);
+  if (!(await p.E("room==='hbUnder'"))) await p.E("crGo('hbUnder', 40, 1)"); await p.waitForTimeout(1500);
+  const it = "CR_R.hbUnder.props.find(q=>q.id==='intake')";
+  ok(await p.E(it + ".label()") === "THE PUMP INTAKE (JAMMED)", "the intake is jammed");
+  await p.E(it + ".use()"); await p.waitForTimeout(200);
+  ok(await p.E("!crHas('4.intake')&&!!window.__evoHO.HO.card"), "without a grabber it explains and floats a card");
+  await p.E("CR_R.hbUnder.props.find(q=>q.id==='toolbox').use()"); await p.waitForTimeout(200);
+  ok(await p.E("fkS().m.scrap>=2&&fkS().m.wire>=1"), "the toolbox gives grabber parts");
+  await build(p, "grab");
+  ok(await p.E("inv.includes('crgrab')&&CR_R.hbUnder.props.find(q=>q.id==='intake').label()==='REACH INTO THE PUMP INTAKE'"), "the grabber is built and the intake can be reached");
+  await p.E(it + ".use()"); await p.waitForFunction(() => window.__evoP6.eval("crHas('4.intake')"), null, { timeout: 8000 }).catch(() => {});
+  ok(await p.E("crHas('4.intake')&&hbUpN().intake===3"), "the grabber clears the intake");
+  done(p, "grabber"); await p.close();
 }
 async function hatch(b) {
   console.log("the rusted hatch: torque and the lever bar");
@@ -111,6 +186,8 @@ async function hatch(b) {
   await p.dev("c3_rshatch");
   ok(await p.E("CR_R.syRim.props.find(q=>q.id==='hatch').label()") === "THE HATCH (RUSTED SHUT)", "the hatch is rusted shut");
   await p.E("CR_R.syRim.props.find(q=>q.id==='hatch').use()"); await p.waitForTimeout(300);
+  const K = await p.E("document.querySelector('#hwCv')._k");
+  ok(K >= 1 && await p.E("document.querySelector('#hwCv').height") === 112 * K, "the hatch canvas is a whole-number scale (x" + K + ")");
   const hold = async (ms) => { const bb = await p.$("#hwPush"), r = await bb.boundingBox(); await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await p.mouse.down(); await p.waitForTimeout(ms); await p.mouse.up(); await p.waitForTimeout(200); };
   await hold(1800);
   ok(await p.E("!window.__evoHO.HO.hw.free&&window.__evoHO.HO.hw.f===0"), "pushing on the rim alone can't break the rust");
@@ -119,12 +196,8 @@ async function hatch(b) {
   await p.shot("ho_hatch_stuck");
   await p.click("[data-cr=close]"); await p.waitForTimeout(200);
   ok(await p.E("window.__evoFK.have('bar')"), "the parts for a lever bar are in hand");
-  await p.E("window.__evoFK.open('bar')"); await p.waitForTimeout(300);
-  await p.click("#fkBuild"); await p.waitForTimeout(200);
-  for (let k = 0; k < 3; k++) { const want = await p.E("FK_REC.bar.steps[FKB.asm.i][0]"); const pt = await p.E("(()=>{const q=FKB.parts.find(x=>!x.used&&x.k==='" + want + "');return [q.x+20,q.y+16]})()"); await p.tap("#fkCv", pt[0], pt[1]); await p.waitForTimeout(250); }
-  await p.waitForTimeout(900);
+  await build(p, "bar");
   ok(await p.E("inv.includes('crbar')"), "the lever bar is built at the workbench, part by part");
-  await p.click("#fkPanel [data-cr=close]").catch(() => p.E("document.querySelector('#fkPanel [data-cr=close]').click()")); await p.waitForTimeout(200);
   ok(await p.E("CR_R.syRim.props.find(q=>q.id==='hatch').label()") === "LEVER THE RUSTED HATCH OPEN", "with the bar, the hatch can be levered");
   await p.E("CR_R.syRim.props.find(q=>q.id==='hatch').use()"); await p.waitForTimeout(300);
   await p.click("#hwBar"); await p.waitForTimeout(100);
@@ -170,12 +243,12 @@ async function legacy(b) {
   await p.dev("c3_rhgap");
   ok(await p.E("CR_R.hbRoof.props.find(q=>q.id==='gap').label()") === "LAY THE PLANK ACROSS THE GAP", "the old gap label");
   await p.E("CR_R.hbRoof.props.find(q=>q.id==='gap').use()"); await p.waitForTimeout(200);
-  ok(await p.E("!document.querySelector('#pbCv')||document.querySelector('#hoPlank').hidden"), "no plank puzzle on the old path");
+  ok(await p.E("!document.querySelector('#pbCv')&&!window.__evoHO.HO.plk"), "no in-world plank slide on the old path");
   done(p, "legacy"); await p.close();
 }
 (async () => {
   const b = await chromium.launch();
-  for (const f of [searches, plank, lamp, fuse, hatch, quiet, legacyQuiet, legacy]) { try { await f(b); } catch (e) { ok(false, f.name + " threw: " + e.message); } }
+  for (const f of [searches, hook, plank, lamp, fuse, cutters, grabber, hatch, quiet, legacyQuiet, legacy]) { try { await f(b); } catch (e) { ok(false, f.name + " threw: " + e.message); } }
   await b.close();
   console.log(fails ? fails + " FAILED" : "no errors"); process.exit(fails ? 1 : 0);
 })();
