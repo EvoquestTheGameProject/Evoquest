@@ -20820,6 +20820,34 @@ function hoBagSync() {
 setInterval(() => { try { hoBagSync(); } catch (e) {} }, 250);
 window.__evoBM = { BM, sync: hoBagSync, id: BM_ID };
 
+/* ---------------- 11. the press-E prompt as crisp page text ----------------
+   The base game draws the prompt ("E  LOOK AT THE NEXT PLANK") with a 2 px font inside the small world canvas, which is why
+   it looked blurry and uneven once scaled up. In the played game the prompt is now a page element placed over the same
+   spot: a yellow E key cap and the label in the game font, sharp at any screen size. */
+const HOL = { t: 0, x: 0, y: 0, text: "" };
+{ const _lb = crLblDraw; crLblDraw = function (t) { if (arcOff()) return _lb.apply(this, arguments); HOL.t = performance.now(); HOL.x = t[0]; HOL.y = t[1]; HOL.text = String(t[2] || ""); }; }
+function hoLblEl() {
+  let el = document.getElementById("hoLbl"); if (el) return el;
+  el = document.createElement("div"); el.id = "hoLbl";
+  el.style.cssText = "position:fixed;left:0;top:0;display:none;align-items:center;gap:6px;max-width:" + "26ch" + ";box-sizing:content-box;background:rgba(4,8,16,.86);border:1px solid rgba(255,224,112,.6);border-radius:2px;color:#f4ecd0;font-family:'Press Start 2P',monospace;line-height:1.5;padding:3px 6px 3px 3px;z-index:31;pointer-events:none;white-space:normal";
+  const k = document.createElement("span"), l = document.createElement("span");
+  k.textContent = "E"; k.style.cssText = "flex:none;background:#ffe070;color:#1a1408;box-shadow:inset 0 -2px 0 #a88a30;padding:3px 5px 4px;text-align:center";
+  el.append(k, l); document.body.appendChild(el); return el;
+}
+function hoLblTick() {
+  const el = hoLblEl(), now = performance.now(), cv = document.getElementById("gc");
+  if (!cv || modal || dead || (C3 && C3.cut) || now - HOL.t > 90 || !HOL.text) { el.style.display = "none"; return; }
+  const r = cv.getBoundingClientRect(), sx = r.width / 192, sy = r.height / 108, fs = Math.max(8, Math.round(r.height / 54));
+  if (el._txt !== HOL.text) { el._txt = HOL.text; el.children[1].textContent = HOL.text; }
+  el.style.fontSize = fs + "px"; el.style.display = "flex";
+  const w = el.offsetWidth, h = el.offsetHeight, bob = Math.sin(tick / 14) * 0.4 * sy;
+  let x = r.left + (HOL.x - camX) * sx - w / 2; x = Math.max(r.left + 2, Math.min(r.right - w - 2, x));
+  const y = r.top + (HOL.y + 8.4) * sy - h + bob;
+  el.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
+}
+(function lblLoop() { try { hoLblTick(); } catch (e) {} requestAnimationFrame(lblLoop); })();
+window.__evoHOL = HOL;
+
 /* ---------------- dev jumps ---------------- */
 CR_DEV.push(["c3_rhgap", "CH4: THE ROOFTOP GAP (PLANK IN BAG)", () => crDevGo("hbRoof", HB_RF_GAP[0] - 24, (C) => { hbDevDone(C, "4.gap"); delete C.done["4.gap"]; hbN().ladder = 1; hbN().plank = 0; inv.includes("crplank") || inv.push("crplank"); })]);
 CR_DEV.push(["c3_rhlamp", "CH4: WIRE THE SIGNAL LAMP", () => crDevGo("hbPier", HB_PR_LAMP - 6, (C) => { hbDevDone(C, "4.lamp"); Object.assign(hbN(), { ladder: 1, plank: 1, wl: 0, intake: 3, kbOpen: 1, mopen: 1 }); for (const k of ["crekey", "crfuse10", "crbatt"]) inv.includes(k) || inv.push(k); })]);
