@@ -1,13 +1,12 @@
 /* ======================= THE STORY, TOLD: CHAPTER OPENINGS AND THE STORY SO FAR =======================
    The plot was all there (Acidhorn falls; Dr. Morrow's Project Chronos needs three lost parts; Morrow's idea that the
    Evolved are GUARDING them), but the game only ever said it as checklists. Now:
-   * every chapter opens like a film: after its title card, the story lines type themselves out low on the screen, read
-     by the narrator, with the Project Chronos tracker above them (which parts you have, which are still out there). You
-     can keep playing while it runs; it hides behind menus and leaves when it's done.
+   * every chapter opens with three story lines after its title card, read by the narrator. With the voice on they are
+     only heard (nothing is added to the screen); with it off they come up one at a time as a small subtitle near the
+     bottom. You can keep playing; it waits for menus, cutscenes and message boxes.
    * every CHAPTER COMPLETE card starts with THE STORY SO FAR: what that chapter meant, and where it points next, read
      aloud. Chapter 8 ends on the clock tower: to be continued.
    Played game only. */
-const ST_PARTS = ["POWER CORE", "FIELD COILS", "CHRONO-CLOCK"];
 const ST_OPEN = {
   3: { have: 0, lines: [
     "Acidhorn is down. But the city is still silent, and the Evolved are still out there.",
@@ -47,19 +46,14 @@ function stLayer() {
   if (ST.el) return ST.el;
   const s = document.createElement("style");
   s.textContent = "#stL{position:fixed;pointer-events:none;z-index:31;font-family:'Press Start 2P',monospace;display:none}" +
-    "#stL .sb{position:absolute;left:0;right:0;top:29%;padding:1.1em 14% 1.3em;background:linear-gradient(rgba(3,4,10,0),rgba(3,4,10,.78) 22%,rgba(3,4,10,.78) 78%,rgba(3,4,10,0));text-align:center;transition:opacity .6s}" +
-    "#stL .tr{color:#ffe070;font-size:.68em;letter-spacing:.1em;margin-bottom:1.1em;text-shadow:0 1px 0 #000}" +
-    "#stL .tr u{text-decoration:none;color:#5a6478}#stL .tr s{text-decoration:none;color:#ffe070}" +
-    "#stL .ln{color:#eef2ff;font-size:.95em;line-height:1.75;text-shadow:0 2px 0 #000;min-height:3.5em}" +
-    "#stL .ln i{font-style:normal;opacity:.35}" +
+    "#stL .sb{position:absolute;left:12%;right:12%;bottom:16%;text-align:center;transition:opacity .6s}" +
+    "#stL .ln{display:inline;color:#f2f4ff;font-size:.78em;line-height:1.9;background:rgba(3,4,10,.62);padding:.25em .6em;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-shadow:0 1px 0 #000}" +
+    "#stL .ln i{font-style:normal;opacity:0}" +
     ".stStory{margin:0 0 10px;padding:8px 10px;border-left:3px solid #ffe070;background:rgba(255,224,112,.06);color:#e8ecf8;font-size:8px;line-height:1.7}.stStory b{display:block;color:#ffe070;font-weight:400;margin-bottom:4px;letter-spacing:.08em}";
   document.head.appendChild(s);
   const L = document.createElement("div"); L.id = "stL";
-  L.innerHTML = '<div class="sb" style="opacity:0"><div class="tr"></div><div class="ln"></div></div>';
+  L.innerHTML = '<div class="sb" style="opacity:0"><div class="ln"></div></div>';
   document.body.appendChild(L); ST.el = L; return L;
-}
-function stTracker(have) {
-  return "PROJECT CHRONOS &nbsp; " + ST_PARTS.map((p, i) => i < have ? "<s>&#9632; " + p + "</s>" : "<u>&#9633; " + p + "</u>").join(" &nbsp; ");
 }
 function stOpen(ch) {
   const O = ST_OPEN[ch]; if (!O || arcOff()) return;
@@ -81,18 +75,16 @@ function stTick() {
   const gt = document.getElementById("gt"), toastUp = !!(gt && gt.classList.contains("on") && gt.offsetParent && (gt.textContent || "").trim());
   /* it steps aside (and waits) for menus, cutscenes and message boxes, so two texts never sit on each other */
   const box = L.children[0], hide = !!(modal || (typeof dead !== "undefined" && dead) || (C3 && C3.cut) || toastUp);
-  /* on phones the HUD buttons grow: drop below them instead of sitting under them */
-  if (!(Q.lay > 0)) { Q.lay = 20; let low = 0; document.querySelectorAll("#gm button").forEach((b) => { const q = b.getBoundingClientRect(); if (q.width && q.height && q.top < r.top + r.height * 0.4 && q.bottom > r.top + r.height * 0.25) low = Math.max(low, q.bottom); });
-    box.style.top = low ? Math.max(29, (low - r.top) / r.height * 100 + 1.5).toFixed(1) + "%" : ""; } else Q.lay--;
   /* let the title card finish first (the lead-in keeps counting under a message box, but not under a menu) */
   if (Q.wait > 0) { if (!modal) Q.wait--; box.style.opacity = 0; return; }
   if (hide) { box.style.opacity = 0; return; }
   const line = Q.O.lines[Q.i];
   if (!line) { box.style.opacity = 0; if (++Q.hold > 50) ST.q = null; return; }
   if (Q.spoke !== Q.i) { Q.spoke = Q.i; try { if (typeof nvSay === "function") nvSay(line, "narrator", 1); } catch (e) {} }
-  box.style.opacity = 1;
-  const tr = box.children[0], ln = box.children[1], want = stTracker(Q.O.have);
-  if (tr.innerHTML !== want) tr.innerHTML = want;
+  /* heard, not read: with the voice on (and a voice to speak with) nothing is put on the screen */
+  const heard = !!(window.__evoNV && window.__evoNV.NV.on && window.__evoNV.NV.ok && window.__evoNV.NV.voices.length);
+  box.style.opacity = heard ? 0 : 1;
+  const ln = box.children[0];
   Q.c = Math.min(line.length, Q.c + 0.9);
   const n = Math.floor(Q.c), html = line.slice(0, n).replace(/&/g, "&amp;").replace(/</g, "&lt;") + "<i>" + line.slice(n).replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</i>";
   if (ln.innerHTML !== html) ln.innerHTML = html;

@@ -84,6 +84,8 @@ function xtTick() {
   const E = XT.el;
   /* banner */
   const B = XT.banner;
+  /* the room's own intro line already starts with its name: one is enough */
+  if (B && B.n > 0) { const gt = document.getElementById("gt"); if (gt && gt.classList.contains("on") && (gt.textContent || "").trim().toUpperCase().startsWith(String(B.s).toUpperCase())) B.n = 0; }
   if (B && B.n > 0) { if (!hide && !(C3 && C3.cut)) B.n -= 1; if (E.b.textContent !== B.s) E.b.textContent = B.s; E.b.style.opacity = hide ? 0 : Math.min(1, B.n / 30); }
   else E.b.style.opacity = 0;
   if (B && B.n <= 0) XT.banner = null;
