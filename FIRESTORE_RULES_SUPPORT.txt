@@ -1,0 +1,174 @@
+IDK ALPHA - SUPPORT / MODERATION: FIRESTORE RULES
+==================================================
+
+READ THIS FIRST
+- The game UI only HIDES moderator tools. What actually stops a normal player from reading
+  other people's tickets or banning accounts is Firestore security rules, which live in your
+  Firebase console (project idk123-14320 -> Firestore -> Rules), not in the game file.
+- I could not see your current rules, so this is NOT a drop-in replacement. Do not paste over
+  your existing rules. Add the new `match` blocks and make the two edits to your existing
+  `alpha_users` rules described below.
+- These rules were written but NOT run in the Firebase emulator. Test every case in the
+  console Rules Playground before publishing (checklist at the bottom).
+- Collection names assume the Alpha prefix: alpha_users, alpha_names, alpha_tickets,
+  alpha_modlog. (The game builds them with fbCol(), so they follow the prefix.)
+
+STEP 1 - make Jace and Kirky moderators (once, in the console)
+- Firestore -> alpha_users -> open the document of the account named Jace (find it via
+  alpha_names/jace -> uid) and add the field   isMod  (boolean)  true
+- Do the same for Kirky (alpha_names/kirky).
+- Only these two accounts should ever get isMod. The rules below also hard-code the names.
+- No other account can set isMod, isAdmin, isDev or ban on itself (see Step 3).
+
+STEP 2 - add these blocks inside `match /databases/{database}/documents { ... }`
+--------------------------------------------------------------------------------
+    function signedIn() { return request.auth != null; }
+
+    function myProfile() {
+      return get(/databases/$(database)/documents/alpha_users/$(request.auth.uid)).data;
+    }
+
+    // true only for the two moderator accounts that you flagged by hand
+    function isMod() {
+      return signedIn()
+        && myProfile().get('isMod', false) == true
+        && myProfile().get('nl', '') in ['jace', 'kirky'];
+    }
+
+    // active ban or termination on a user profile document's data
+    function isBanned(d) {
+      return d.get('ban', null) != null
+        && (d.ban.get('type', '') == 'term'
+            || d.ban.get('until', 0) > request.time.toMillis());
+    }
+
+    // ---- support tickets ------------------------------------------------------
+    match /alpha_tickets/{tid} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isMod());
+
+      // a player opens a ticket; it is assigned to one of the two moderators
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid','name','nl','to','subj','status',
+             'created','updated','last','pu','mu','n','preview'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.to in ['jace', 'kirky']
+        && request.resource.data.status == 'open'
+        && request.resource.data.last == 'p'
+        && request.resource.data.subj is string
+        && request.resource.data.subj.size() >= 3 && request.resource.data.subj.size() <= 60
+        && request.resource.data.created == request.time
+        && request.resource.data.updated == request.time;
+
+      allow update: if signedIn() && (
+        // player: reply / mark read / close or reopen
+        (resource.data.uid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['updated','last','pu','mu','status','n','preview'])
+          && request.resource.data.status in ['open', 'closed']
+          && (request.resource.data.last == 'p' || request.resource.data.last == resource.data.last))
+        ||
+        // moderator: reply / mark read / close or reopen / hand over to the other moderator
+        (isMod()
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['updated','last','pu','mu','status','n','preview','to'])
+          && request.resource.data.to in ['jace', 'kirky']
+          && request.resource.data.status in ['open', 'closed'])
+      );
+
+      allow delete: if false;
+
+      match /msgs/{mid} {
+        allow read: if signedIn()
+          && (get(/databases/$(database)/documents/alpha_tickets/$(tid)).data.uid == request.auth.uid
+              || isMod());
+
+        allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(['from','uid','name','text','at'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.at == request.time
+          && request.resource.data.text is string
+          && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 1000
+          && (
+            (request.resource.data.from == 'p'
+              && get(/databases/$(database)/documents/alpha_tickets/$(tid)).data.uid == request.auth.uid)
+            ||
+            (request.resource.data.from == 'm' && isMod())
+          );
+
+        allow update, delete: if false;
+      }
+    }
+
+    // ---- moderation log (append only, moderators only) -------------------------
+    match /alpha_modlog/{id} {
+      allow read: if isMod();
+      allow create: if isMod() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.at == request.time;
+      allow update, delete: if false;
+    }
+
+STEP 3 - edit your EXISTING alpha_users rules
+--------------------------------------------------------------------------------
+Your current rules for `match /alpha_users/{uid}` already let the owner write their own
+profile. Change them so that:
+
+ (a) the OWNER can never touch privileged fields. In the owner's create/update condition add:
+       && !request.resource.data.diff(resource.data).affectedKeys()
+             .hasAny(['isMod', 'isAdmin', 'isDev', 'ban'])
+     and for the owner's `create` (new document, nothing to diff) add:
+       && !request.resource.data.keys().hasAny(['isMod', 'isAdmin', 'isDev', 'ban'])
+
+ (b) a BANNED owner cannot write at all (this is what makes a ban real online):
+       && !isBanned(resource.data)
+     Put the same condition on the owner's write rule for
+     `match /alpha_users/{uid}/private/{doc}` using
+       !isBanned(get(/databases/$(database)/documents/alpha_users/$(uid)).data)
+
+ (c) add ONE new rule so a moderator can ban/unban someone else (only the `ban` field):
+       allow update: if isMod()
+         && request.auth.uid != uid
+         && !resource.data.get('isMod', false)
+         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ban'])
+         && (
+              !('ban' in request.resource.data)            // unban
+              || (request.resource.data.ban.type in ['ban', 'term']
+                  && request.resource.data.ban.reason is string
+                  && request.resource.data.ban.reason.size() <= 200
+                  && request.resource.data.ban.by == myProfile().nl)
+            );
+
+Reading `alpha_users/{uid}` and `alpha_names/{name}` must be allowed for signed-in users
+(the game already does this for profiles and name lookup); moderators use both to find a player.
+
+WHAT A BAN DOES
+- A moderator ban or termination is the `ban` field on the player's alpha_users document:
+    { type: 'ban' | 'term', until: <epoch ms, 0 for term>, reason, by, at }
+- The game shows a blocking screen (with a Contact support button) whenever that field is
+  active, and refuses to start matches. Because of rule (b) the account also cannot write
+  profile or save data online while banned.
+- "Terminate" is a permanent ban. It does not delete the Firebase Auth user (that needs the
+  Admin SDK or a Cloud Function); a moderator can still Unban it.
+- A banned player can still open tickets and reply (tickets are not blocked by the ban), so
+  they can appeal.
+- Unban = remove the field. The player's screen clears within a few seconds.
+
+LIMITS TO KNOW ABOUT
+- A modified client can ignore the blocking screen and play offline as a guest. The ban cannot
+  stop that; it stops the ACCOUNT (online sync, profile, leaderboard) through rule (b).
+- Moderator names are fixed to jace/kirky in both the game and the rules. To add a moderator
+  later, change both places.
+- Messages are not end-to-end private: both moderators can read every ticket.
+
+RULES PLAYGROUND CHECKLIST (all should behave as stated)
+ 1. Player A creates a ticket with uid = A and to = 'jace'                -> allowed
+ 2. Player A creates a ticket with uid = B, or to = 'bob'                 -> denied
+ 3. Player A reads player B's ticket and its msgs                         -> denied
+ 4. Jace (isMod) reads any ticket                                         -> allowed
+ 5. A non-moderator posts a message with from = 'm'                       -> denied
+ 6. Jace posts from = 'm', then updates last='m', pu=true, mu=false       -> allowed
+ 7. Player A updates alpha_users/A with ban removed or isMod added        -> denied
+ 8. Jace sets ban on alpha_users/A (type 'ban', until in the future)      -> allowed
+ 9. Jace sets ban on alpha_users/<Kirky uid> or on himself                -> denied
+10. Player A (currently banned) updates alpha_users/A                     -> denied
+11. Player A (currently banned) creates a ticket / replies to one         -> allowed
+12. Jace removes the ban field of alpha_users/A                           -> allowed
