@@ -21525,8 +21525,9 @@ function stTick() {
   /* on phones the HUD buttons grow: drop below them instead of sitting under them */
   if (!(Q.lay > 0)) { Q.lay = 20; let low = 0; document.querySelectorAll("#gm button").forEach((b) => { const q = b.getBoundingClientRect(); if (q.width && q.height && q.top < r.top + r.height * 0.4 && q.bottom > r.top + r.height * 0.25) low = Math.max(low, q.bottom); });
     box.style.top = low ? Math.max(29, (low - r.top) / r.height * 100 + 1.5).toFixed(1) + "%" : ""; } else Q.lay--;
+  /* let the title card finish first (the lead-in keeps counting under a message box, but not under a menu) */
+  if (Q.wait > 0) { if (!modal) Q.wait--; box.style.opacity = 0; return; }
   if (hide) { box.style.opacity = 0; return; }
-  if (Q.wait > 0) { Q.wait--; box.style.opacity = 0; return; }   /* let the title card finish first */
   const line = Q.O.lines[Q.i];
   if (!line) { box.style.opacity = 0; if (++Q.hold > 50) ST.q = null; return; }
   if (Q.spoke !== Q.i) { Q.spoke = Q.i; try { if (typeof nvSay === "function") nvSay(line, "narrator", 1); } catch (e) {} }
