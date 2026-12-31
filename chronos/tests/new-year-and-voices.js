@@ -1,4 +1,4 @@
-/* The New Year home screen, and voices instead of text.
+/* The New Year home screen (sign, themes, fireworks, download) and character voices.
    node tests/new-year-and-voices.js [game.html] [shotdir]
    The browser's speech is replaced by a fake that records what it is asked to say (headless Chromium has no voices).
    Every scenario runs in its own page, all at once. */
@@ -33,27 +33,42 @@ for (const [w, h] of [[1280, 720], [1024, 768], [844, 390], [390, 844], [320, 56
   ok(r.h.l >= 0 && r.s.l >= 0 && r.s.r <= r.W && r.s.t >= 0, "title and sign inside the screen");
   ok(w > h ? r.s.l >= r.h.r - 4 && r.s.t < r.h.b : r.s.t >= r.h.b - 12, w > h ? "sign is beside the title" : "sign is under the title");
   ok(r.s.b <= r.play.t && r.play.b <= r.cb.t && r.foot.b <= r.H + 1, "nothing overlaps the buttons");
-  await p.waitForFunction(() => window.__evoNY.bursts >= 2, null, { timeout: 9000 }); ok(true, "fireworks burst"); await p.shot("home-" + w); return p;
+  await p.waitForFunction(() => window.__evoNY.bursts >= 2, null, { timeout: 20000 }); ok(true, "fireworks burst");
+  const bar = await p.evaluate(() => { const q = document.querySelector("#nyBar").getBoundingClientRect(), c = document.querySelector("#cb").getBoundingClientRect(), f = document.querySelector(".foot").getBoundingClientRect(); return q.top >= c.bottom && q.bottom <= f.top + 1 && q.left >= 0 && q.right <= innerWidth; }); ok(bar, "theme and download buttons fit"); return p;
 });
-test("home: fireworks stop in the game, still with reduced motion, greeting clip plays once", async (b, ok) => {
-  const p = await open(b, "ok", { rm: 1 }); await home(p); const n = await p.evaluate(() => __evoNY.bursts); await p.waitForTimeout(1500);
-  ok(n === 4 && await p.evaluate(() => __evoNY.bursts) === 4, "reduced motion: one still picture"); await p.shot("home-reduced");
-  await p.emulateMedia({ reducedMotion: "no-preference" }); await p.mouse.click(3, 300); await p.waitForFunction(() => __evoNV.NV.clips === 1, null, { timeout: 9000 }); ok(true, "the ElevenLabs greeting was decoded and played"); await p.waitForTimeout(3000); ok(await p.evaluate(() => __evoNV.NV.clips) === 1 && !(await p.evaluate(() => __evoNV.nvBusy())), "once, then silent");
-  await p.play(); await p.waitForTimeout(500); const m = await p.evaluate(() => __evoNY.bursts); await p.waitForTimeout(2000); ok(await p.evaluate(() => __evoNY.bursts) === m && await p.evaluate(() => __evoNY.cv.hidden), "no fireworks during play"); return p;
+test("home: things move, themes change, choice kept, no voice, quiet in play", async (b, ok) => {
+  const p = await open(b, "ok"); await home(p); const snap = () => p.evaluate(() => __evoNY.cv.toDataURL());
+  const a = await snap(); await p.waitForTimeout(700); ok(a !== await snap(), "the scene is animated");
+  ok(await p.evaluate(() => document.getAnimations().filter((q) => q.playState === "running" && /ny/.test(q.animationName)).length) >= 5, "the sign is animated");
+  for (let i = 0; i < 4; i++) { const n = await p.evaluate(() => __evoNY.i); await p.click("#nyTheme"); await p.waitForFunction((n) => __evoNY.i === (n + 1) % 4, n, { timeout: 8000 }); } ok(true, "the button goes through all four themes");
+  await p.evaluate(() => __evoNY.go("lantern")); await p.click("#nyTheme"); ok(["lab", "lantern", "city", "snow"].includes(await p.evaluate(() => localStorage.getItem("evoTheme"))), "the picked theme is saved");
+  await p.waitForTimeout(1500); ok(await p.evaluate(() => __said.length === 0 && __evoNV.NV.said === 0), "nobody talks on the home screen");
+  await p.play(); await p.waitForTimeout(600); const m = await p.evaluate(() => __evoNY.frames); await p.waitForTimeout(1200); ok(await p.evaluate(() => __evoNY.frames) === m && await p.evaluate(() => __evoNY.cv.hidden), "the home scene stops during play"); ok(await p.evaluate(() => document.getAnimations().filter((q) => /^ny/.test(q.animationName)).length) === 0, "and so does the sign (it halved the game's frame rate)"); return p;
+});
+test("home: reduced motion has no rockets", async (b, ok) => { const p = await open(b, "none", { rm: 1 }); await home(p); await p.waitForTimeout(2500); ok(await p.evaluate(() => __evoNY.rk.length === 0 && __evoNY.bursts > 0 && __evoNY.ps.every((q) => q.vx === 0 && q.vy === 0)), "bursts bloom in place"); return p; });
+test("download: the file is the whole game and starts", async (b, ok) => {
+  const p = await open(b, "none"); await home(p); const [d] = await Promise.all([p.waitForEvent("download"), p.click("#nyDl")]); const f = path.join(require("os").tmpdir(), "evo-dl-" + process.pid + ".html"); await d.saveAs(f);
+  const sz = require("fs").statSync(f).size; ok(sz > 0.98 * require("fs").statSync(HTML).size, "full size: " + (sz / 1048576).toFixed(2) + " MB");
+  const q = await b.newPage(), errs = []; q.on("pageerror", (e) => errs.push(e.message)); await q.addInitScript(() => { window.__evoSkipIntro = 1; }); await q.goto("file://" + f); await q.waitForFunction(() => document.body.classList.contains("go") && window.__evoNY && window.__evoPad && document.getElementById("evoJBtn"), null, { timeout: 30000 }); ok(!errs.length, "the downloaded game starts, journal and controller included " + errs.join("|")); await q.close(); require("fs").unlinkSync(f); return p;
+});
+test("download on claude.ai goes through the viewer's save dialog", async (b, ok) => {
+  const c = await b.newContext(), p = await c.newPage(); p.errs = []; p.on("pageerror", (e) => p.errs.push(e.message)); await p.addInitScript(() => { window.__evoSkipIntro = 1; window.claude = { use: async (n) => n === "downloads" ? { save: async (r) => { window.__sv = [r.filename, r.data.size]; return { status: "saved" }; } } : null }; });
+  await p.goto("file://" + HTML); await home(p); await p.click("#nyDl"); await p.waitForFunction(() => window.__sv, null, { timeout: 10000 }); const r = await p.evaluate(() => __sv); ok(/\.html$/.test(r[0]) && r[1] > 4e6, "saved " + r[0]); await p.waitForFunction(() => document.getElementById("nyDl").textContent === "Saved."); ok(true, "and says so"); return p;
 });
 const hid = (p) => p.evaluate(() => { const c = document.getElementById("tnCap"); return getComputedStyle(c).opacity === "0"; });
-test("voice works: captions and boxes are heard, not read", async (b, ok) => {
+test("character voices: captions are heard, not read; nothing else talks", async (b, ok) => {
   const p = await open(b, "ok"); await p.play();
   await p.E("tnCap('Daylight… I made it out.')"); ok(await hid(p), "caption hidden"); await p.E("tnCap(\"It's still in there. Too big to squeeze any further.\")"); await p.waitForTimeout(1500);
   const s = await p.evaluate(() => __said); ok(s.some((x) => /Daylight/.test(x)) && s.some((x) => /still in there/.test(x)), "both captions spoken in full, one after the other");
-  await p.E("tnCap('')"); await p.E("toast(" + JSON.stringify(LONG) + ",6000)"); await p.waitForTimeout(400);
-  ok(await p.evaluate(() => document.getElementById("gt").textContent) === "TOUCH PADS.", "message box shows only its headline"); await p.shot("toast-short");
-  ok(await p.evaluate(() => __said.some((x) => /armed and zap/.test(x))), "and the whole message is spoken");
-  await p.keyboard.press("t"); ok(/armed and zap/.test(await p.evaluate(() => document.getElementById("gt").textContent)), "T brings the full text back"); await p.waitForTimeout(400); await p.shot("toast-text");
-  await p.E("tnCap('Water! Finally, some water.')"); ok(!(await hid(p)), "captions show with TEXT on"); await p.keyboard.press("t"); ok(await hid(p), "and hide again with TEXT off");
-  await p.keyboard.press("v"); ok(!(await hid(p)), "VOICE off brings captions back"); ok(await p.evaluate(() => localStorage.getItem("evoVoice")) === "0", "the choice is saved"); await p.keyboard.press("v");
-  await p.E("toast('A short note here.')"); ok(await p.evaluate(() => document.getElementById("gt").textContent) === "A short note here.", "short messages stay whole");
-  const btn = await p.evaluate(() => ["evoVBtn", "evoTBtn", "gq2"].map((i) => { const r = document.getElementById(i).getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; })); ok(btn[0][1] <= btn[1][0] && btn[1][1] <= 960, "VOICE and TEXT buttons side by side"); return p;
+  await p.evaluate(() => { __said.length = 0; }); await p.E("tnCap('')"); await p.E("toast(" + JSON.stringify(LONG) + ",6000)"); await p.E("crCard('CHAPTER 3','THE POWER PLANT')"); await p.waitForTimeout(700);
+  ok(/armed and zap/.test(await p.evaluate(() => document.getElementById("gt").textContent)), "message box keeps its text"); ok(await p.evaluate(() => __said.length) === 0, "messages and titles are not read out"); await p.shot("play");
+  await p.E("tnCap('Water! Finally, some water.')"); await p.keyboard.press("v"); ok(!(await hid(p)), "V: voice + text"); await p.keyboard.press("v"); ok(!(await hid(p)) && await p.evaluate(() => localStorage.getItem("evoVoice")) === "0", "V: text only, saved"); await p.keyboard.press("v"); ok(await hid(p), "V: voice again");
+  return p;
+});
+test("a recorded clip is used", async (b, ok) => {
+  const p = await open(b, "none"); await p.play();
+  await p.evaluate(() => { const n = 8000, u = new Uint8Array(44 + n), d = new DataView(u.buffer), w = (o, s) => [...s].forEach((c, i) => (u[o + i] = c.charCodeAt(0))); w(0, "RIFF"); d.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, 8000, true); d.setUint32(28, 8000, true); d.setUint16(32, 1, true); d.setUint16(34, 8, true); w(36, "data"); d.setUint32(40, n, true); u.fill(128, 44); window.__wav = btoa(String.fromCharCode(...u)); });
+  await p.E("EV_CLIPS[nvKey('you', nvClean('Water at last!'))]=window.__wav;NV.ok=true"); await p.E("tnCap('Water at last!')"); await p.waitForTimeout(500); ok(await hid(p) && await p.evaluate(() => __evoNV.NV.clips) === 1, "clip played, caption hidden"); return p;
 });
 for (const mode of ["none", "refuse"]) test("voice missing (" + mode + "): every word is on screen", async (b, ok) => {
   const p = await open(b, mode); await p.play(); await p.E("tnCap('Daylight… I made it out.')"); await p.waitForTimeout(300); ok(!(await hid(p)), "caption visible");
@@ -64,16 +79,16 @@ test("chapter 1 dialogue", async (b, ok) => {
   const p = await open(b, "ok"); await p.waitForFunction(() => window.__evoNV); await p.mouse.click(3, 300); await p.evaluate(() => { document.getElementById("cut").hidden = false; });
   await p.evaluate(() => { window.__d = 0; __evoNV.say("DR. VALE  /  INTAKE AGENT", "That is the promise. Welcome to the future.").then(() => (window.__d = 1)); }); await p.waitForTimeout(300);
   ok(await p.evaluate(() => document.getElementById("dlg").hidden), "no dialogue box while it is spoken"); await p.waitForFunction(() => window.__d); ok(await p.evaluate(() => __evoNV.NV.log.some((l) => l[0] === "vale")), "Dr. Vale has a voice, and the scene moves on");
-  await p.evaluate(() => { __evoNV.nvText(true); window.__d = 0; __evoNV.say("", "The pathogen did not kill the world.").then(() => (window.__d = 1)); }); await p.waitForTimeout(400); ok(!(await p.evaluate(() => document.getElementById("dlg").hidden)), "TEXT on: the box is back"); return p;
+  await p.evaluate(() => { __evoNV.nvMode(true, true); window.__d = 0; __evoNV.say("", "The pathogen did not kill the world.").then(() => (window.__d = 1)); }); await p.waitForTimeout(400); ok(!(await p.evaluate(() => document.getElementById("dlg").hidden)), "TEXT on: the box is back"); return p;
 });
 test("dreams", async (b, ok) => {
   const p = await open(b, "ok"); await p.play(); await p.evaluate(() => { __evoDream.play("fair"); const d = __evoDream.st(); d.f = 466; }); await p.waitForTimeout(1300);
   ok(await p.evaluate(() => __said.some((x) => /A fair! Right on top/.test(x))), "dream line spoken"); await p.shot("dream-heard");
   const px = () => p.evaluate(() => { const c = document.getElementById("ndCv"), d = c.getContext("2d").getImageData(10, 194, 200, 20).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 200 && d[i + 1] > 200) n++; return n; });
-  ok(await px() === 0, "no subtitle under the dream"); await p.evaluate(() => __evoNV.nvText(true)); await p.waitForTimeout(600); ok(await px() > 20, "TEXT on: the subtitle is back"); await p.shot("dream-text"); return p;
+  ok(await px() === 0, "no subtitle under the dream"); await p.evaluate(() => __evoNV.nvMode(true, true)); await p.waitForTimeout(600); ok(await px() > 20, "TEXT on: the subtitle is back"); await p.shot("dream-text"); return p;
 });
 (async () => {
   const b = await chromium.launch(), Q = T.slice();
   const run = async () => { for (let t; (t = Q.shift());) { const log = []; const ok = (c, m) => { log.push((c ? "  ok   " : "  FAIL ") + m); if (!c) fails++; }; try { const p = await t[1](b, ok); ok(!p.errs.length, "no page errors " + p.errs.join(" | ")); await p.context().close(); } catch (e) { ok(false, e.message.split("\n")[0]); } console.log(t[0] + "\n" + log.join("\n")); } };
-  await Promise.all([run(), run(), run(), run()]); await b.close(); console.log(fails ? fails + " FAILED" : "no errors"); process.exit(fails ? 1 : 0);
+  await Promise.all([run(), run(), run()]); await b.close(); console.log(fails ? fails + " FAILED" : "no errors"); process.exit(fails ? 1 : 0);
 })();

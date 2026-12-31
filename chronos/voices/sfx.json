@@ -1,0 +1,15 @@
+{
+ "_": "ElevenLabs sound effects to record into voices/sfx/<name>.mp3 (100 credits each). The names are the game's own sound names; a file takes over from the built-in sound.",
+ "roar": "Huge mutated creature roar, wet and deep, close, short",
+ "growl": "Low threatening animal growl, close, short",
+ "spiderscreech": "Giant spider screech, sharp and chittering, short",
+ "rumble": "Deep ground rumble, earthquake, two seconds",
+ "crash": "Heavy metal crash with debris, short",
+ "slam": "Heavy steel door slams shut, echo, short",
+ "door": "Old metal door opens with a creak, short",
+ "clank": "Metal tool clanks on steel, short",
+ "creak": "Slow creak of a rusty hinge, short",
+ "boom": "Distant explosion, deep boom, short",
+ "alarm": "Industrial alarm siren, two pulses",
+ "whoosh": "Fast whoosh of air, short"
+}
