@@ -80,16 +80,16 @@ function stTick() {
   if (hide) { box.style.opacity = 0; return; }
   const line = Q.O.lines[Q.i];
   if (!line) { box.style.opacity = 0; if (++Q.hold > 50) ST.q = null; return; }
-  if (Q.spoke !== Q.i) { Q.spoke = Q.i; try { if (typeof nvSay === "function") nvSay(line, "narrator", 1); } catch (e) {} }
+  if (Q.spoke !== Q.i) { Q.spoke = Q.i; try { if (typeof nvSay === "function") nvSay(line, "narrator", 1, { queue: 1 }); } catch (e) {} }
   /* heard, not read: with the voice on (and a voice to speak with) nothing is put on the screen */
-  const heard = !!(window.__evoNV && window.__evoNV.NV.on && window.__evoNV.NV.ok && window.__evoNV.NV.voices.length);
+  const heard = typeof nvHeard === "function" && nvHeard(line, "narrator");
   box.style.opacity = heard ? 0 : 1;
   const ln = box.children[0];
   Q.c = Math.min(line.length, Q.c + 0.9);
   const n = Math.floor(Q.c), html = line.slice(0, n).replace(/&/g, "&amp;").replace(/</g, "&lt;") + "<i>" + line.slice(n).replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</i>";
   if (ln.innerHTML !== html) ln.innerHTML = html;
   /* time on screen: the typing, then long enough to read (and hear) it */
-  const talking = typeof speechSynthesis !== "undefined" && speechSynthesis.speaking && Q.hold < 1500; /* let the narrator finish the line (25 s at most) */
+  const talking = typeof nvBusy === "function" && nvBusy() && Q.hold < 1500; /* let the narrator finish the line (25 s at most) */
   if (n >= line.length && ++Q.hold > 90 + line.length * 2.2 && !talking) { Q.i++; Q.c = 0; Q.hold = 0; }
 }
 (function stLoop() { try { stTick(); } catch (e) {} requestAnimationFrame(stLoop); })();

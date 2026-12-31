@@ -1,0 +1,4508 @@
+[
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "Acidhorn is down. But the city is still silent, and the Evolved are still out there.",
+  "key": "narrator-da4cc5551ca550f8"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "Dr. Morrow's notebook names three parts that Project Chronos cannot run without: the Power Core, the Field Coils and the Chrono-Clock.",
+  "key": "narrator-c15305e9987c62ff"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "The first is in the old power plant, east along the industrial road. Morrow believed the Evolved were guarding it. Time to find out.",
+  "key": "narrator-c0ca84f8b2dbcf85"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "The Power Core is safe in your pack, humming like something alive.",
+  "key": "narrator-bcc44386c4be63d8"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "Your printed route points to the shipyard, across the harbor. The fastest way is the main bridge.",
+  "key": "narrator-7d666bc63b8e6174"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "If the bridge is still standing.",
+  "key": "narrator-c057a4830a6e10c3"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "The harbor is behind you. Ahead, cranes stand over the dry docks like sleeping giants.",
+  "key": "narrator-1efb00cfcf510f51"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "Somewhere in dry dock two, the Field Coils wait in a magnet house that once spun a compass needle round.",
+  "key": "narrator-597634483a2a0eb6"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "The scrapes on the ground match the power plant's. They got here first. Morrow would call that a second observation.",
+  "key": "narrator-cb4aa98c4630adb6"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "Two parts out of three, and the shipyard's alarm still ringing over the water.",
+  "key": "narrator-99728dba1d443519"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "Across the strait a lighthouse stands dark on its island. From up there, a signal could reach anyone still out there.",
+  "key": "narrator-0eec812d7988baa4"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "One boat. One pair of oars. And something big, moving under the water.",
+  "key": "narrator-390f153d69a3aa35"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "Someone answered the lighthouse. A light on the headland, blinking from the old observatory.",
+  "key": "narrator-27beb62636528084"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "The road there climbs through cliffs and a gorge, and the watchers camp along the way.",
+  "key": "narrator-4d96876807da154d"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "Find north. Keep moving. Don't look down.",
+  "key": "narrator-e9533546ab3840ef"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "The gate swings open on a dome full of silent instruments.",
+  "key": "narrator-7cc4ae1fed379594"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "Whoever flashed back from up here might know where the last part is: the Chrono-Clock.",
+  "key": "narrator-c58ebb056cc3b0af"
+ },
+ {
+  "group": "1-story",
+  "who": "narrator",
+  "text": "Bring the power back, and let the telescope do the looking.",
+  "key": "narrator-7192c6e3d61b7528"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "you",
+  "text": "One million dollars. For my family?",
+  "key": "you-eef0d113c64f52d6"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "you",
+  "text": "Hello? I saw your cryofreezing advertisement. Is the one-million-dollar reward real?",
+  "key": "you-f8571be7f5925df1"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "you",
+  "text": "I need the money for my family. I would do almost anything to help them.",
+  "key": "you-c660892a1182ad94"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "vale",
+  "text": "The reward is real. We can preserve you until medical science catches up. Your family receives the payment after enrollment.",
+  "key": "vale-84b9dbf7593d544c"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "vale",
+  "text": "I have sent you a secure consent form. Read it carefully, then confirm your details.",
+  "key": "vale-7785b5cb83376b55"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "you",
+  "text": "And I will wake up one day? You promise?",
+  "key": "you-4daae381c429d034"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "vale",
+  "text": "That is the promise. Welcome to the future.",
+  "key": "vale-624a355dbbf9e9ed"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "narrator",
+  "text": "Two years after the volunteer vanished, the research facility was still racing to cure the world’s deadliest diseases.",
+  "key": "narrator-89ea4da25c8ca0cb"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "narrator",
+  "text": "The cryogenic program was supposed to buy humanity time. The laboratory’s secret experiment was meant to give that time back.",
+  "key": "narrator-ac46ed67c0983c79"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "narrator",
+  "text": "Then the test subject woke up screaming. Its cells rewrote themselves in seconds.",
+  "key": "narrator-73c24be9d1f3dcf4"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "narrator",
+  "text": "Containment failed. The first breach was only the beginning.",
+  "key": "narrator-4036997896cc1404"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "narrator",
+  "text": "The pathogen did not kill the world. It adapted to it.",
+  "key": "narrator-0db091cc58c00d6a"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "narrator",
+  "text": "It moved through rain, roots, rivers, and the air itself.",
+  "key": "narrator-d8b3083c73a0e6b2"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "narrator",
+  "text": "Some creatures became fast enough to hunt between heartbeats. Others grew into walking fortresses.",
+  "key": "narrator-55211bfd11c1f810"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "narrator",
+  "text": "Cities fell silent. The survivors called the changed ones: evolved.",
+  "key": "narrator-d2868587e5458e47"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "narrator",
+  "text": "The last governments united around one impossible plan: abandon Earth and build a refuge on Mars.",
+  "key": "narrator-dab03ef60ff72fb9"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "narrator",
+  "text": "The evacuation list was short. The launch windows were shorter.",
+  "key": "narrator-7d12a6ee3c8ec29b"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "narrator",
+  "text": "The evacuation ships launched under a sky filled with ash.",
+  "key": "narrator-b9386af54b4e36f0"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "narrator",
+  "text": "His name was missing from the final manifest. No one came back for the sleeping volunteer.",
+  "key": "narrator-800e372d4f34aea7"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "you",
+  "text": ". Where is everyone?",
+  "key": "you-3a569f397b8472ec"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "you",
+  "text": "Mmph-! What the. ?",
+  "key": "you-e28f9b9c1b7912a6"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "you",
+  "text": "It is soaked. And crumpled.",
+  "key": "you-40a909ed1125b24a"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "you",
+  "text": "A bulletin. Someone printed a warning.",
+  "key": "you-c627ba159d97370a"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "narrator",
+  "text": "\"animals and wildlife turned on US. Help US!\"",
+  "key": "narrator-0327faaf74ae9287"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "narrator",
+  "text": "Below it, documentation: photos, field notes, dates. Wolves in packs. Birds that attack on sight. Day by day, every species turned.",
+  "key": "narrator-b0dfd9d1408a2a40"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "you",
+  "text": "There is something on the back.",
+  "key": "you-fbffd05fd532ed40"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "narrator",
+  "text": "\"the people have left earth. Everyone went to mars to survive.\"",
+  "key": "narrator-c758e97bb2e75050"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "you",
+  "text": "Mars. ? They all left?",
+  "key": "you-7939fa270569422e"
+ },
+ {
+  "group": "2-chapter1",
+  "who": "you",
+  "text": ". And they left me behind.",
+  "key": "you-bd6daa9881b744fb"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Daylight… I made it out.",
+  "key": "you-bc8048c14b5edf7a"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "It's still in there. Too big to squeeze any further… for now.",
+  "key": "you-ecfc063006ce092d"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Wait. The map… where's the map?!",
+  "key": "you-8dd935ca31355501"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Gone. I must have dropped it running from that thing.",
+  "key": "you-b4083a18e0af2995"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "And I am not going back in there.",
+  "key": "you-1d6ef69b7ce8b5ce"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "These cars… maybe somebody had a map. Let's look around.",
+  "key": "you-a4286a850e5dc624"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "A radio and batteries… The contacts are ruined, but I can wire the cells straight to it.",
+  "key": "you-3965345ce44cf984"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…Then nobody is coming. It's just me.",
+  "key": "you-67bddf6cb1b91824"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "No map… but that broadcast told me the way. West: down the road, through the forest, up to the Ridge Tower.",
+  "key": "you-306c78e5afb9ddbf"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The Venom Blaster is too bulky for the ladder. You set it down by the manhole.",
+  "key": "you-1e90aae80b639031"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "No turning back now.",
+  "key": "you-d7b18ec1feb9f376"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Down into the dark…",
+  "key": "you-1e81deafde55f80c"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Ugh… the smell. That water is raw sewage.",
+  "key": "you-8af4b28e8ac604a3"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Stay on the concrete. Find a way to the other side.",
+  "key": "you-f6335728a4c9a5b2"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…Wait. What's that over there?",
+  "key": "you-9174d2d779bdf84f"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "A sheet of paper… all the way down here?",
+  "key": "you-66109493667e1012"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Someone dropped this… it's still damp.",
+  "key": "you-62cab43d8305c283"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Radio tower… 500 kilometres.",
+  "key": "you-4b7f9e6a4e7690e1"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "That's a long way on foot.",
+  "key": "you-06f07c8cc3567306"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "But someone made it this far before me.",
+  "key": "you-011885b983ab7a85"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "I can't walk 500 kilometres unarmed. I need my blaster back.",
+  "key": "you-c92a5a04c5165819"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Back up the ladder. I'm not leaving without my blaster.",
+  "key": "you-984dcca032ce2635"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "There it is. Right where I left it.",
+  "key": "you-d2ce08119cdc1dd8"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…The ground is shaking.",
+  "key": "you-40e465e95e7b6cb3"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Wolves… boars… rats… crows. Everything that turned. They're all coming!",
+  "key": "you-63a322bc0a1226b1"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The potholes… the whole road is cracking apart!",
+  "key": "you-2bd853e62b4ff7c2"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "It crashed… it's on fire!",
+  "key": "you-cbf840e0677881ac"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The fuel tank! Run!!!",
+  "key": "you-20230e18c76905eb"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "*pant* …*pant* …",
+  "key": "you-b323d61cb6e24755"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The road just… fell away. They can't follow me across that.",
+  "key": "you-44f095669f39e31a"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Okay. The radio. Let me try again.",
+  "key": "you-8b6ff6169afa9187"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Signal lost… Of course. Great.",
+  "key": "you-4d05f05dd5ba0222"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "My throat is burning from the smoke. I need water… and rest.",
+  "key": "you-babc2e06668ed12e"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "That forest is the only way west. Let's go.",
+  "key": "you-044a4e065a6fb4eb"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "So… thirsty… The smoke burned my throat raw.",
+  "key": "you-57a213a5ca8dab03"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Water!",
+  "key": "you-5ebff5aa05975cdf"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…No. It's brown, it stinks, and it isn't moving. Drinking that could make me really sick.",
+  "key": "you-919b070f8474f43c"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "I can barely stand. I need sleep… a proper bed, up off the cold ground.",
+  "key": "you-445f82f6bcc37c75"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "That flat rock looks just like a workbench. Let's find materials.",
+  "key": "you-11d19b76e6ea38be"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Finally… a real bed. Well, almost.",
+  "key": "you-1af7055be2d9b4a3"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "My heart's still pounding… a shark. In my dream.",
+  "key": "you-3cc08d18a53d159c"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "At least I feel rested. But my throat… I'm so thirsty.",
+  "key": "you-2214180f074c519f"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "I didn't drink a single drop yesterday. I need clean water, and soon.",
+  "key": "you-792531fcca6a6143"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Come on… blow gently…",
+  "key": "you-108aa11e8ffde184"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Huh? Something's pinned to that tree…",
+  "key": "you-0bfbba86d5daaa13"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "“Last tech-controlled ships heading to Ridge Tower”… So there are other people. Or there were.",
+  "key": "you-ae019133065605a2"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Wait… if the last ships flew over this valley, and some of them crashed…",
+  "key": "you-7b782bed9b63a2b8"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…their cargo containers must be scattered out there somewhere! Supplies. Maybe even something to boil water in.",
+  "key": "you-130276c760688665"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Water… a real river!",
+  "key": "you-94fb1a75c8c8c869"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "It's so wide… and fast. I'd never swim across that.",
+  "key": "you-5cd291db9abe1c28"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Is that a dam upriver? It's cracked… and something huge has been gnawing at its base.",
+  "key": "you-612b1cc53031d1dc"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Mutated animals, I bet. If that dam breaks, this whole valley floods. I need a bridge, and I need it fast.",
+  "key": "you-31da5f2247e55aff"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Trees for logs and stakes… vines for rope. Let's go!",
+  "key": "you-336b6249eff3948c"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "It's connected… and it's holding! Rock solid!",
+  "key": "you-095e3b4db285da54"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The rope lashings lock every piece together. Now, across!",
+  "key": "you-f77f1510883ae295"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Connected! Now let's just…",
+  "key": "you-a4a33a7d770eb593"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…wait. Why is it wobbling?",
+  "key": "you-8c67e2977213cb27"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "No! It's coming apart!!",
+  "key": "you-05b6d7b899492786"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "That sound… the dam!",
+  "key": "you-4abf82489a65317c"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Boiled, filtered, boiled again. Clean, safe water…",
+  "key": "you-bed59a7686ebed95"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Ahhh… I can think straight again.",
+  "key": "you-1e7c5aa0d6226c13"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…that rumble. The dam! Back across the bridge, now!",
+  "key": "you-1061105963b7989b"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The bridge…!",
+  "key": "you-aa9f8555f055a5d4"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…Just in time. It's gone, but I'm across, and I have clean water.",
+  "key": "you-1d662147ebd14f56"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Every shipping label in those containers said ridge tower depot. Maybe a ship still sails from the old bridge port, further west.",
+  "key": "you-dcef76aaadcbd4d1"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…did the bridge just move?",
+  "key": "you-d726fa3baa4f6ccd"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Whoa!! …I'm okay. I'm okay.",
+  "key": "you-67c8a5d9b8861719"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The middle of the bridge is gone. There's no way across.",
+  "key": "you-7d29926fcdb069eb"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Wait… those are cargo containers! The ships must have crashed right here.",
+  "key": "you-51669e08befcb37a"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "One of them is torn open. Maybe there's something inside to boil water in.",
+  "key": "you-c5a2bcb777245fac"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "That rumble… the dam!",
+  "key": "you-e3019438ac7a0167"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "It won't hold much longer. Eight minutes… maybe less.",
+  "key": "you-a579c90a353f79e4"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "A clean pot and a clean bottle. Back to the river to make the water safe to drink!",
+  "key": "you-2b1fb67790943682"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The old bridge port… and there, across all that water: the Ridge Tower!",
+  "key": "you-58171b3f53726809"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "It's so far. A stream that long and wide… I'd never swim it.",
+  "key": "you-c41a5d15381227e0"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "A ship?! …The last ship!",
+  "key": "you-5f8433513b15663c"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "[ loudspeaker ] “Final sailing for Ridge Tower. Departing in two minutes.”",
+  "key": "you-6f5ccb0af26dce74"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "But the gate is wrapped in barbed wire… I have to get through. Fast.",
+  "key": "you-5ddecc755d24c38c"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The wire's off… it's open! Go go go!",
+  "key": "you-ff4464f842d7e299"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Made it aboard! And the engines are starting!",
+  "key": "you-10211baa7c32fae1"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Goodbye, broken bridge.",
+  "key": "you-c14b89bf7a6b905b"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Ridge Tower… I'm coming.",
+  "key": "you-8b3b4a788fdac9e3"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The ship's horn…! It's leaving?!",
+  "key": "you-1253ab3299a77e6c"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "No! Wait!!",
+  "key": "you-9f14f12562420a8f"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…It's gone.",
+  "key": "you-0cd4fc1a6f211261"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The storm hit an hour after we left the port.",
+  "key": "you-3233045f030a72d3"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The ship is drifting with nobody at the wheel. Someone has to steer, and the control room is at the far end of the deck.",
+  "key": "you-e1b9d55730ce2ba7"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "It's dark, soaked and slippery out here. Stay low and keep moving.",
+  "key": "you-d09022ba1a2bbfbd"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The key turns… the lock gives!",
+  "key": "you-4ed8bf313ac2fc1c"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Let's see if I can steer this thing.",
+  "key": "you-18d7f04d2088f36d"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "A real ship's control room… a wheel, a radar, a hundred switches.",
+  "key": "you-43b1f735ae39f671"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The radar shows a blue circle: that's where I need to go. And those red circles are thunderstorms. I'll steer around them.",
+  "key": "you-3039540ebe8ca9a3"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Wheel left, wheel right. Slow and steady.",
+  "key": "you-c64cd0936b695db8"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The lights…! The engine…! Everything just died!",
+  "key": "you-239e0cb51d44b45b"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "A few kilometres from the Ridge Tower, and we're drifting. It must be the generator, in the motor room.",
+  "key": "you-0070954082c3c4e5"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The lights are back! And the radar's alive again!",
+  "key": "you-16c53dc017db511f"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Back on course. Not far now.",
+  "key": "you-f8ae50b163d7419c"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Ridge Tower Island! I can see it through the rain!",
+  "key": "you-21d487ea8af605b3"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The storm is thinning, and lights are coming on along the shore.",
+  "key": "you-e41cbb6259448dfd"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Whatever happened out there, somebody has kept this place running. I wonder who…",
+  "key": "you-28d61081504d105f"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Ridge Tower Island. We made it.",
+  "key": "you-157b20e777c5e312"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The fog is so thick I can barely see ten steps. The radio tower has to be somewhere on this island.",
+  "key": "you-24a420393a4a5fac"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "High ground would help. Let me look around.",
+  "key": "you-63fd04c0a9c1354d"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Up on the rock… I can see over the trees!",
+  "key": "you-d852da455b1f80d6"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "There! A radio tower, way off on the high ground at the east end of the island, with a red light on top.",
+  "key": "you-d8614e06c0f9d64c"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The tallest thing around. Radio masts stand on hills so their signal travels far. I'll follow the power-cable poles.",
+  "key": "you-ad191c6509b26b37"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "This is it. The Ridge Tower control room.",
+  "key": "you-315c395635d8568c"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Dusty, but the panel lights are on. Somebody has kept this place running.",
+  "key": "you-fa1aeadd2d0c59bb"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Look how far I came. There's no turning back.",
+  "key": "you-8290cadc71066a81"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Okay. Transmitter on… broadcasting.",
+  "key": "you-49bf9215fa1842bc"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Nothing! The antenna lamps stay dark. The panel says: no power.",
+  "key": "you-363b3c7546852c49"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The antenna cable runs down through the floor hatch. The fault must be at the generator, in the basement.",
+  "key": "you-56f2f93ee56de012"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The generator is running smoothly. Power is flowing up the cable to the antennas!",
+  "key": "you-ac145ea31c77c0bf"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Back upstairs. Time to send that signal.",
+  "key": "you-3d89a27b2a0c9d42"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Power's good. Antennas up. Calling every satellite in range…",
+  "key": "you-d3240d2d2c987b91"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "No… no, no. Every one of them is gone.",
+  "key": "you-9c18c8f6f92a324a"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Destroyed… thirty minutes ago? Just thirty minutes?!",
+  "key": "you-60e79a99b2604805"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "There's no one left to call. All this way… for nothing.",
+  "key": "you-e29e03b9ffaa3748"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…Wait. What's that? Something metal, poking out from under the rug.",
+  "key": "you-147d79015b34d862"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "A hidden lab… right under the radio tower.",
+  "key": "you-20bd58316d97729a"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Somebody worked down here. And the big screen still has power.",
+  "key": "you-627f3c6b55adae36"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "So that's what happened while I slept. Sample 07… the Evolved… all of it.",
+  "key": "you-7c358dd098c6d5c8"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "And the satellites went dark only thirty minutes ago. That was no accident.",
+  "key": "you-529086a05c95ef28"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…Hold on. That old movie…",
+  "key": "you-5c9d99b0f447b605"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "What was that? A lamp just came on, in the far corner…",
+  "key": "you-c294533190e260a3"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "There's someone sitting there.",
+  "key": "you-8e7007e436dc0c4c"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Hello? Are you okay? Can you hear me?",
+  "key": "you-d80cdf977471fec2"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "He isn't moving. He's been gone a long time… he looks like he just fell asleep here.",
+  "key": "you-a61fd75028b85cff"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "His badge says dr. Elias morrow, chief scientist. He's the one who recorded the archive.",
+  "key": "you-d94627115515112e"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "He stayed down here, so someone would find out the truth. Thank you, Doctor.",
+  "key": "you-d31500ad8b50fa2e"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "He's still holding his notebook. The last page says hypothesis in big letters…",
+  "key": "you-9caee4299a5a43cb"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Monsters guarding every part… sent by the Evolution.",
+  "key": "you-515945510d4306d2"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "So it knows. It knows a time machine could undo everything, and it's trying to stop anyone from building one.",
+  "key": "you-411392314b1a0609"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "He wrote hypothesis in big letters. But what exactly is a hypothesis?",
+  "key": "you-2b9d4033d61b9378"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Okay. Then here's my hypothesis:",
+  "key": "you-bbed6d8f69b18aca"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "If I find the parts the Evolved are guarding, then I can build a real time machine… and go back to save the past.",
+  "key": "you-dda3aab355a51a43"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Time to test it.",
+  "key": "you-476b343fe8c5d688"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Time to test it. The parts are back in the city, so that's where I'm going.",
+  "key": "you-b51b02e3cadf712e"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The city harbor. I'm home…",
+  "key": "you-a4f31e0efd741ae3"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…No. This isn't the city I left. It's so much worse.",
+  "key": "you-5e9fa524c48442c6"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Everything is burning, and there's nobody left to put it out.",
+  "key": "you-1ee59dd216408b55"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Shh! Something's coming. Stay still…",
+  "key": "you-63b66f4aeb6a712b"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "They came out of that van! Out of nowhere…",
+  "key": "you-029a39059d85eddb"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Those were people once. Sample 07 changed them too.",
+  "key": "you-7fae29f1ef45c178"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "There are so many more of them than before.",
+  "key": "you-967f3eadba3a7543"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Fire needs heat, fuel and oxygen. With no one left to fight them, these fires just keep spreading.",
+  "key": "you-106e88ef99ae78a0"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The evacuation barricade. The army built it to keep the road to the harbor open while everyone escaped.",
+  "key": "you-9c166d7c4ecda36b"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…What was that?",
+  "key": "you-7e35a1f36188a82b"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "It smashed straight through!",
+  "key": "you-23db01d2b87baa93"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "It didn't see me. It's heading deeper into the city… and they're following it.",
+  "key": "you-97a5a863df7bc023"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Nothing is holding them back any more. While I was gone, more and more of them broke out.",
+  "key": "you-52d194edaccdb508"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The evacuation route. Everyone got out this way… everyone except the people still asleep in the pods.",
+  "key": "you-f835dd7da526956b"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The power plant. The shipyard. The observatory. They're all out there, somewhere in this.",
+  "key": "you-f353779c5af02ad5"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "If Dr. Morrow's hypothesis is right, the most Evolved will be wherever the parts are.",
+  "key": "you-70c7c35ae1c24cb1"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Then that's exactly where I'm going.",
+  "key": "you-4fc5a0de39041e40"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…Wait. Down the street. Those shapes are moving together.",
+  "key": "you-3c0b1db285050f61"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "They aren't wandering. They're walking in a line, all in the same direction.",
+  "key": "you-760fdff9cf308fa3"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The big one leads. The rest follow, like they're being called.",
+  "key": "you-99586af76db4fd09"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "If Dr. Morrow was right, the Evolved gather where the time machine parts are hidden. So wherever they go…",
+  "key": "you-f44645d1f97dde04"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…that's where the parts are. I have to follow them. Quietly. If they see me, it's over.",
+  "key": "you-63f2e1bad2e75b83"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "A whole line of them, walking through the smoke. The last one keeps glancing back.",
+  "key": "you-a7c43050b424b24e"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Wrecks are my cover. Stand beside one, press use, and I'm just another shadow.",
+  "key": "you-36f8146f7bc0bfcb"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "And watch the roofs. Those red beams are eyes.",
+  "key": "you-fffbe25052a062c1"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The Dome. A huge glass dome, shattered, and held up by nothing but its steel ribs.",
+  "key": "you-48d9cf2ab6c78b74"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "And they're splitting up. One by one, up into the vents.",
+  "key": "you-33762c9f93abb927"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Every one of them knows exactly where it's going.",
+  "key": "you-9bd686d073f0db79"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The big one is heading for the far wall…",
+  "key": "you-84f75026774eb583"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The wall opened for it. And it's already closing again.",
+  "key": "you-7939d03f58e068e8"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "That has to be the way to the next chamber. A steel bulkhead… with living flesh bursting through it.",
+  "key": "you-d750a01b3cae023c"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "It's warm. And it's breathing.",
+  "key": "you-6ea2e8224cbc609c"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "I punch it. My fist just sinks in… and it holds on.",
+  "key": "you-a7a6fd44031564c0"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The Venom Blaster is still jammed. And venom wouldn't hurt something that grows on venom.",
+  "key": "you-f0513adb2cf946b5"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "I jam the crowbar in. The wall squeezes it so hard I nearly lose it!",
+  "key": "you-5771a9f450dad883"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "No way through. There has to be another way round. Places like this always have an emergency route.",
+  "key": "you-5aa4804cf04d0092"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The plate tears off with a scream of metal, and a gust of stale, cold air hits my face.",
+  "key": "you-763e57a5fd9ccecb"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "A ladder, going down into total blackness.",
+  "key": "you-679bf705bed0a090"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "No other way. I'm going down.",
+  "key": "you-c78c6f837f8b7d04"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Down the ladder again.",
+  "key": "you-ade03c3df8d51ab8"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Clang! The hatch springs back up above me and slams shut!",
+  "key": "you-f75368e20ddf76f7"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "It's pitch black. I can't even see my own hands.",
+  "key": "you-a2a3353f5ca01b20"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "But I can hear. Sound bounces off walls. If I scream, the echo will tell me what's out there, like a bat.",
+  "key": "you-ee486cb9c07a1f37"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Light! After so much darkness it hurts my eyes…",
+  "key": "you-963b6362bd78449e"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The Containment Chamber. Rows and rows of glass tubes, and something is floating in every one of them.",
+  "key": "you-8bab71d04204251a"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Those are Evolved. Different ones: extra arms, extra eyes, wings. Somebody was building them.",
+  "key": "you-366805b2063ab34a"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "And by the door, a clean workbench. Spotless. My blaster is still jammed, but with the right tools…",
+  "key": "you-edce696b6647b6f5"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Time to take it apart, and build something better. I'll need parts. This place looks like it has everything.",
+  "key": "you-2a71cc43d0afc557"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The core slots into the tank. The old barrel screws on. The grip clicks home.",
+  "key": "you-42a67161ec5456e2"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The Evolved are guarding the time machine parts. This blaster is how I get past them.",
+  "key": "you-2b537bf022b96adb"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "And whatever is behind that wall of flesh in the Dome… I'm coming.",
+  "key": "you-91a38990ea7fa821"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "An arena as big as a cathedral. Giant ribs for arches, vats of acid with Evolved floating inside.",
+  "key": "you-4ad8fdc8653cd8d1"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "And in the middle, something enormous is breathing.",
+  "key": "you-633509b2d9330b80"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Acidhorn. The Evolution's guardian. A rhino the size of a bus.",
+  "key": "you-2ff43f92111e3199"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "He rams whatever he sees, and he will bring the roof down. I need to move, and I need something to break a fall.",
+  "key": "you-3779e4397b996fac"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The last clamp lets go.",
+  "key": "you-29b6b0780380c8a6"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "A tiny speaker in the cradle clicks on. A recording.",
+  "key": "you-3e3267a7d675c2be"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "[dr. Morrow] \"If you can hear this, the core is out of its cradle. Good. Keep it that way.\"",
+  "key": "you-fc816ed7fc6a844f"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "[dr. Morrow] \"It was built to feed the Chronos field: enormous power, delivered steady, never a spike.\"",
+  "key": "you-2f22970ab3949d93"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "[dr. Morrow] \"Without the coils and the clock it's just a very dangerous battery. Keep it in the case.\"",
+  "key": "you-3ab8db3074fe826f"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Every one of them came for this panel. Maybe the Evolution knows what this machine could change… or maybe I'm seeing patterns that aren't there.",
+  "key": "you-66f24f27d2728f17"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Out through the loading bay. Cold air. The core hums quietly in its case.",
+  "key": "you-79cceeed2445a53a"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Behind me, the plant's lights go out, one row at a time.",
+  "key": "you-ec316b10ea530211"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "One part secured. The Power Core.",
+  "key": "you-5723d3d127817e6f"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Dr. Morrow wrote that the shipyard still needed testing. If he was right, something will be waiting there too.",
+  "key": "you-3c5fb469b8f9e896"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…A foghorn. From the harbor.",
+  "key": "you-4b0ba0b924b3d722"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "From the shelter you can see right across the yard.",
+  "key": "you-636a34fe142ef05d"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The big crane over dry dock two. Its trolley is creeping along the boom.",
+  "key": "you-34bcebe34bf5cd0f"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The cab is dark. Nobody is up there.",
+  "key": "you-684d6e038b1fcac2"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The radio said it was locked out at the cab. Something is still moving it.",
+  "key": "you-24d7eb0c2489345f"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The lamps above the magnet house turn red. A siren winds up across the whole shipyard.",
+  "key": "you-068281a1eb072493"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Feet on the far stairs. More in the machine room. Some of them drag scrap metal in front of them.",
+  "key": "you-bb4e28e0cfbe08b9"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The dock crane is still holding a container over the far stairs.",
+  "key": "you-efe08de41b23dc09"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "narrator",
+  "text": "The harbor, black and still.",
+  "key": "narrator-6fd28bf1884529c3"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Something in your pack hums. The Time Calibrator.",
+  "key": "you-9f3ea72faeb9c783"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Its needle swings toward the Field Coils. And holds there, trembling.",
+  "key": "you-eebece232215a0c4"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Then it settles. As if the two parts knew each other.",
+  "key": "you-df6fe29027707139"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Across the water, on the far headland: a light. Blinking.",
+  "key": "you-e4607b943a38ce2a"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "The observatory's beacon.",
+  "key": "you-48dcd67781f02740"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "[dr. Morrow, a recording] \"The core feeds the Chronos field. Keep it in the case.\"",
+  "key": "you-0ab069ce39c42c17"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "Behind me, the plant's lights go out.",
+  "key": "you-9dda8b4720787712"
+ },
+ {
+  "group": "3-cutscene",
+  "who": "you",
+  "text": "…a foghorn, from the harbor.",
+  "key": "you-4695ed6f5be967b2"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "…mm?",
+  "key": "you-8ffd4b8dcf59ca16"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Where… am I? Everything's so blurry…",
+  "key": "you-4cc95c60c43b944f"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "The sea? Kids splashing in the waves… people everywhere.",
+  "key": "you-2d0f9d5640cc3b68"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "A beach. The sun is so warm… I feel so light.",
+  "key": "you-7bdca2d1eb0ba4ef"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Is that a beach bar? I'm so thirsty.",
+  "key": "you-cd1259c74e65df9f"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Hi! Could I get something tropical, please?",
+  "key": "you-27656b77e24eee72"
+ },
+ {
+  "group": "4-dream",
+  "who": "barista",
+  "text": "One Coconut Sunrise, coming right up!",
+  "key": "barista-64755bd4a138b3c1"
+ },
+ {
+  "group": "4-dream",
+  "who": "barista",
+  "text": "Here you go. Enjoy the sunshine!",
+  "key": "barista-eca84dcad53f79f2"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Mmm… it's perfect. Thank you!",
+  "key": "you-ef4a180157c81946"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Ooh, volleyball…",
+  "key": "you-7e0bf4f099f39ba1"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Hey! Mind if I join you?",
+  "key": "you-76501349d5811fe1"
+ },
+ {
+  "group": "4-dream",
+  "who": "kai",
+  "text": "Sure! We're one short. You're with me!",
+  "key": "kai-aabbd1ca41dc313b"
+ },
+ {
+  "group": "4-dream",
+  "who": "kai",
+  "text": "Your serve!",
+  "key": "kai-e9c25f9f013a5e55"
+ },
+ {
+  "group": "4-dream",
+  "who": "mia",
+  "text": "Nice hit!",
+  "key": "mia-540af85143388985"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Point!",
+  "key": "you-d2af2a357f476334"
+ },
+ {
+  "group": "4-dream",
+  "who": "kai",
+  "text": "Ha! Great game!",
+  "key": "kai-e9d82cf2943dd753"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "That was fun! Hey… who wants to build a sandcastle?",
+  "key": "you-c947ca284e1908cf"
+ },
+ {
+  "group": "4-dream",
+  "who": "kids",
+  "text": "Me! Me! Make it huge!",
+  "key": "kids-e823edf50909d76e"
+ },
+ {
+  "group": "4-dream",
+  "who": "mia",
+  "text": "Count us in!",
+  "key": "mia-6b4685550c82f26a"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Walls first… then the towers.",
+  "key": "you-c15a47fd3b2d7f13"
+ },
+ {
+  "group": "4-dream",
+  "who": "kids",
+  "text": "Put a flag on the top!",
+  "key": "kids-4e9aa4c051fe34ff"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Perfect. The biggest castle on the beach!",
+  "key": "you-888c3fbd27e52aeb"
+ },
+ {
+  "group": "4-dream",
+  "who": "kai",
+  "text": "Last one in the water is a rotten egg!",
+  "key": "kai-47926e5a2f17e95d"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Here I come!",
+  "key": "you-6c05e8a24347cad1"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "The water is perfect…",
+  "key": "you-97dcb7057a59a27a"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Huh? The water's getting cold…",
+  "key": "you-a77fce883cac85dc"
+ },
+ {
+  "group": "4-dream",
+  "who": "mia",
+  "text": "What's that… fin?",
+  "key": "mia-d6e0d717e780fdd8"
+ },
+ {
+  "group": "4-dream",
+  "who": "kai",
+  "text": "Shark!!!",
+  "key": "kai-fe2e77be4ede5eec"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Everyone, get out of the water!",
+  "key": "you-59a3ddd7bb8eb74e"
+ },
+ {
+  "group": "4-dream",
+  "who": "kids",
+  "text": "Waaah! Run! Run!",
+  "key": "kids-eeafddb5af60f5e2"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Kids, swim to shore! Go go go!",
+  "key": "you-d0b6b7d7e056a5bc"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Kai…? Mia…? …Anyone?",
+  "key": "you-0fe03f93ec5f0f45"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "*gasp*!",
+  "key": "you-c830dce4b75a5da8"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Trees… the forest. I'm still in the forest.",
+  "key": "you-7d0f235f09dce609"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "It was just a dream. Just a dream…",
+  "key": "you-394d91d0027e7422"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Music? Where am I…?",
+  "key": "you-e8a6f8973a027504"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "A fair! Right on top of the hill!",
+  "key": "you-311735769a3837fd"
+ },
+ {
+  "group": "4-dream",
+  "who": "kai",
+  "text": "There you are! We saved you a seat!",
+  "key": "kai-eee3d8a18b4156d2"
+ },
+ {
+  "group": "4-dream",
+  "who": "mia",
+  "text": "The Ferris wheel goes so high!",
+  "key": "mia-8b8db5469d25855e"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Whoa… you can see the whole city from up here!",
+  "key": "you-385b1cd8caa4d5c5"
+ },
+ {
+  "group": "4-dream",
+  "who": "kai",
+  "text": "And the sea! Look, the boats are tiny!",
+  "key": "kai-3e46209ac0c81775"
+ },
+ {
+  "group": "4-dream",
+  "who": "mia",
+  "text": "…why did the music stop?",
+  "key": "mia-45fc85e2f51f03c3"
+ },
+ {
+  "group": "4-dream",
+  "who": "kai",
+  "text": "Shh. Listen. Can you hear that clicking?",
+  "key": "kai-42e772bf59f972c1"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Something's down there. Don't make a sound…",
+  "key": "you-3ee6dde4789fd20d"
+ },
+ {
+  "group": "4-dream",
+  "who": "kai",
+  "text": "They hear everything. Run!",
+  "key": "kai-6a332a356702ac6e"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Kai? Mia…? Where did everyone go?",
+  "key": "you-e409f0beaf81e0fd"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "The shelter… it was only a dream.",
+  "key": "you-6b156228d6945422"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Still… I'll keep my steps quiet out there.",
+  "key": "you-9121e6d68a3ac93b"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "…hm? Is that… a campfire?",
+  "key": "you-574c3f4209b97324"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Smells like toasted marshmallows…",
+  "key": "you-1a92324b1728daa8"
+ },
+ {
+  "group": "4-dream",
+  "who": "leo",
+  "text": "Hey, sleepyhead! Your marshmallow's on fire!",
+  "key": "leo-0cefc73cfb70a0c7"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Ha! I like them crispy.",
+  "key": "you-9023a1ea219a2d25"
+ },
+ {
+  "group": "4-dream",
+  "who": "leo",
+  "text": "See the Moon? Its gravity pulls on the lake and the sea, just a little.",
+  "key": "leo-a35d3a56c3b812ff"
+ },
+ {
+  "group": "4-dream",
+  "who": "mia",
+  "text": "That's the tide! It comes in and goes out about twice a day.",
+  "key": "mia-3c6f6e8f315c2c42"
+ },
+ {
+  "group": "4-dream",
+  "who": "kai",
+  "text": "So the Moon moves the whole ocean? Cool…",
+  "key": "kai-44ba04ca16fa227e"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Wait… why does the Moon have numbers on it?",
+  "key": "you-f8fbf91fd1284fdd"
+ },
+ {
+  "group": "4-dream",
+  "who": "dream",
+  "text": "Project chronos…",
+  "key": "dream-bb2ed83146a92795"
+ },
+ {
+  "group": "4-dream",
+  "who": "kai",
+  "text": "The lake… it's flowing the wrong way!",
+  "key": "kai-2452e84554582e91"
+ },
+ {
+  "group": "4-dream",
+  "who": "mia",
+  "text": "The fire's going backwards too!",
+  "key": "mia-3aeee18e71229fc8"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Guys? Don't let go!",
+  "key": "you-de8f265f7fb12b37"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Just the island… and the waves. A dream.",
+  "key": "you-85b89fec7e126c97"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "A clock on the Moon… Chronos. Time.",
+  "key": "you-21a28ce796cc63aa"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "…huh? Is this… my school?",
+  "key": "you-5f0b5dd1cc9af223"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "It's the science fair! My volcano's on the table!",
+  "key": "you-7d9e7046d4e8d678"
+ },
+ {
+  "group": "4-dream",
+  "who": "kai",
+  "text": "You're up next! Everyone's watching!",
+  "key": "kai-c738c22541778ba7"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Baking soda is a base. Vinegar is an acid.",
+  "key": "you-fbf88ae75cc3f20b"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "When you mix them, they react and make a gas…",
+  "key": "you-a865ebff9377500c"
+ },
+ {
+  "group": "4-dream",
+  "who": "mia",
+  "text": "Carbon dioxide! That's what makes all the fizz!",
+  "key": "mia-99f1fdd66547eebf"
+ },
+ {
+  "group": "4-dream",
+  "who": "leo",
+  "text": "First prize! Ha, look at it go!",
+  "key": "leo-11af3c5f2246c6a9"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Wait… the clock's ticking backwards.",
+  "key": "you-0144f5d7b23e536c"
+ },
+ {
+  "group": "4-dream",
+  "who": "dream",
+  "text": "Project chronos. Time is running out.",
+  "key": "dream-6b55b2c580f6ff23"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "The foam's going back into the volcano!",
+  "key": "you-652a0629b516cdf6"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Kai? Mia? Why aren't you moving?",
+  "key": "you-2e4c679b3e57189b"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Somebody say something…!",
+  "key": "you-fe644ae2fce9136f"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "The observatory bunk… just a dream.",
+  "key": "you-854747a7773e448a"
+ },
+ {
+  "group": "4-dream",
+  "who": "you",
+  "text": "Time running backwards… the clock tower. I have to go.",
+  "key": "you-459e0c84a1ef1a49"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The barricade dissolved! . The fire exit is open. Run!. Checkpoint saved",
+  "key": "narrator-78363e1460bc7f1c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Clank! Fists won’t break metal and vines this thick. Think chemistry.",
+  "key": "narrator-c6a1be0554103528"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The rusted lock gives way. The door creaks open…",
+  "key": "narrator-a7c84936af8899ba"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Staff storage. Most crates are locked. Punch the wooden ones. Check the shelves.",
+  "key": "narrator-275dc129fa3923a6"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The hazardous crate is empty now.",
+  "key": "narrator-2aa926bcd33a0ae6"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Locked. This crate is sealed tight.",
+  "key": "narrator-32aa12dfc2178bb1"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The mixing bench. Come back with chemicals.",
+  "key": "narrator-d34c4d9fcfe21013"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You pour the solvent onto the barricade…",
+  "key": "narrator-6b6dae17df2a24cc"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Nothing to pour yet. Make the solvent first.",
+  "key": "narrator-382dff8483258051"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The canister is empty! Hatchlings drop venom. Use your fists.",
+  "key": "narrator-489ff75cb882b9ab"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Canister empty! Kill hatchlings to collect venom.",
+  "key": "narrator-71c89b60b062199a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The snake is dead! . The exit door burst open. Daylight! Go outside.",
+  "key": "narrator-e004b54160fbaa69"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "It is spawning hatchlings! . Punch or shoot the small snakes.",
+  "key": "narrator-be44296b1d3085b1"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Blocked! Find the chemicals and make a solvent.",
+  "key": "narrator-6acc6ebb21893284"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A giant mutated snake!",
+  "key": "narrator-2ea53d2bb7c8c196"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "All items added.",
+  "key": "narrator-bd6ba921bc11e059"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Venom Blaster added.",
+  "key": "narrator-6e1dcecc3e159ab9"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Hp + ammo restored.",
+  "key": "narrator-feae1d0d6c7aa79c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "No boss in this room.",
+  "key": "narrator-98c70f6ec0e723bc"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Boss resets on entering the boss room.",
+  "key": "narrator-7746c2a5ce54a80c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "No checkpoint saved yet.",
+  "key": "narrator-808361345b0a1b2e"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Progress restored . Your bag and discoveries are back. Keep going!",
+  "key": "narrator-a2c245ce96bd3c5c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Checkpoint . The barricade is already dissolved. Head for the fire exit.",
+  "key": "narrator-1eb6369569ffaa59"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Chapter 2: on foot . No cars run anymore. The radio station is far to the left.",
+  "key": "narrator-11586588dc2fada1"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The highway . Keep heading left.",
+  "key": "narrator-3f55971099f53c20"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "…what was that? . Something huge is moving behind you.",
+  "key": "narrator-4b60ea311991bcbf"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Run! . Jump on the cars. The red mark shows where its web lands.",
+  "key": "narrator-01df5d5bd1d7e736"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Stuck in the web! . Jump over webs, don't land in them.",
+  "key": "narrator-c8fa71c2d9762b20"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The blueprint is yours. Lay it out on the broken table.",
+  "key": "narrator-f7e925485f86fbbc"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "New goal . The map is lost. Search the wrecked cars for anything useful.",
+  "key": "narrator-99c8b9e4f087b65d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Direct hit! The venom eats into the steel…",
+  "key": "narrator-735d80f8bb63658f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A last drop of venom gathers in the canister. Make it count!",
+  "key": "narrator-2ab59afa41b8da9d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The barricade melts into a hissing puddle. The way out is open!",
+  "key": "narrator-53c8f5708a570cde"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "…what was that? . Something is scraping through the rubble behind you.",
+  "key": "narrator-5311e4bd45ec1680"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "It squeezed through! . Run! Jump the rubble and get out!",
+  "key": "narrator-6878c4f27056df77"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The tunnel . The spider can't fit inside. Look around: people were here before you.",
+  "key": "narrator-d8708f4dd622b757"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Nothing else useful inside the car.",
+  "key": "narrator-6c02457105a08516"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Locked. Through the grimy window you can see something in the cup holder. You need the car key.",
+  "key": "narrator-c3ab4badf10d8be2"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The key turns with a grinding squeal. Clunk! The door swings open.",
+  "key": "narrator-1a743c86b88a9195"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Just empty spray cans now. The crew took everything else.",
+  "key": "narrator-986f1216e2f3e7a4"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Nothing left in the trunk but junk.",
+  "key": "narrator-9713a2974d254e6c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A broken folding table. One leg has snapped off. There's nothing on it… yet.",
+  "key": "narrator-74934f7070a21c68"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Venom blaster recovered. Only one shot of venom left in the canister. Make it count.",
+  "key": "narrator-d78191ff2ad1ef20"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Continue: there is a gap at the top of the rubble. Climb over it (far left).",
+  "key": "narrator-f7af1a24ad00022f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The rust remover is still working…",
+  "key": "narrator-a275d0f850037310"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You pour the Makeshift Rust Remover around the rusted rim…",
+  "key": "narrator-05de7ceb4f92a6f9"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A heavy iron manhole cover, rusted solid to its frame. You can't lift it. You need something that eats rust.",
+  "key": "narrator-1160b9ecffeb16e1"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Clunk! The rust lets go and the cover slides aside. The way down is open.",
+  "key": "narrator-6c68e14083c2cc2c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "No way back. The spider is still waiting outside.",
+  "key": "narrator-341fdf3dc32ef50b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Toxic sewage! . It burns: ½ heart every second. Get back on the concrete!",
+  "key": "narrator-22f5f08e9b907b0c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "New goal . Head back to the ladder and climb up for your Venom Blaster.",
+  "key": "narrator-86cb082d780d3041"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Snap! . That one was rotten. Look out below.",
+  "key": "narrator-74dac8c5f295ad4d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Snap! . That branch was rotten. Look out below.",
+  "key": "narrator-780225058057f867"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Vines . Hold up / jump next to a vine to climb. Down slides, left / right lets go. Rotten ones snap!",
+  "key": "narrator-f3ea017bcc1488a8"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Run! . The road is burning. Keep heading left and jump everything.",
+  "key": "narrator-6464854044319328"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The cracked road . West, the broadcast said. Jump the potholes, and watch the ground for worms.",
+  "key": "narrator-a59e09da0a32e536"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Halfway there? . Checkpoint saved",
+  "key": "narrator-a0cdb3c265e74bd8"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Run! . Jump potholes and fallen vines. Wolves lunge low, crows dive at the red mark.",
+  "key": "narrator-12748173ce801f58"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Too high. This vine hangs high up in the tree. Jump onto the low branch, or climb a hanging vine (hold up), to reach it.",
+  "key": "narrator-98c570ec9344af70"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Soggy leaves. This pile sits in the damp by the pool and is soaked right through. Wet leaves are useless for bedding: water carries heat away about 25 times faster than air . Find a dry pile.",
+  "key": "narrator-de41c6129281b58f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Sleeping space ready! . Log frame, springy pine boughs, dry leaves and a moss pillow. Press use at it to sleep.",
+  "key": "narrator-c1ce2af84374daf5"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Now place it. Walk to any dry spot (not the murky water) and press use.",
+  "key": "narrator-fba5b7ba0e37b266"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "New goal . Find materials in the forest and build a comfortable sleeping space at the stone workbench.",
+  "key": "narrator-7a186f9a1f1ee957"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Dehydration: 45% . Watch the meter (top right). It rises faster in direct sun and slower in shade. At 100% you collapse. Keep heading west (left).",
+  "key": "narrator-0408fffe14338a8d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Part 3 progress reset.",
+  "key": "narrator-489e467e3ff3e09e"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Dev: wiring finished.",
+  "key": "narrator-0805007fc445d3cc"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Open the wiring puzzle first.",
+  "key": "narrator-cb81429b47d65af5"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Wiring isn't open.",
+  "key": "narrator-5c6bb6a59f761cc3"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Wiring marked finished.",
+  "key": "narrator-e420ab76b511c850"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Dev: radio cutscene done.",
+  "key": "narrator-172c75b21601c0fa"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Fire pushed back.",
+  "key": "narrator-a001ab8aa0cce19c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "No chase running.",
+  "key": "narrator-ea245d244b6c5f37"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Fire is right behind you!",
+  "key": "narrator-f8c302a04c821548"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Dev: signal-lost scene done.",
+  "key": "narrator-7ec72f58f071701d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "6 materials added.",
+  "key": "narrator-f60e92c03453d975"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Sleeping space added. Press use on dry ground.",
+  "key": "narrator-6bc8cf4c58bc8988"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Only in the forest.",
+  "key": "narrator-64e7be5baf54882e"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Bed placed. Press use at it to sleep.",
+  "key": "narrator-269fd674cdc8d015"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Dev: dream finished.",
+  "key": "narrator-12474590a4474d7a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "One minute left! . The dam is groaning.",
+  "key": "narrator-c9011faa9d25d870"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "One minute until the dam breaks!",
+  "key": "narrator-f4d19cae48392ca2"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "One minute left! . The ship is loading its last cargo.",
+  "key": "narrator-f9e21db3f727606e"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Dev god mode: the dam would have broken. +1 minute.",
+  "key": "narrator-b16675f9d278df94"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The river road . An old road beside the river, heading west. The trees give a little shade.",
+  "key": "narrator-66e554a49eb5d6a9"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The broken bridge . Climb down the fallen slabs and search the containers.",
+  "key": "narrator-eaa7b08e18a502bb"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You pull the stake back out.",
+  "key": "narrator-c27ebb7016cebfde"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Pot filled with river water. Fast water looks cleaner than the forest pools, but it can still carry germs from animals upstream, plus mud and silt. Never drink it straight. Boil it first.",
+  "key": "narrator-604b7659aafc06a0"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Gravel. Small stones from the shallows. In a filter, gravel goes on top to catch leaves, grit and big bits.",
+  "key": "narrator-1e681cbe038f1745"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Fine sand. The tiny gaps between sand grains trap mud and silt that's far too small to see one by one.",
+  "key": "narrator-92cec090cf373542"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A lump of flint. Hard, glassy stone. Strike it with steel and it shaves off tiny specks of hot metal: sparks .",
+  "key": "narrator-2664f771552edd40"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Dry sticks. Dead, dry wood that snaps cleanly. Freshly cut wood is full of sap and water, so it smokes and won't burn well. Dry fuel burns hot.",
+  "key": "narrator-1318008c014aef58"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Birch bark. Papery and full of natural oils, so it lights even when damp. It also rolls into a cone: a perfect filter funnel.",
+  "key": "narrator-10da3c9afc31189d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Dry grass. Thin, dry and fluffy, so air reaches every strand: perfect tinder . A tight wad of it also makes a filter plug.",
+  "key": "narrator-7160b71d1d144852"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "No rope… . The log just rests on the stake. It might hold. It might not.",
+  "key": "narrator-cda2c653916e1445"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Charcoal. Wood that's been burned without enough air. It's riddled with billions of tiny holes, so one spoonful has a huge surface. Smelly and coloured chemicals stick to that surface (it's called adsorption ).",
+  "key": "narrator-ee71a6cf4d144023"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Firewood laid. Now tinder: something that catches a spark. Dry grass and birch bark.",
+  "key": "narrator-35ba6b1f730be6b8"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Tinder ready. Now a spark: strike flint with the back of your axe.",
+  "key": "narrator-aa2cd5686be12973"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Boiling… . Bubbles mean the water is at 100 degrees Celsius (at sea level). Holding a rolling boil kills bacteria, viruses and parasites. Use the time: gather what you'll need next.",
+  "key": "narrator-fdb39912e9dab08e"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Pot on the fire. Keep it at a rolling boil for 30 seconds.",
+  "key": "narrator-898fac770fcf20b3"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Fire! . Fire needs three things: fuel (the sticks), heat (the spark) and oxygen (your breath). That's the fire triangle . Now fill the pot at the river and hang it over the flames.",
+  "key": "narrator-070a9316a2758430"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "New goal . Keep heading west (left). Look for crashed cargo containers… and water you can make safe.",
+  "key": "narrator-89a5e2450b0bfcde"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Bridge built! . The dam is holding… for now. Cross, and follow the road west.",
+  "key": "narrator-cc8bba27f797cdce"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "New goal . Follow the old road west (left) to the bridge port. The labels all said ridge tower depot.",
+  "key": "narrator-5e4096437da1ef72"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "“I'm too thirsty, maybe later.”",
+  "key": "narrator-d9d4a189025a7c46"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Nothing else in this one.",
+  "key": "narrator-1e64acbf4985c3fe"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "New goal . Search the containers. Find the torn-open one first: there may be a key inside to the next one.",
+  "key": "narrator-a080b073b838bfdb"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "8 minutes until the dam breaks! . Go back east (right) to the river. Make a fire, boil, filter, boil again… then drink.",
+  "key": "narrator-ab5b991e8b2bbafd"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Filter built. Press use at the campfire to pour the boiled water through it.",
+  "key": "narrator-119c405f12b8e4a7"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Filtered water. Clear and odourless. But the filter came from the forest floor and isn't sterile, so boil it once more to be safe.",
+  "key": "narrator-bf74156cf0c66337"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Part 4 progress reset.",
+  "key": "narrator-6beb95b35c1434ec"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Bridge already complete.",
+  "key": "narrator-9b713b0ee838a8a2"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "20 seconds on the dam timer.",
+  "key": "narrator-e498503e290d2c9b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Dam timer reset.",
+  "key": "narrator-4042d922857ae3f8"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "No containers yet.",
+  "key": "narrator-fb4e5d4f77f4b9f4"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Pot + bottle added.",
+  "key": "narrator-f9807c4a2cb94789"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Boil almost done.",
+  "key": "narrator-f4971102a32b8f30"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Filter materials added.",
+  "key": "narrator-816ac67044532504"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Start the fire chase first (road + chase: start fire chase).",
+  "key": "narrator-79d5d67bf09f593b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Chase dangers reset.",
+  "key": "narrator-34fa7ab5f0e05e6b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "No unburnt car ahead.",
+  "key": "narrator-1d75d184aed8870f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Car fuse lit.",
+  "key": "narrator-919658ccddc3370f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Rats incoming from behind!",
+  "key": "narrator-3ace509715924626"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Sharp axe added.",
+  "key": "narrator-879bf5404c3df14c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "3 vine strands added.",
+  "key": "narrator-2107a8f24bcde524"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "All 10 raw materials added.",
+  "key": "narrator-b3f6404428b68125"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Frame, bedding and pillow added.",
+  "key": "narrator-cbccad928b5e1ae8"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Go to the collapsed bridge first.",
+  "key": "narrator-27b17f0ebcfa8f62"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "All containers unlocked (crushed ones stay shut).",
+  "key": "narrator-a4fbb25f822b3329"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Go to the river first.",
+  "key": "narrator-f30313f6e97053bd"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Dam break preview (no damage).",
+  "key": "narrator-72f8091cbb7fe252"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Flood preview (no damage).",
+  "key": "narrator-564c114399fd617c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You already pulled the loose metal off this one.",
+  "key": "narrator-d10790da8187f199"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Loose metal! . Rust has eaten the weld. Tap use fast to yank it out before your grip slips.",
+  "key": "narrator-f49936b6e0a1f8de"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Dev god mode: the ship would have left. +30 s.",
+  "key": "narrator-b8d514d62a15c896"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The ship leaves in 2:00! . 1. Try the gate. 2. Pull 3 loose metal pieces off the containers, find a screw and a nail . 3. Build a crowbar at the rusty motor. 4. Pry the gate open.",
+  "key": "narrator-59d0479e9539443a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Teleport to the port first (CH2 bridge port).",
+  "key": "narrator-5fcb6d1448e9ee89"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "3 metal + screw + nail added.",
+  "key": "narrator-fa0d077ae2cd1a4e"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Ship leaves in 10 s.",
+  "key": "narrator-e5873cd78c64c598"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Port progress reset.",
+  "key": "narrator-a3579f49b05d7d43"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "First, the door. Try the control room door so you know what you're looking for.",
+  "key": "narrator-a3774032c75007f3"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Already opened. Nothing else useful.",
+  "key": "narrator-90c69b7160274e8a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You stop prying. Your crowbar is still in one piece.",
+  "key": "narrator-6af8fc7432b64640"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Got the control room key! . Go to the door at the far right of the deck.",
+  "key": "narrator-1c1de243aa3c31bc"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "New goal . Get into the control room at the far right of the deck.",
+  "key": "narrator-6233abe83ccb1bd8"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Engine jammed! . Seaweed and fishing nets are wrapped round the propeller. Press use to go down the trap door to the motor room.",
+  "key": "narrator-7e4a4740aa03301d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Engine jammed again! . More nets in the propeller. Press use and go below.",
+  "key": "narrator-f149dce338ccd509"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Waypoint reached. A new blue circle appears on the radar. Keep following it.",
+  "key": "narrator-6bd0b1c5b2d9b095"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Steer the ship . Hold (or A / D) to turn the wheel. Follow the blue circle, avoid the red ones.",
+  "key": "narrator-8c93f5613f1c4685"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Power failure! . Press use to go down the trap door and fix the generator.",
+  "key": "narrator-27e667012ce6286f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Engine off. Safety first: never reach into a spinning shaft. Switch the engine off and wait for it to stop.",
+  "key": "narrator-82755d5c09d64cd4"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Engine running again! . Seaweed and lost fishing nets wrap round a spinning propeller shaft and jam it. Clearing them and stopping the engine first keeps your hands safe. Climb back up and keep steering.",
+  "key": "narrator-3d25fe2acf7663e6"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Access panel open. There it is: seaweed and torn fishing nets, wound round the propeller shaft. Pull out the tangles and drop them in the bucket.",
+  "key": "narrator-09bb24726bbbf96f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Stop the engine first! . A spinning shaft would grab your hand.",
+  "key": "narrator-51d7765cd710c229"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Go to the deck first.",
+  "key": "narrator-7f667633ae0bf8bf"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Only at the helm, before the last waypoint.",
+  "key": "narrator-307b04afe8069d0f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Go to the helm first.",
+  "key": "narrator-fee20824039e3028"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Go to the motor room first.",
+  "key": "narrator-de97edac2462168f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Engine marked clean.",
+  "key": "narrator-ea87300776c12775"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Chapter 3 progress reset.",
+  "key": "narrator-6b729d6e5327aced"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A weathered island map. Ridge tower island. A star marks the lookout rock . The radio mast stands on the high ground at the far east end, with its power cable running along the trail. A tall mast on a hill sends radio waves much farther.",
+  "key": "narrator-368bf058430ede8a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A broken sign: \"power cable to radio station \". Beneath it, someone scratched: keep to the poles, the trail floods at high tide.",
+  "key": "narrator-acec77fd7b491830"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "No power. The transmitter is ready, but the antenna cable reads 0 volts. Fix the generator in the basement first.",
+  "key": "narrator-ed123880ed8e1dcd"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The transmitter is powered and ready.",
+  "key": "narrator-ca0dda588d832c2a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Find the radio tower . The island is wrapped in fog. Explore to the right and look for a way to see further.",
+  "key": "narrator-8fd854acb063815a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The radio tower . Follow the cable poles right to the base of the tower and go in.",
+  "key": "narrator-cc53718f88658a07"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The transmitter . Walk to the main console in the middle of the room and use it.",
+  "key": "narrator-996d77c2c1e0d7dd"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "No power to the antennas . Take the hatch on the left and check the generator below.",
+  "key": "narrator-29db82f1d5bdb1f7"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Generator fixed . Climb the ladder at the far left and use the transmitter.",
+  "key": "narrator-e83d8e8314751fb3"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The generator is running cool and steady. Go back up and broadcast.",
+  "key": "narrator-636388d18367d7c5"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Island progress reset.",
+  "key": "narrator-e820081f377920df"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Filter materials given.",
+  "key": "narrator-42eeaa1d81063830"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Generator marked fixed.",
+  "key": "narrator-026edd5d54043460"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "No satellites. Every channel is silent. The network is gone.",
+  "key": "narrator-bd3c249c27c7167d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A metal trapdoor! . Hidden under the rug, cut right into the floor. The bolt has rusted through.",
+  "key": "narrator-0ac78bc63005518a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "It opens. A ladder leads down into the dark. There's a faint hum of machines below.",
+  "key": "narrator-f7720106300a9917"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A log, in shaky handwriting: . \"The last ship has left. The sleepers upstairs are still in their pods and I can't wake them all. I've recorded everything I know onto the archive. Whoever finds this: you deserve the truth.\"",
+  "key": "narrator-cc92335b35f4869d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Under the rug . Walk to the rug in the middle of the room and check it.",
+  "key": "narrator-85677aeef2aa2032"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The archive . Walk to the big screen and press use to watch it.",
+  "key": "narrator-c3224a847029a772"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Satellites and lab reset.",
+  "key": "narrator-252ed53fa1840640"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The corner . Walk right to the lamp and check the corner.",
+  "key": "narrator-cbd035f65f1b42c1"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Scientist and lesson reset.",
+  "key": "narrator-af97f794fa2a2343"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Back to the ship . Climb up the ladder, leave the tower and walk back to the pier.",
+  "key": "narrator-e1fc483ac87cb8fa"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Into the city . Walk left. Keep away from the Evolved.",
+  "key": "narrator-fdad2c716caa3bb2"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "They're getting away. Keep up, but don't get close.",
+  "key": "narrator-f8206691bba89949"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Crunch! Broken glass.",
+  "key": "narrator-1069ea71171c3d9b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Bang! A shot is the loudest thing in the street. Don't.",
+  "key": "narrator-5ca32d7c2500015c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Follow the evolved . Walk left down the street after them. Stay out of their sight.",
+  "key": "narrator-8e3c68e4102028ae"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Stealth . Stand beside a wreck and press use to hide. Move when it's safe. Don't get seen.",
+  "key": "narrator-fcfd5f9e9528ee7f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The flesh wall. Your new weapon can blast it. Aim at it and shoot (F / K / the shoot button).",
+  "key": "narrator-240385568fcd8603"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A green sign, still glowing: emergency route . Below it, a steel hatch with four bolts, strangled by sinew. In small print: in case of breach, lift the plate and descend. Do not seal.",
+  "key": "narrator-07c5788dd4ba831b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The plate won't budge. You need something to lever it with.",
+  "key": "narrator-1cb9c7bc59319fc7"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You let go of the crowbar. The sinew tightens again.",
+  "key": "narrator-4bda4a036a4239d5"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The flesh wall . Walk to the pulsing wall on the left and see if you can get through.",
+  "key": "narrator-e76faba0269c6241"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Another way . Look for an emergency route sign on the back wall, to the right.",
+  "key": "narrator-846c34cd6f7c253b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Zap! An armed pad. It is marked now. Tap ahead with the crowbar (J) to find them, then jump over.",
+  "key": "narrator-be0aa33b4a1c8c4a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Touch pads. Some pads in the floor are armed and zap whatever steps on them. Tap ahead with the crowbar ( J ) to feel for them. A tapped pad glows: red = armed .",
+  "key": "narrator-43df8d2d170573ee"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Bzzt. Wrong order. Start again: blue (lowest), then green , then yellow (highest). The dots over each pad show the order.",
+  "key": "narrator-669e7867728e807f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Clunk. Something heavy slides aside at the end of the hall, and a thin line of light spills in.",
+  "key": "narrator-adbf9bacc22c40bf"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You fell. There was a gap. Scream first: the echo comes back late over a drop. Back to the last landing.",
+  "key": "narrator-ead98417b5a91b23"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The ladder ends at a sealed hatch. It won't move: something holds it shut from above.",
+  "key": "narrator-49a31156861738ce"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A vhs tape! Inside an emergency locker, wrapped in a plastic bag, with a faded label. Somewhere in the next chamber there might be a TV and a player.",
+  "key": "narrator-d3372b536d181a68"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A heavy sliding door. No handle, no lock: just three touch pads on the floor in front of it.",
+  "key": "narrator-6cd772faa10ca537"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Scream to see . Press F or K (or the red button) to scream. The echo draws the walls, stairs and gaps for a moment.",
+  "key": "narrator-0ea4a8053000828a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Back into the pitch black? No. Everything you need is in here.",
+  "key": "narrator-68c0aa8c6903423a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Already searched. Nothing else useful.",
+  "key": "narrator-fac4edbd62bcfda7"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The tube is thick, tough glass. You'd need something to smash it with.",
+  "key": "narrator-1c1d122d92362ace"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The containment chamber . Use the clean workbench on the left to take the blaster apart. Then search the lab for parts.",
+  "key": "narrator-c09b1904a07883d1"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A TV on a cart, with a tape player. The slot is empty. There might be a tape somewhere around here…",
+  "key": "narrator-562a7680c45a1d7b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Empty. The venom regenerates slowly. Or refill at the ammo rack on the range.",
+  "key": "narrator-567a1541a31220c0"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A rack of spare venom cells. Your blaster is in pieces right now.",
+  "key": "narrator-26b6e9c6176af6d1"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Maintenance lift. It's locked until you have something to fight with. Build the new weapon first.",
+  "key": "narrator-af6cb650f9d6e609"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The wall tears open. Venom eats flesh. Go through the opening on the left.",
+  "key": "narrator-19007e718b5e7aeb"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "It's tough. You need something sharp or strong to cut a piece off.",
+  "key": "narrator-8e18ae8e6cf4915b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A piece of the evolution's brain. It's warm, and it's still twitching. Careful with it.",
+  "key": "narrator-45c27994c7c2e85b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The message: time calibrator guarded by acidhorn, must protect.",
+  "key": "narrator-0f412e7fec2c1c42"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A brain-wave machine (EEG)! It still has power. And it's meant to listen to a brain. You need a brain sample first.",
+  "key": "narrator-d8169e6ed0736692"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The door ahead is sealed. Something huge breathes behind it. Find out what the Evolution knows first.",
+  "key": "narrator-f5a37379cc4476e2"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The growth chamber . The Evolution's brain, growing in the dark. There's a machine against the wall…",
+  "key": "narrator-6d9906933f6c763d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Safe landing. The parachute caught the air and slowed you down.",
+  "key": "narrator-2b2c78cf6bc6dd6b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Parachute made! Tarp for the canopy, cord for the lines. Drag: a wide canopy pushes a lot of air, which pushes back and slows your fall. The cords spread your weight evenly. A collapsing platform can't hurt you now.",
+  "key": "narrator-714e2d193dad0d81"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A tarp. Big, light and strong: the canopy for a parachute. Now find some cord.",
+  "key": "narrator-b07ceacda3f6fe5a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Acidhorn . Jump onto a platform when he charges. Shoot him (F / K). Find a tarp and cord for a parachute.",
+  "key": "narrator-02a42039d397f8bf"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Punches barely dent his hide. Hit him while he is dazed for real damage, or shoot him (F / K).",
+  "key": "narrator-8feceeb666c7d70c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Baking soda! Sacks fell from the shelves. Baking soda is a base , the chemical opposite of an acid. Walk over a sack, then press E to throw it into his open mouth, or onto acid puddles.",
+  "key": "narrator-57d391b89f2a18cc"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Puff. Wait until his mouth is open (when he spits or roars).",
+  "key": "narrator-c969594cefda15e2"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Fizz! Acid + base makes water, a salt and carbon dioxide gas (the bubbles). The puddle is safe now. This is called neutralisation .",
+  "key": "narrator-75327e0d56c4eeb5"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Weak spots! The three acid canisters on his back are cracking. Jump onto a platform and shoot them .",
+  "key": "narrator-afcb8100d8b0041e"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Goggles and gloves on. Now you can handle samples safely.",
+  "key": "narrator-3978437a26b20630"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Safety station. You already have goggles and gloves. Wear them from your bag .",
+  "key": "narrator-0728377e26bb038e"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The watcher lost sight of you.",
+  "key": "narrator-f927be8e399d7b36"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Venom cell. +2 shots.",
+  "key": "narrator-e054de5915632a8d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Back to the checkpoint. Everything you carry is still with you.",
+  "key": "narrator-eaeb992d7b0d7152"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Nothing left in this chapter.",
+  "key": "narrator-c947d838a4af2b54"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "All Chronos items added.",
+  "key": "narrator-109d8b39228649ad"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The old power plant. Dr. Morrow's notebook names it first. Head east, and read the road sign.",
+  "key": "narrator-1b275a68542a6bc5"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The side street. Quieter, but not empty. Red beams sweep from the fire escapes: hide behind cover while they pass.",
+  "key": "narrator-75693e8c26fc49ee"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Spotted! The watcher screams. Two of them are coming: fight, or hide until they give up.",
+  "key": "narrator-3bfba7965b11ae41"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Chained and welded shut. The service entrance is the small door to the right.",
+  "key": "narrator-0d16dd0e7a5719cf"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Wait. Before you go in, look around: the fence, the lights and the sign. They tell you what's waiting inside.",
+  "key": "narrator-7e609ddceead143e"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Clunk. The service door swings open.",
+  "key": "narrator-95c4c71840a415f3"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Locked. Yellow stencil on the door: manual release , with an arrow pointing at the box on the post.",
+  "key": "narrator-fc42ce5a3dab8b81"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The old power plant. Look around before you go in.",
+  "key": "narrator-a3d0cb3954918805"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Safe spot. You catch your breath. Health restored, checkpoint saved.",
+  "key": "narrator-d51f4b3791572b06"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A roller shutter, wired to open from inside the security office.",
+  "key": "narrator-cc9607f127aadde3"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Inside. A guard booth on the left: a safe place to catch your breath.",
+  "key": "narrator-0b4689935b408f7f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Shut. A plate says it only opens once Generator 2 is isolated.",
+  "key": "narrator-884231149d74e6d1"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You'll need a way to the harbor first. The terminal can print a route.",
+  "key": "narrator-8f8f71a8173d698c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Slot F3 is empty. That's the fuse the log says was pulled.",
+  "key": "narrator-bd1ebaeb8f8adba8"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "F3 fitted. The lift's call button lights up.",
+  "key": "narrator-0a2683ebca5f3588"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "No power. The fuse box beside it has an empty slot.",
+  "key": "narrator-2299f6de1a913797"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The housing slides back. The cradle has a square socket for a manual release crank.",
+  "key": "narrator-fd12ec108b5c2155"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A square socket marked manual release . The tool rack by the panel had a crank on it.",
+  "key": "narrator-63f4769fbd3d8590"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Release crank. It fits the cradle's square socket.",
+  "key": "narrator-2d73922573a13daa"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The generator chamber. The Power Core is behind the glass.",
+  "key": "narrator-0610008606e991c6"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The channel is flooded. Cables run through that water and they're live. Drain it first: there's a diagram on the wall.",
+  "key": "narrator-9e51387ba2cfc69a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Water roars out of the drain… and straight back in through the inlet. The level isn't dropping.",
+  "key": "narrator-88e17ec0a19eba7c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The level is falling.",
+  "key": "narrator-b76134aec5336096"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Inlet closed. Nothing comes in now; the water still has nowhere to go.",
+  "key": "narrator-b6b7cf3b8e7f96bc"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "All three interlocks fitted. The panel offers a manual shutdown.",
+  "key": "narrator-6c3ff43a5d3a5269"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Turning the crank…",
+  "key": "narrator-bf0a6c913d9cda93"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The channel is drained. The cables still spit sparks. Watch for the blue glow, then cross between the arcs.",
+  "key": "narrator-d1617a29ff3313ea"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The panel shorted out. The cradle locks again. Reset it and keep them off the console this time.",
+  "key": "narrator-605cd7240954fd28"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Power core acquired. It's in its case, in your bag. The emergency shutters are open: stairs up to the office.",
+  "key": "narrator-07be3cb1a2045f7c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Chronos campaign reset.",
+  "key": "narrator-abda27f9ed806df3"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The fire-escape ladder is pulled up onto the balcony. A hook on a rope could catch its bottom rung.",
+  "key": "narrator-c8ba7fe0dcf0eb2a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Clang. The hook catches the bottom rung and the ladder slides down.",
+  "key": "narrator-118512acf14b8072"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The old market. Stalls still stand under their awnings. A fire-escape ladder hangs folded on a balcony at the far end.",
+  "key": "narrator-cfb5882a680f51fd"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Too wide to jump, and a long way down. A plank would bridge it.",
+  "key": "narrator-df4a1f4fb174b400"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The plank holds. Steady steps.",
+  "key": "narrator-75ea4cd4ce6529b4"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The radio by the aerial is still muttering. It might be worth a listen first.",
+  "key": "narrator-8af7482cf6dc3f88"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The rooftops. Through the skylights you can see Evolved moving in the rooms below.",
+  "key": "narrator-0a23325fd7dbe8ef"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "It saw you! Two of them are climbing up. Fight, or hide behind a chimney until they give up.",
+  "key": "narrator-084fc23a8e4a2cc7"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Intake clear. Water swirls into the grate now.",
+  "key": "narrator-8a29091289e80f1b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Optional find: A waterproof pouch. Bandages and two venom cells, bone dry.",
+  "key": "narrator-f7f65e75f650bada"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The underpass is flooded. Black water right up to the tiles. There's a hand pump on the landing.",
+  "key": "narrator-9aff3534e031d84d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You catch the edge and haul yourself out. That grate is gone: jump the hole.",
+  "key": "narrator-a670a75c0eb2e9d8"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Optional find recorded.",
+  "key": "narrator-926511d5be158c5d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Locked. A sticker: key in emergency box .",
+  "key": "narrator-e96bfda665ade7b2"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The ferry terminal. Empty benches, a frozen departure board, the sea black behind the glass.",
+  "key": "narrator-b23a63d3c79afb78"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Dead. The fuse holder is empty and the battery tray is bare. The terminal's maintenance room should have both.",
+  "key": "narrator-6fbf3c0d8af15c34"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The lamp swings into life. Out along the pier, little markers flash back at it.",
+  "key": "narrator-fd084896f53a001c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Splash. Out in the water, something turns toward the noise.",
+  "key": "narrator-cd21afc2a7333b98"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The service pier. Half the planks are rotten, and in the dark they all look the same.",
+  "key": "narrator-9264904dfa48f3d2"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Past it. Behind you, the water closes over a long, dark back.",
+  "key": "narrator-c570a19b3bbbc358"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "It sinks. The water goes still.",
+  "key": "narrator-d448c0638b86e94a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Locked. A plate: harbor authority service door.",
+  "key": "narrator-75e54c5f9049422e"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Before you go in: the fence by the lamp post has fresh marks on it. Worth a closer look.",
+  "key": "narrator-6685647516c8db87"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The key turns. The tag was right: every harbor service door.",
+  "key": "narrator-c6d6b9c674ca1d3a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Checkpoint. Health restored.",
+  "key": "narrator-033e2892a49bea09"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The shipyard. A tall fence, a gatehouse, and cranes standing over the dry dock.",
+  "key": "narrator-ec59dfa6839b1cb5"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Next: the shipyard. Chapter 5 arrives in the next update. You can keep exploring.",
+  "key": "narrator-625f57b402a08755"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Line the hook up over one of the yellow slot marks first.",
+  "key": "narrator-b798852db8d60401"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Nothing under the hook there.",
+  "key": "narrator-b40d194da411e78c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You're standing on it!",
+  "key": "narrator-54a51a3825a0c1b6"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Two high is the limit: a third would topple.",
+  "key": "narrator-295a0ebf902a82e4"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Not on top of yourself! Set it down somewhere else.",
+  "key": "narrator-4a20f23f83b08aba"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A card reader glows red. A sign: dry dock 2 · authorised card only .",
+  "key": "narrator-02c80bc0823c1ff8"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Beep. Green. The walkway gate unlocks.",
+  "key": "narrator-05324066a52714e7"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Out. The drain opens into the service yard, beside the foreman's office.",
+  "key": "narrator-330ba733d9ef8b81"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The shipyard. Stacked containers, cranes against the sky, and figures moving between them.",
+  "key": "narrator-03f0dfb33a5d1ed7"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The camera recorder is dark. Its wire runs out toward the dry dock.",
+  "key": "narrator-90ae0479baf96f96"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "It moves. Every container you shift changes the maze.",
+  "key": "narrator-976b1bb50768df96"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The container maze. Steel boxes in rows, and the sound of feet in the aisles.",
+  "key": "narrator-36fdcd7e18e7aa30"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Over the wall.",
+  "key": "narrator-8763828b20fb708c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Bolt cutters. Long handles, short jaws.",
+  "key": "narrator-3f23ad9950cb0dc1"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The winch house. A tunnel runs on toward the dock, and a fallen beam plugs its mouth.",
+  "key": "narrator-f1915f04afe31e6b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The brake is slipping.",
+  "key": "narrator-36682f28bd56b66f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Through. Behind you, the beam grinds back down.",
+  "key": "narrator-26216c82af513996"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The chain is still pinned at the beam's end. Lifting now could rip the bracket loose and whip the chain across the room.",
+  "key": "narrator-e1dc371e469fd8b1"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The drum turns. The beam lifts. The brake won't hold it for long: go!",
+  "key": "narrator-d6ad96e4a121431e"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Bare hands won't shift it. Bolt cutters, or a shot from a safe distance.",
+  "key": "narrator-741f3a18853f64b8"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Too close! You could have been under that chain. It came loose anyway.",
+  "key": "narrator-e48661a10fade94a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The dock rim. A flooded pit, a gantry crane overhead, and a control booth with dark windows.",
+  "key": "narrator-5dc6a8b4f895d5df"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A humming steel column with a yellow switch box. Read the warning plate by the containment door before touching anything.",
+  "key": "narrator-8a0c217c3d00847b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Wrong order! The field surges and throws you back. The stabilizer clicks back on: nothing is lost. Check the diagram on the plate.",
+  "key": "narrator-6ba9d3aa43b8183b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Not that way: they'd follow you straight up the ladder.",
+  "key": "narrator-3e01df6edb3a7dda"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "They're pouring out of there!",
+  "key": "narrator-14c508e2a40e3307"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A steep concrete channel up to the yard, closed by a grate that only opens on the dock alarm.",
+  "key": "narrator-ac2c663a8af24946"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "They'd follow you straight up from the far stairs. Drop the crane's container on the stairs first.",
+  "key": "narrator-781f0e5204764dbd"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Not yet: they're everywhere. Hold out until the alarm stops.",
+  "key": "narrator-7eea59816d11b9a5"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The dry dock. A deep concrete basin, and in the middle the magnet house, humming.",
+  "key": "narrator-0b10be1e33cb82c7"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The container is down. The far stairs are blocked.",
+  "key": "narrator-7689db1ed0faf660"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The alarm cuts out. The last of them scatter into the dark. The drain's grate has dropped open.",
+  "key": "narrator-d74ad7c614ed451d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Hold out. Drop the crane's container on the far stairs (control box by the drain). Scrap shields stop your shots: go round, or wait till they step out.",
+  "key": "narrator-9b8ad7511a2b3785"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The machine room. Knee-deep water, and a cable lying in it, spitting sparks.",
+  "key": "narrator-1b3f24c286647caf"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Next: the field coils. Chapter 6 arrives in the next update. You can keep exploring.",
+  "key": "narrator-4d20095f0116d2a3"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Old power station 1.5 kilometres",
+  "key": "narrator-af8a182354880ee5"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A bent road sign: old power station . Keep going east.",
+  "key": "narrator-183baf4b4ff5f101"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The gate. Something happened here. Search it for clues.",
+  "key": "narrator-0872fe054ea5ad2f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Interlock fault. Three sockets on the panel are empty (il-1, il-2, il-3). Without them, nobody can shut the generator down.",
+  "key": "narrator-0bc2d7a6836d9b25"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A clipboard on the desk: 'Lift fuse F3 pulled so nobody goes down.' Find a spare fuse.",
+  "key": "narrator-d278a3f85695e95b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Power core acquired. The emergency shutters are open: take the stairs up to the office.",
+  "key": "narrator-c18fb5efe16c3d97"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The slipway. A rowing boat at the water's edge. Two of them walk between you and it: use the crates.",
+  "key": "narrator-b4d9fd96729f8821"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The boat is pulled up on the shingle. The lighthouse is the other way.",
+  "key": "narrator-c546ff81ceefa87b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Not with them this close. Prying is noisy: deal with the patrol first, or wait for it to move away.",
+  "key": "narrator-c4261c33f18ec630"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Crack. The door swings in. A crowbar is a lever: a long handle turns a small push into a big force at the tip.",
+  "key": "narrator-9f6fdaef530e328c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The lighthouse island. A watcher by the path, and two more on patrol. Hide behind the rocks and crates.",
+  "key": "narrator-1a949689e56e3ec2"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The lamp room can wait. First make sure the parts you carried across still work: the workbench.",
+  "key": "narrator-0481bc2e2fd5aa08"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Not yet. Signal the headland first.",
+  "key": "narrator-6c534abbb59b12ae"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You rest a while. Health restored.",
+  "key": "narrator-311953a9479251df"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Inside the lighthouse. Quiet. A workbench, a ladder to the lamp room, and a bunk.",
+  "key": "narrator-143c7c0514188a36"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You wake up. Rested. Health restored. Through the window, the headland's light is still blinking.",
+  "key": "narrator-c3ecf8df8cd9874a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Next: the observatory road. Chapter 7 is on its way.",
+  "key": "narrator-2bd6b130acf95ce1"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Three paths, no signs. Which one is north? The stars will tell you.",
+  "key": "narrator-200ac33008d21867"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The headland. The observatory is up there somewhere, north. No signs. Look at the sky.",
+  "key": "narrator-4c491bf7e0b14de6"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The planks are up. You lay them across the ropes. The bridge will hold. The wind is another matter.",
+  "key": "narrator-17491cd50ae76e2d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The gorge. The bridge's ropes are still up, but its planks are in a bundle at the bottom.",
+  "key": "narrator-8c0aafc0cf97ac5c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Not while they're hunting you. Lose them first.",
+  "key": "narrator-50f4d8e70478c08b"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The watchers' camp. Three watchers, turning on the spot. Move when they look away; hide when they turn.",
+  "key": "narrator-fadcd4f45b09aabb"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Next: the observatory. Chapter 8 is on its way.",
+  "key": "narrator-71e8af0d515eaad6"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The lights flicker on. Somewhere upstairs, a computer beeps.",
+  "key": "narrator-d1851c6afca18358"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "An automatic lamp with a light sensor : when a beam hits it, it flashes back. Dr. Morrow built it so someone could find this place.",
+  "key": "narrator-9e53d9bcccdfc40e"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Pitch dark up there, and the dome motor needs power. The dynamo first.",
+  "key": "narrator-e8090528759f65e1"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The observatory. Dark and cold. An emergency dynamo stands in the middle of the hall.",
+  "key": "narrator-acb0d845611b01c9"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Star chart accepted. The dome motor is unlocked: the lever by the wall.",
+  "key": "narrator-132c9d0e38b438d4"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Locked. The telescope computer controls it.",
+  "key": "narrator-ffd7c3b3cbb67f44"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The dome is shut. Nothing to see but the inside of the roof.",
+  "key": "narrator-4f3ed7192576d5d2"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The clock tower. Its face glows cyan, and its hands run backwards. That's where the Chrono-Clock is.",
+  "key": "narrator-60dbd7b1e75f9a93"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The telescope dome. A huge telescope, a computer, and the dome lever.",
+  "key": "narrator-6b302047adb5a13d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The dome is open. Stars overhead. The telescope is free.",
+  "key": "narrator-2c8d4c3c7a226d0e"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You rest. Health restored.",
+  "key": "narrator-e901ca8f6c28cc15"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You wake up. Rested. The clock tower is waiting.",
+  "key": "narrator-4c4b1b785dda3360"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Next: the chrono-clock. Chapter 9 is on its way.",
+  "key": "narrator-eb474a24c5d36e7f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The manual release is in the grey box on the lamp post.",
+  "key": "narrator-34f7c9386ccbed1a"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A spare fuse… but it's blown: the wire inside has melted and an end cap is loose. Rebuild it at the workbench, with the right materials.",
+  "key": "narrator-cceea87fbbc29e27"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Fuse wire. A card with three sizes: 5 amps, 30 amps and 60 amps.",
+  "key": "narrator-b580e377a124ed6d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Dry sand. A handful from the fire bucket.",
+  "key": "narrator-22cb07173772a790"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "F3 fitted. Your rebuilt fuse holds. The lift's call button lights up.",
+  "key": "narrator-b9953b32b12b8bed"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Nothing to repair.",
+  "key": "narrator-388245eb260b0673"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You'll need fuse wire (try the shelf) and something to pack round it: dry sand (the fire bucket).",
+  "key": "narrator-e5f24f94f63e6b26"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The silent road. Seekers: no eyes, they hunt by sound . Hold shift (or tap the small sneak icon at the bottom left) to walk slowly. Don't jump. Watch for cans, glass and chimes.",
+  "key": "narrator-f74340d82ae57799"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The wind rattles a chime. The Seekers turn toward it…",
+  "key": "narrator-d2e4016f62c60030"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The Feeder shrieks! Another one comes running.",
+  "key": "narrator-61267c45bead7ea9"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You wake up. Rested in the shelter.",
+  "key": "narrator-4696c84ab5b5dfca"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "You're in the boat. Row with left and right. The currents push you back, and logs surface and dive: slip over them while they're down.",
+  "key": "narrator-98c9957baabbbe31"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "No ring in reach. Get closer to a glowing ring above you.",
+  "key": "narrator-659364581a7fc441"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "All three interlocks in. The generator shuts down. The core's cradle can be opened.",
+  "key": "narrator-ce5a683ac43cd3dc"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Grapple pack unlocked. It straps onto your back. Look for glowing rings to swing from.",
+  "key": "narrator-066d02402261cace"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "One full turn. The clamps are loosening. Keep going.",
+  "key": "narrator-96dea09e5268e685"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The cradle is releasing. That noise carries. Something is coming: keep them off the control panel!",
+  "key": "narrator-b4e21c0a0c0b0fe6"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Locked. The release post is just to the left of the door: a grey box with a red handle.",
+  "key": "narrator-c4999e5a4b2795ac"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Clunk. The clamps let go. The service door swings open.",
+  "key": "narrator-2f02f57ecd12dd5c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Spotted! The light caught you in the open. Back to the start. Hide at a crate until the beam has passed.",
+  "key": "narrator-71e900b6133b8b72"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Rope. A good length. It will tie a plank down so it can't slip.",
+  "key": "narrator-ef8f94bcb804114d"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The boat sits 1.5 metres below the quay. A plank laid from here down to the deck would make a ramp . Look for planks and rope along the quay.",
+  "key": "narrator-5c260616de60e5b5"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A plank alone would slide off. Tie it down first: take the rope from the wall.",
+  "key": "narrator-e0897539e2bfa9ab"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Lay the plank at the quay edge , just left of the boat.",
+  "key": "narrator-eff7d1e30a2196a7"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Power core stowed (15 kilograms).",
+  "key": "narrator-85ae5ebaf9036de5"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Field coils aboard (35 kilograms). The ramp took most of the weight.",
+  "key": "narrator-61415e3066637bdf"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Clang. Caught the rung. The hook flew in a curve called a parabola : it kept moving sideways while gravity kept pulling it down. The same rule shapes a thrown ball, a jump, or water from a hose.",
+  "key": "narrator-8ed48aca196bebc7"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Tip: for the same push, about 45° goes farthest. Steeper throws go higher but not as far; flatter ones don't climb enough to reach the balcony.",
+  "key": "narrator-2e78ebe39aea8878"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Too high to reach. Back off to the throwing mark and throw the hook at its bottom rung.",
+  "key": "narrator-b81e02222fd322b5"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "All tapes given.",
+  "key": "narrator-1611fcb7d58d9709"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Part 6 progress reset.",
+  "key": "narrator-0b59cf79d1d1bfa7"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The plant yard. Squads of Evolved linemen walk it, lamps on. The guard booth on the left still has its security console.",
+  "key": "narrator-c352e8f10d2e443c"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "They're all at the gate, staring at the horn. Go now: slip out and run east to the office before they turn round.",
+  "key": "narrator-8b028c6ed4052b5f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "They're bunched at the office door. That's exactly where you need to go. Try another noisemaker once the battery charges.",
+  "key": "narrator-33fd6c3f30279b78"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "They're in the middle of the yard. They're searching right across your route.",
+  "key": "narrator-78ef1fdae033e840"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "No gadgets yet. Press C (or craft) to build one from what you've found.",
+  "key": "narrator-0f7e15189f27693f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Dry-dock access card. The walkway gate is at the far end of the yard.",
+  "key": "narrator-65bf884b0ce26788"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The plank holds. A plank across a gap is a beam : your weight bends it, so each end needs a good bite on its roof. 3.6 metres of board on a 2.4 metres gap leaves 0.6 metres at each end. Cross steadily.",
+  "key": "narrator-312ef96af1a21c11"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "A metre of rubbish is jammed down the pipe. Your arm won't reach: build a grabber at the workbench (craft). The toolbox by the pump has parts.",
+  "key": "narrator-e6344ed8e229da6f"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Intake clear. The grabber's long reach pulled the whole clump out at once. Water swirls into the grate now.",
+  "key": "narrator-a2938e905d9cf5ae"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Jammed. No time. Turn and shoot when its chest opens.",
+  "key": "narrator-a18482e7b48a68cb"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "The deep aisle. One way on. Something heavy is walking in the dark behind you.",
+  "key": "narrator-264bd1f23caec3fd"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Missed. The chest plates close.",
+  "key": "narrator-0aad95fae2329562"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "Five hits. Something is growing out of the stacks.",
+  "key": "narrator-7c9d1388acbc8840"
+ },
+ {
+  "group": "5-message",
+  "who": "narrator",
+  "text": "It popped. Whatever the Evolution was growing in the stacks is gone, and the Elite Patrol with it. The door at the end is free.",
+  "key": "narrator-3c37734536234d54"
+ }
+]
