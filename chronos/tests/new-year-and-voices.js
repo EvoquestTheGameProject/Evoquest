@@ -40,8 +40,8 @@ test("home: things move, themes change, choice kept, no voice, quiet in play", a
   const p = await open(b, "ok"); await home(p); const snap = () => p.evaluate(() => __evoNY.cv.toDataURL());
   const a = await snap(); await p.waitForTimeout(700); ok(a !== await snap(), "the scene is animated");
   ok(await p.evaluate(() => document.getAnimations().filter((q) => q.playState === "running" && /ny/.test(q.animationName)).length) >= 5, "the sign is animated");
-  for (let i = 0; i < 4; i++) { const n = await p.evaluate(() => __evoNY.i); await p.click("#nyTheme"); await p.waitForFunction((n) => __evoNY.i === (n + 1) % 4, n, { timeout: 8000 }); } ok(true, "the button goes through all four themes");
-  await p.evaluate(() => __evoNY.go("lantern")); await p.click("#nyTheme"); ok(["lab", "lantern", "city", "snow"].includes(await p.evaluate(() => localStorage.getItem("evoTheme"))), "the picked theme is saved");
+  for (let i = 0; i < 2; i++) { const n = await p.evaluate(() => __evoNY.i); await p.click("#nyTheme"); await p.waitForFunction((n) => __evoNY.i === (n + 1) % 2, n, { timeout: 8000 }); } ok(true, "the button switches between the two themes");
+  ok(await p.evaluate(() => __evoNY.themes.join()) === "snow,lab", "only Snowy Peaks and the Lab"); await p.click("#nyTheme"); ok(await p.evaluate(() => localStorage.getItem("evoTheme")) === "lab", "the picked theme is saved"); await p.waitForFunction(() => __evoNY.i === 1 && __evoNY.fade === 0 && __evoNY.bursts > 3, null, { timeout: 15000 }); ok(await p.evaluate(() => __evoNY.S.tb.length) === 3, "the lab extras run");
   await p.waitForTimeout(1500); ok(await p.evaluate(() => __said.length === 0 && __evoNV.NV.said === 0), "nobody talks on the home screen");
   await p.play(); await p.waitForTimeout(600); const m = await p.evaluate(() => __evoNY.frames); await p.waitForTimeout(1200); ok(await p.evaluate(() => __evoNY.frames) === m && await p.evaluate(() => __evoNY.cv.hidden), "the home scene stops during play"); ok(await p.evaluate(() => document.getAnimations().filter((q) => /^ny/.test(q.animationName)).length) === 0, "and so does the sign (it halved the game's frame rate)"); return p;
 });
